@@ -10,6 +10,7 @@ Sitio estático: HTML, CSS y JavaScript sin dependencias ni paso de compilación
 - `css/styles.css`: estilos y animaciones
 - `js/main.js`: loader, animaciones al scroll, partículas y cursor
 - `assets/`: logo y logotipo de la marca
+- `assets/img/`: fotos reales tomadas de www.kubrex.com.ar (WebP)
 - `docs/`: notas de diseño
 
 ## Probar en local
@@ -24,6 +25,6 @@ Se sube la carpeta tal cual a cualquier hosting estático (Vercel, Netlify, Host
 
 ## Pendiente
 
-- Fotos reales en las tarjetas de aplicaciones (hoy dicen "Foto: ...").
+- Fotos nuevas en alta resolución para Hilux y Máquinas agrícolas (la web actual solo tiene 360 y 480 px).
 - Video real para el loader (ver `docs/loader-video.md`).
 - Confirmar teléfono de WhatsApp, mail y horarios con el cliente.
