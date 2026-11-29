@@ -127,28 +127,28 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     else resolveHero();
   };
 
-  /* "Conoce nuestras soluciones": on mobile, play the whole hero animation first, then go down to the section */
+  /* "Conocé nuestras soluciones": on mobile, simulate a smooth scroll down to the section.
+     Scrolling through the pinned hero scrubs the video, so the animation plays along the way. */
   const cta = document.querySelector(".hero-link");
-  const PLAY_MS = 6000;               // full length of the hero animation
   let playing = null;
 
   const stopPlaying = () => { if (playing) { playing(); playing = null; } };
+  const easeInOut = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 
   const playHero = (section) => {
     const doc = document.documentElement;
-    const top = wrap.getBoundingClientRect().top + window.scrollY;
-    const total = wrap.offsetHeight - hero.offsetHeight;
-    const endY = top + total, startY = window.scrollY;
-    const goDown = () => section.scrollIntoView({ behavior: "smooth", block: "start" });
-    if (total <= 0 || startY >= endY - 2) { goDown(); return; }
-
-    const duration = Math.max(600, ((endY - startY) / total) * PLAY_MS);
+    const offset = parseFloat(getComputedStyle(doc).scrollPaddingTop) || 0;
+    const startY = window.scrollY;
+    const endY = Math.max(0, section.getBoundingClientRect().top + startY - offset);
+    const distance = endY - startY;
+    if (distance < 4) return;
+    const duration = Math.min(2800, Math.max(1000, distance * 1.35));
     const t0 = performance.now();
-    let frame = 0, hold = 0, cancelled = false;
+    let frame = 0, cancelled = false;
     doc.style.scrollBehavior = "auto";
     const events = ["wheel", "touchstart", "mousedown", "keydown"];
     const cancel = () => {
-      cancelled = true; cancelAnimationFrame(frame); clearTimeout(hold);
+      cancelled = true; cancelAnimationFrame(frame);
       doc.style.scrollBehavior = ""; events.forEach((n) => window.removeEventListener(n, stopPlaying));
     };
     playing = cancel;
@@ -157,11 +157,9 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     const step = (now) => {
       if (cancelled) return;
       const k = Math.min(1, (now - t0) / duration);
-      window.scrollTo(0, startY + (endY - startY) * k);
-      if (k < 1) { frame = requestAnimationFrame(step); return; }
-      hold = setTimeout(() => {                // let the last frame breathe, then continue down
-        cancel(); playing = null; goDown();
-      }, 450);
+      window.scrollTo(0, startY + distance * easeInOut(k));
+      if (k < 1) frame = requestAnimationFrame(step);
+      else { cancel(); playing = null; }
     };
     frame = requestAnimationFrame(step);
   };
