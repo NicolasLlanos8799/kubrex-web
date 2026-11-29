@@ -377,10 +377,10 @@ a { color: inherit; }
   :root { --page-gutter: 24px; }
   .hero { min-height: 740px; }
   .hero-inner { padding-top: 94px; }
-  .hero-headline { width: 100%; padding-right: 0; line-height: .86; letter-spacing: -.078em; }
-  .headline-primary { font-size: clamp(38px, 11.6vw, 48px); }
-  .headline-secondary { font-size: clamp(44px, 13.8vw, 58px); margin-top: .055em; }
-  .headline-accent { font-size: clamp(20px, 5.8vw, 26px); letter-spacing: .15em; margin-top: .26em; }
+  .hero-headline { width: calc(100% + 14px); padding-right: 0; line-height: .86; letter-spacing: -.078em; }
+  .headline-primary { font-size: clamp(38px, 12.3vw, 56px); }
+  .headline-secondary { font-size: clamp(44px, 15.6vw, 68px); margin-top: .05em; }
+  .headline-accent { font-size: clamp(20px, 7.4vw, 32px); letter-spacing: .15em; margin-top: .24em; }
   .hero-image { object-position: 62% center; }
   .hero-bottom { right: 24px; left: 24px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
   .hero-copy h2 { font-size: clamp(35px, 9vw, 44px); }
