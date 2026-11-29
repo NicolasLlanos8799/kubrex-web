@@ -288,52 +288,51 @@ a { color: inherit; }
 
 .hero-link {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 20px;
   margin-top: 24px;
-  color: rgba(255, 255, 255, .92);
-  font-size: 11px;
+  color: #fff;
+  font-size: clamp(15px, 1.15vw, 18px);
   font-weight: 600;
-  letter-spacing: .24em;
-  text-transform: uppercase;
   text-decoration: none;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, .7);
 }
 
-.scroll-arrow {
-  display: block;
-  font-size: 18px;
-  line-height: 1;
-  letter-spacing: 0;
-  animation: scroll-arrow 1.8s ease-in-out infinite;
+.arrow-circle {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  font-size: 23px;
+  font-weight: 400;
+  transition: transform .22s ease, background .22s ease;
 }
 
-.hero-link:hover .scroll-text { opacity: .8; }
-
-@keyframes scroll-arrow { 50% { transform: translateY(5px); } }
+.hero-link:hover .arrow-circle {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, .13);
+}
 
 .hero-description {
   display: flex;
-  align-items: stretch;
-  gap: 18px;
+  align-items: center;
+  gap: 24px;
   margin: 0 7.2% 7.5% 0;
-  color: rgba(255, 255, 255, .92);
-  font-size: clamp(14px, 1.05vw, 17px);
+  color: var(--muted);
+  font-size: clamp(13px, 1vw, 16px);
   font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -.005em;
-  text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, .75), 0 0 2px rgba(0, 0, 0, .4);
+  line-height: 1.55;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, .5);
 }
 
 .description-rule {
   display: block;
-  width: 2px;
-  min-height: 56px;
+  width: 1px;
+  height: 68px;
   flex: 0 0 auto;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .15));
+  background: rgba(255, 255, 255, .75);
 }
 
 @media (min-width: 1601px) {
@@ -426,7 +425,7 @@ a { color: inherit; }
   }
   .hero-overlay {
     background:
-      linear-gradient(180deg, rgba(4, 8, 14, .3) 0%, rgba(4, 8, 14, .02) 36%, rgba(4, 8, 14, .12) 54%, rgba(4, 8, 14, .55) 76%, rgba(4, 8, 14, .9) 100%),
+      linear-gradient(180deg, rgba(4, 8, 14, .3) 0%, rgba(4, 8, 14, .02) 36%, rgba(4, 8, 14, .18) 61%, rgba(4, 8, 14, .78) 100%),
       linear-gradient(90deg, rgba(4, 8, 14, .12), transparent 78%);
   }
   .hero-inner { padding: 132px 26px 0; }
@@ -437,21 +436,21 @@ a { color: inherit; }
   .headline-accent { font-size: clamp(20px, 4.4vw, 36px); }
   .hero-bottom {
     right: 26px;
-    bottom: calc(30px + max(0px, 720px - 100svh) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(30px + env(safe-area-inset-bottom, 0px));
     left: 26px;
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: flex-start;
+    display: block;
   }
-  .hero-copy { display: flex; justify-content: center; width: 100%; max-width: 100%; }
+  .hero-copy { max-width: 100%; }
   .hero-copy h2 { font-size: clamp(38px, 7.5vw, 58px); }
-  .hero-link { align-self: center; align-items: center; margin-top: 38px; }
+  .hero-link { margin-top: 18px; }
+  .arrow-circle { width: 48px; height: 48px; }
   .hero-description {
-    width: auto;
-    max-width: 330px;
-    margin: 0 0 0 4px;
-    font-size: 15px;
+    width: max-content;
+    max-width: 100%;
+    margin: 24px 0 0 auto;
+    font-size: 13px;
   }
+  .description-rule { height: 48px; }
 }
 
 @media (max-width: 480px) {
@@ -474,13 +473,13 @@ a { color: inherit; }
   }
   .headline-accent { font-size: clamp(22px, 8.15vw, 36px); letter-spacing: .14em; margin-top: .15em; }
   .hero-image { object-position: 62% center; }
-  .hero-bottom { right: 20px; left: 20px; bottom: calc(26px + max(0px, 740px - 100svh) + env(safe-area-inset-bottom, 0px)); }
+  .hero-bottom { right: 20px; left: 20px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
   .hero-copy h2 { font-size: clamp(35px, 9vw, 44px); }
-  .hero-link { font-size: 10.5px; letter-spacing: .22em; }
+  .hero-link { gap: 14px; font-size: 15px; }
+  .hero-description { margin-top: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-arrow { animation: none; }
   .hero-video { display: none !important; }
   .hero-scroll { height: auto !important; }
   .hero-scroll .hero { position: relative !important; }
