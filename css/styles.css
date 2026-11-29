@@ -569,18 +569,35 @@ a { color: inherit; }
 @media (max-width: 540px) {
   .applications { padding: 76px 20px 64px; }
   .applications-intro h2 { font-size: clamp(43px, 11.5vw, 58px); }
-  .applications-grid { gap: 9px; }
-  .application-card { min-height: 156px; }
+  .applications-grid { gap: 14px; }
+  .application-card { min-height: clamp(250px, 68vw, 290px); }
   .application-content {
-    top: 50%;
-    left: 17px;
-    width: 40%;
-    transform: translateY(-50%);
+    top: 20px;
+    right: auto;
+    bottom: 54px;
+    left: 18px;
+    width: min(54%, 250px);
+    transform: none;
   }
-  .application-index { margin-bottom: 8px; font-size: 10px; }
-  .application-content h3 { font-size: clamp(19px, 5vw, 25px); }
-  .application-content p { max-width: 220px; margin-top: 5px; font-size: 10px; line-height: 1.25; }
-  .application-arrow { left: 17px; bottom: 9px; width: 25px; height: 25px; font-size: 14px; }
+  .application-index { margin-bottom: 9px; font-size: 10px; }
+  .application-content h3 {
+    max-width: 240px;
+    font-size: clamp(21px, 5.6vw, 26px);
+    line-height: 1.02;
+  }
+  .application-content p {
+    max-width: 245px;
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 1.32;
+  }
+  .application-arrow {
+    left: 18px;
+    bottom: 13px;
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
   .applications-foot { gap: 10px; font-size: 8px; letter-spacing: .12em; }
 }
 @media (prefers-reduced-motion: reduce) {
