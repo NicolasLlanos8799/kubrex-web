@@ -560,13 +560,63 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .applications { padding: 76px 20px 64px; }
   .applications-intro h2 { font-size: clamp(43px, 11.5vw, 58px); }
-  .applications-grid { grid-template-columns: 1fr; gap: 13px; }
-  .application-card { min-height: clamp(280px, 76vw, 360px); border-radius: 17px; }
-  .application-card img { object-position: center; }
-  .application-content { right: 22px; bottom: 22px; left: 22px; }
-  .application-index { margin-bottom: 10px; font-size: 11px; }
-  .application-content h3 { font-size: clamp(25px, 7vw, 32px); }
-  .application-content p { max-width: 300px; margin-top: 8px; font-size: 13px; }
+  .applications-grid { grid-template-columns: 1fr; gap: 9px; }
+  .application-card {
+    min-height: 156px;
+    border-radius: 13px;
+  }
+  .application-card img {
+    object-position: center;
+    filter: saturate(.84) contrast(1.06);
+  }
+  .application-shade {
+    background: linear-gradient(
+      90deg,
+      rgba(4,8,14,.97) 0%,
+      rgba(4,8,14,.88) 25%,
+      rgba(4,8,14,.42) 51%,
+      rgba(4,8,14,.04) 78%
+    );
+  }
+  .application-content {
+    top: 17px;
+    right: auto;
+    bottom: auto;
+    left: 20px;
+    width: 43%;
+    transform: none;
+  }
+  .application-index {
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+  .application-index span { width: 17px; }
+  .application-content h3 {
+    font-size: clamp(17px, 4.7vw, 21px);
+    line-height: .98;
+  }
+  .application-content p {
+    max-width: 220px;
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .application-arrow {
+    position: absolute;
+    right: auto;
+    bottom: 12px;
+    left: 20px;
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 16px;
+    transform: none;
+  }
   .applications-foot { gap: 10px; font-size: 8px; letter-spacing: .12em; }
 }
 @media (prefers-reduced-motion: reduce) {
