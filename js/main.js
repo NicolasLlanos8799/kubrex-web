@@ -132,3 +132,12 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   mobile.addEventListener("change", sync);
   sync();
 })();
+
+/* Header stays fixed; it gets a solid backdrop once the page is scrolled */
+(() => {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const sync = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  window.addEventListener("scroll", sync, { passive: true });
+  sync();
+})();

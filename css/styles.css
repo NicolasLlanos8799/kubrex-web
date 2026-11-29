@@ -11,6 +11,7 @@
 
 html {
   min-width: 320px;
+  scroll-padding-top: 72px;
   scroll-behavior: smooth;
   background: var(--ink);
 }
@@ -29,12 +30,22 @@ body {
 a { color: inherit; }
 
 .site-header {
-  position: absolute;
-  z-index: 10;
+  position: fixed;
+  z-index: 100;
   inset: 0 0 auto;
   padding: 0 var(--page-gutter);
   background: linear-gradient(180deg, rgba(5, 9, 15, .62), rgba(5, 9, 15, 0));
+  transition: background-color .3s ease, box-shadow .3s ease, backdrop-filter .3s ease;
 }
+
+.site-header.is-scrolled {
+  background: rgba(8, 13, 21, .78);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.site-header:has(.mobile-nav:not([hidden])) { background: rgba(8, 13, 21, .96); }
 
 .header-inner {
   width: 100%;
