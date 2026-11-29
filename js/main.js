@@ -127,6 +127,55 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     else resolveHero();
   };
 
+  /* "Conoce nuestras soluciones": on mobile, play the whole hero animation first, then go down to the section */
+  const cta = document.querySelector(".hero-link");
+  const PLAY_MS = 6000;               // full length of the hero animation
+  let playing = null;
+
+  const stopPlaying = () => { if (playing) { playing(); playing = null; } };
+
+  const playHero = (section) => {
+    const doc = document.documentElement;
+    const top = wrap.getBoundingClientRect().top + window.scrollY;
+    const total = wrap.offsetHeight - hero.offsetHeight;
+    const endY = top + total, startY = window.scrollY;
+    const goDown = () => section.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (total <= 0 || startY >= endY - 2) { goDown(); return; }
+
+    const duration = Math.max(600, ((endY - startY) / total) * PLAY_MS);
+    const t0 = performance.now();
+    let frame = 0, hold = 0, cancelled = false;
+    doc.style.scrollBehavior = "auto";
+    const events = ["wheel", "touchstart", "mousedown", "keydown"];
+    const cancel = () => {
+      cancelled = true; cancelAnimationFrame(frame); clearTimeout(hold);
+      doc.style.scrollBehavior = ""; events.forEach((n) => window.removeEventListener(n, stopPlaying));
+    };
+    playing = cancel;
+    events.forEach((n) => window.addEventListener(n, stopPlaying, { passive: true, once: true }));
+
+    const step = (now) => {
+      if (cancelled) return;
+      const k = Math.min(1, (now - t0) / duration);
+      window.scrollTo(0, startY + (endY - startY) * k);
+      if (k < 1) { frame = requestAnimationFrame(step); return; }
+      hold = setTimeout(() => {                // let the last frame breathe, then continue down
+        cancel(); playing = null; goDown();
+      }, 450);
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  if (cta) {
+    cta.addEventListener("click", (event) => {
+      const section = document.querySelector(cta.getAttribute("href"));
+      if (!section || !mobile.matches || reduced.matches || !ready) return;   // otherwise: normal anchor jump
+      event.preventDefault();
+      stopPlaying();
+      playHero(section);
+    });
+  }
+
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", sync);
   mobile.addEventListener("change", sync);
