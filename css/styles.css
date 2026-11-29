@@ -120,8 +120,18 @@ a { color: inherit; }
   border-color: #fff;
 }
 
+.arr {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .cta-short { display: none; }
-.cta-full > span { margin-left: 13px; font-size: 19px; line-height: 1; }
+.cta-full { display: inline-flex; align-items: center; gap: 13px; }
+.header-cta .arr { width: 20px; height: 20px; }
 
 .menu-toggle {
   display: inline-flex;
@@ -162,6 +172,7 @@ a { color: inherit; }
 .mobile-nav[hidden] { display: none; }
 .mobile-nav a { font-size: 18px; }
 .mobile-nav a:last-child { display: flex; align-items: center; gap: 12px; }
+.mobile-nav .arr { width: 20px; height: 20px; }
 
 .hero {
   position: relative;
@@ -305,10 +316,10 @@ a { color: inherit; }
   place-items: center;
   border: 1px solid rgba(255, 255, 255, .9);
   border-radius: 50%;
-  font-size: 23px;
-  font-weight: 400;
   transition: transform .22s ease, background .22s ease;
 }
+
+.arrow-circle .arr { width: 24px; height: 24px; }
 
 .hero-link:hover .arrow-circle {
   transform: translateX(4px);
@@ -361,8 +372,8 @@ a { color: inherit; }
     box-shadow: none;
   }
   .header-inner {
-    min-height: 58px;
-    padding: 0 7px 0 22px;
+    min-height: 56px;
+    padding: 0 8px 0 20px;
     gap: 10px;
     border: 1px solid rgba(255, 255, 255, .14);
     border-radius: 999px;
@@ -375,20 +386,20 @@ a { color: inherit; }
   .desktop-nav { display: none; }
   .header-cta {
     margin-left: auto;
-    min-height: 42px;
-    padding: 0 20px;
+    min-height: 34px;
+    padding: 0 16px;
     border-color: transparent;
     background: #f2f4f7;
     color: #0a0f18;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: -.01em;
   }
   .header-cta:hover { background: #fff; border-color: transparent; }
   .cta-full { display: none; }
   .cta-short { display: inline; }
   .menu-toggle {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     margin-left: 0;
     padding: 0;
     border-radius: 50%;
@@ -602,8 +613,8 @@ a { color: inherit; }
   border: 1px solid rgba(255,255,255,.72);
   border-radius: 50%;
   color: #fff;
-  font-size: 16px;
 }
+.application-arrow .arr { width: 62%; height: 62%; }
 .applications-foot {
   display: flex;
   align-items: center;
@@ -657,7 +668,6 @@ a { color: inherit; }
     bottom: 13px;
     width: 27px;
     height: 27px;
-    font-size: 14px;
   }
   .applications-foot { gap: 10px; font-size: 8px; letter-spacing: .12em; }
 }
