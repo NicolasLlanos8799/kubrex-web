@@ -36,7 +36,7 @@
   if (!loader) { root.classList.remove("is-loading"); return; }
 
   const MIN_MS = 1900;
-  const MAX_MS = 6000;
+  const MAX_MS = 20000;      // never block the page longer than this on a slow connection
   const start = performance.now();
   let finished = false;
 
@@ -48,11 +48,15 @@
     setTimeout(() => loader.remove(), 900);
   };
 
-  const ready = () => setTimeout(finish, Math.max(0, MIN_MS - (performance.now() - start)));
+  const pageLoaded = new Promise((resolve) => {
+    if (document.readyState === "complete") resolve();
+    else window.addEventListener("load", resolve, { once: true });
+  });
+  const minTime = new Promise((resolve) => setTimeout(resolve, Math.max(0, MIN_MS - (performance.now() - start))));
 
-  if (document.readyState === "complete") ready();
-  else window.addEventListener("load", ready, { once: true });
-
+  /* The loader stays until the page, the minimum animation time and the heavy hero video are all ready. */
+  const heroReady = Promise.resolve().then(() => window.kubrexHeroReady);   // read after the whole script ran
+  Promise.all([pageLoaded, minTime, heroReady]).then(finish, finish);
   setTimeout(finish, MAX_MS);
 })();
 
@@ -96,20 +100,32 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     if (!raf) raf = requestAnimationFrame(render);
   };
 
+  /* Resolved when the video is fully downloaded and decodable (or when it is not needed / fails). */
+  let resolveHero;
+  window.kubrexHeroReady = new Promise((resolve) => { resolveHero = resolve; });
+
   const load = () => {
     if (loaded) return;
     loaded = true;
-    const mp4 = document.createElement("source");
-    mp4.src = video.dataset.mp4; mp4.type = "video/mp4";
-    const webm = document.createElement("source");
-    webm.src = video.dataset.webm; webm.type = "video/webm";
-    video.append(mp4, webm);
-    video.addEventListener("loadeddata", () => { ready = true; update(); }, { once: true });
-    video.preload = "auto";
-    video.load();
+    const url = video.canPlayType("video/mp4") ? video.dataset.mp4 : video.dataset.webm;
+    const onReady = () => { ready = true; update(); resolveHero(); };
+    const direct = () => {            // fallback: let the browser stream it
+      video.addEventListener("loadeddata", onReady, { once: true });
+      video.addEventListener("error", () => resolveHero(), { once: true });
+      video.src = url; video.preload = "auto"; video.load();
+    };
+    video.addEventListener("loadeddata", onReady, { once: true });
+    video.addEventListener("error", () => resolveHero(), { once: true });
+    // Download the whole file first so scrubbing never waits on the network
+    fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+      .then((blob) => { video.src = URL.createObjectURL(blob); video.preload = "auto"; video.load(); })
+      .catch(() => { video.removeEventListener("loadeddata", onReady); direct(); });
   };
 
-  const sync = () => { if (mobile.matches && !reduced.matches) { load(); update(); } };
+  const sync = () => {
+    if (mobile.matches && !reduced.matches) { load(); update(); }
+    else resolveHero();
+  };
 
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", sync);
