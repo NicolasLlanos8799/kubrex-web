@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="is-loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,6 +14,15 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="loader" id="loader" role="status" aria-label="KUBREX, cargando">
+    <div class="loader-logo">
+      <img class="loader-ghost" src="assets/wordmark.png" alt="" aria-hidden="true">
+      <img class="loader-fill" src="assets/wordmark.png" alt="" aria-hidden="true">
+    </div>
+    <span class="loader-line" aria-hidden="true"></span>
+  </div>
+  <noscript><style>.loader{display:none!important}</style></noscript>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#inicio" aria-label="KUBREX, inicio">
