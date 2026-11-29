@@ -427,48 +427,48 @@ a { color: inherit; }
 }
 
 
-/* Applications — panoramic solution strips */
+/* Applications — clean panoramic solution strips */
 .applications {
   position: relative;
-  padding: clamp(54px, 7vw, 104px) var(--page-gutter);
+  padding: clamp(88px, 10vw, 156px) var(--page-gutter);
   overflow: hidden;
+  background: #090e16;
   color: #f7f7f8;
-  background: #080e17;
 }
 .applications-inner { width: 100%; max-width: 1600px; margin: 0 auto; }
 .applications-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(250px, .78fr);
-  align-items: center;
-  gap: clamp(28px, 7vw, 110px);
-  margin-bottom: clamp(24px, 3vw, 38px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .65fr);
+  align-items: end;
+  gap: clamp(36px, 8vw, 130px);
+  margin-bottom: clamp(42px, 5.5vw, 82px);
 }
 .section-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-  color: rgba(245,247,250,.55);
-  font-size: 10px;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: rgba(245, 247, 250, .62);
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: .2em;
 }
-.kicker-line { display: inline-block; width: 18px; height: 1px; background: #d9e0e9; }
+.kicker-line { display: inline-block; width: 30px; height: 1px; background: #d9e0e9; }
 .applications-intro h2 {
   margin: 0;
-  color: #f7f7f8;
-  font-size: clamp(38px, 4.4vw, 64px);
+  font-size: clamp(48px, 7.2vw, 108px);
   font-weight: 800;
-  letter-spacing: -.065em;
-  line-height: .92;
+  letter-spacing: -.075em;
+  line-height: .88;
 }
-.applications-intro h2 span { color: #f7f7f8; }
+.applications-intro h2 span { color: #8793a4; }
 .applications-lead {
-  max-width: 390px;
-  margin: 0;
-  color: rgba(238,242,247,.66);
-  font-size: clamp(13px, 1.1vw, 16px);
-  line-height: 1.45;
+  max-width: 440px;
+  margin: 0 0 5px auto;
+  color: rgba(238, 242, 247, .7);
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 400;
+  line-height: 1.55;
 }
 .applications-grid {
   display: grid;
@@ -480,12 +480,11 @@ a { color: inherit; }
   min-height: clamp(170px, 18.5vw, 260px);
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 9px;
-  background: #17212d;
-  transition: border-color .3s ease;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
-.application-card:hover { border-color: rgba(255,255,255,.22); }
 .application-card img {
   position: absolute;
   z-index: -2;
@@ -493,65 +492,43 @@ a { color: inherit; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .6s ease;
-  filter: saturate(.86) contrast(1.08);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
 }
 .application-card--agro img { object-position: center 58%; }
 .application-card--utility img { object-position: center 58%; }
 .application-card--roofs img { object-position: center 52%; }
 .application-card--vans img { object-position: center 57%; }
-.application-card:hover img { transform: scale(1.025); filter: saturate(.95) contrast(1.1); }
-.application-shade {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(3,8,14,.98) 0%,
-    rgba(3,8,14,.92) 19%,
-    rgba(3,8,14,.76) 29%,
-    rgba(3,8,14,.28) 43%,
-    rgba(3,8,14,.02) 62%
-  );
-}
+.application-card:hover img { transform: scale(1.035); }
+.application-shade { display: none; }
 .application-content {
   position: absolute;
   top: 50%;
   left: clamp(22px, 3.5vw, 48px);
-  width: min(28%, 340px);
+  width: min(28%, 360px);
   transform: translateY(-50%);
 }
 .application-index {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: 5px;
-  color: rgba(235,241,248,.82);
-  font-size: 12px;
+  display: block;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,.72);
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .1em;
-}
-.application-index span {
-  width: 18px;
-  height: 1px;
-  background: rgba(255,255,255,.72);
-  font-size: 0;
+  letter-spacing: .18em;
 }
 .application-content h3 {
   margin: 0;
   color: #fff;
-  font-size: clamp(22px, 2.2vw, 31px);
+  font-size: clamp(27px, 3.1vw, 46px);
   font-weight: 800;
-  letter-spacing: -.045em;
+  letter-spacing: -.055em;
   line-height: .98;
-  text-wrap: balance;
 }
 .application-content p {
-  max-width: 285px;
-  margin: 7px 0 0;
-  color: rgba(255,255,255,.8);
-  font-size: clamp(11px, .92vw, 13px);
-  line-height: 1.3;
+  max-width: 300px;
+  margin: 13px 0 0;
+  color: rgba(255,255,255,.82);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.45;
 }
 .application-arrow {
   position: absolute;
@@ -565,65 +542,49 @@ a { color: inherit; }
   border-radius: 50%;
   color: #fff;
   font-size: 16px;
-  transition: background .25s ease, transform .25s ease;
-}
-.application-card:hover .application-arrow {
-  background: rgba(255,255,255,.12);
-  transform: translateX(2px);
 }
 .applications-foot {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: 22px;
-  color: rgba(238,242,247,.42);
-  font-size: 9px;
+  margin-top: 28px;
+  color: rgba(238,242,247,.5);
+  font-size: 10px;
   font-weight: 700;
   letter-spacing: .18em;
 }
-.applications-foot-line { height: 1px; flex: 1; background: rgba(255,255,255,.14); }
+.applications-foot-line { height: 1px; flex: 1; background: rgba(255,255,255,.16); }
 
 @media (max-width: 820px) {
-  .applications { padding: 60px 26px 58px; }
-  .applications-heading { grid-template-columns: minmax(0, 1fr) minmax(190px, .8fr); gap: 28px; margin-bottom: 22px; }
-  .applications-intro h2 { font-size: clamp(38px, 6vw, 52px); }
-  .applications-lead { font-size: 12px; }
-  .application-card { min-height: 142px; }
-  .application-content { left: 24px; width: 27%; }
-  .application-content h3 { font-size: clamp(20px, 3vw, 25px); }
-  .application-content p { font-size: 11px; }
-  .application-arrow { left: 24px; bottom: 12px; width: 26px; height: 26px; }
+  .applications { padding: 88px 26px 76px; }
+  .applications-heading { grid-template-columns: 1fr; gap: 22px; margin-bottom: 34px; }
+  .applications-intro h2 { font-size: clamp(48px, 10vw, 76px); }
+  .applications-lead { margin: 0; max-width: 580px; }
+  .application-card { min-height: 180px; }
+  .application-content { left: 24px; width: 34%; }
+  .application-content h3 { font-size: clamp(22px, 4vw, 32px); }
+  .application-content p { font-size: 13px; }
+  .application-arrow { left: 24px; bottom: 12px; }
 }
-@media (max-width: 600px) {
-  .applications { padding: 54px 20px 48px; }
-  .applications-heading { grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; margin-bottom: 20px; }
-  .section-kicker { margin-bottom: 9px; font-size: 8px; }
-  .kicker-line { width: 14px; }
-  .applications-intro h2 { font-size: clamp(30px, 8vw, 42px); }
-  .applications-lead { font-size: 10px; line-height: 1.35; }
-  .applications-grid { gap: 8px; }
-  .application-card { min-height: clamp(130px, 20vw, 154px); border-radius: 7px; }
-  .application-card img { object-position: center; }
-  .application-shade {
-    background: linear-gradient(
-      90deg,
-      rgba(3,8,14,.98) 0%,
-      rgba(3,8,14,.92) 25%,
-      rgba(3,8,14,.72) 37%,
-      rgba(3,8,14,.2) 56%,
-      rgba(3,8,14,0) 78%
-    );
+@media (max-width: 540px) {
+  .applications { padding: 76px 20px 64px; }
+  .applications-intro h2 { font-size: clamp(43px, 11.5vw, 58px); }
+  .applications-grid { gap: 9px; }
+  .application-card { min-height: 156px; }
+  .application-content {
+    top: 50%;
+    left: 17px;
+    width: 40%;
+    transform: translateY(-50%);
   }
-  .application-content { left: 17px; width: 31%; }
-  .application-index { gap: 6px; margin-bottom: 4px; font-size: 9px; }
-  .application-index span { width: 14px; }
-  .application-content h3 { font-size: clamp(16px, 4.2vw, 20px); line-height: 1; }
-  .application-content p { margin-top: 4px; font-size: 9px; line-height: 1.2; }
-  .application-arrow { left: 17px; bottom: 9px; width: 23px; height: 23px; font-size: 13px; }
-  .applications-foot { gap: 9px; margin-top: 16px; font-size: 7px; letter-spacing: .1em; }
+  .application-index { margin-bottom: 8px; font-size: 10px; }
+  .application-content h3 { font-size: clamp(19px, 5vw, 25px); }
+  .application-content p { max-width: 220px; margin-top: 5px; font-size: 10px; line-height: 1.25; }
+  .application-arrow { left: 17px; bottom: 9px; width: 25px; height: 25px; font-size: 14px; }
+  .applications-foot { gap: 10px; font-size: 8px; letter-spacing: .12em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .application-card, .application-card img, .application-arrow { transition: none; }
+  .application-card img { transition: none; }
 }
 
 /* Loader */
