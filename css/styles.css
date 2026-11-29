@@ -376,7 +376,7 @@ header.site-header{
   background:linear-gradient(180deg,rgba(5,9,15,.72),rgba(5,9,15,0));
   border:0;backdrop-filter:none;
 }
-.site-header .bar{min-height:76px;gap:clamp(1rem,3vw,3rem)}
+.site-header .bar{max-width:1600px;min-height:76px;padding-left:clamp(24px,6.6vw,104px);padding-right:clamp(24px,6.6vw,104px);gap:clamp(1rem,3vw,3rem)}
 .site-header .brand{display:flex;align-items:center;flex:none}
 .site-header .brand img{display:block;width:clamp(112px,10vw,150px);height:auto;border-radius:0;object-fit:contain}
 .site-header .bar nav{margin:0 auto;gap:clamp(1.2rem,4vw,4.3rem)}
@@ -414,7 +414,7 @@ header.site-header{
     linear-gradient(180deg,rgba(4,8,14,.26) 0%,rgba(4,8,14,.04) 30%,rgba(4,8,14,.04) 72%,rgba(4,8,14,.24) 100%),
     linear-gradient(90deg,rgba(4,8,14,.08) 0%,transparent 55%,rgba(4,8,14,.08) 100%);
 }
-.hero-cinematic .hero-inner{position:relative;height:100%;max-width:none;padding-top:clamp(108px,13vh,142px)}
+.hero-cinematic .hero-inner{position:relative;height:100%;width:100%;max-width:1600px;padding:clamp(108px,13vh,142px) clamp(24px,6.6vw,104px) 0}
 .hero-cinematic .hero-wordmark{
   position:relative;z-index:1;margin:0 auto;
   width:100%;text-align:center;white-space:nowrap;
@@ -427,7 +427,7 @@ header.site-header{
 .hero-cinematic .wordwrap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;left:0;top:0}
 .hero-cinematic .word{width:1px;height:1px;margin:0}
 .hero-cinematic .hero-bottom{
-  position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:clamp(42px,6.5vh,72px);
+  position:absolute;left:0;right:0;bottom:clamp(42px,6.5vh,72px);
   display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;z-index:2
 }
 .hero-cinematic .hero-copy{max-width:min(48vw,650px)}
@@ -454,7 +454,7 @@ header.site-header{
 .hero-cinematic~.tape{margin-top:0}
 .gun{display:none!important}
 @media(max-width:900px){
-  .site-header .bar{min-height:68px}
+  .site-header .bar{min-height:68px;padding-left:var(--gutter);padding-right:var(--gutter-r)}
   .site-header .bar nav,.site-header .bar .btn-hero{display:none}
   .site-header .bar .burger{display:flex;margin-left:auto}
   .hero.hero-cinematic{height:100svh;min-height:700px}
