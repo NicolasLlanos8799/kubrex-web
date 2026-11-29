@@ -108,7 +108,17 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     if (loaded) return;
     loaded = true;
     const url = video.canPlayType("video/mp4") ? video.dataset.mp4 : video.dataset.webm;
-    const onReady = () => { ready = true; update(); resolveHero(); };
+    const onReady = () => {
+      if (mobile.matches) {
+        ready = true;
+        update();
+      } else {
+        video.loop = true;
+        video.style.opacity = "1";
+        video.play().catch(() => {});
+      }
+      resolveHero();
+    };
     const direct = () => {            // fallback: let the browser stream it
       video.addEventListener("loadeddata", onReady, { once: true });
       video.addEventListener("error", () => resolveHero(), { once: true });
@@ -123,8 +133,13 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   };
 
   const sync = () => {
-    if (mobile.matches && !reduced.matches) { load(); update(); }
-    else resolveHero();
+    if (!reduced.matches) {
+      load();
+      if (mobile.matches) update();
+    } else {
+      video.style.opacity = "0";
+      resolveHero();
+    }
   };
 
   /* "Conocé nuestras soluciones": on mobile, simulate a smooth scroll down to the section.
