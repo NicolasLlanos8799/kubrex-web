@@ -68,7 +68,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
 
   const mobile = window.matchMedia("(max-width: 820px)");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let target = 0, current = 0, raf = 0, loaded = false;
+  let target = 0, current = 0, raf = 0, loaded = false, ready = false;
 
   const progress = () => {
     const total = wrap.offsetHeight - hero.offsetHeight;
@@ -84,6 +84,8 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
       const t = current * (video.duration - 0.05);
       if (Math.abs(video.currentTime - t) > 0.005) video.currentTime = t;
     }
+    /* The still image stays untouched at rest; the video fades in over the first scroll pixels. */
+    video.style.opacity = ready ? String(Math.min(1, current * 12)) : "0";
     if (current !== target) raf = requestAnimationFrame(render);
   };
 
@@ -103,7 +105,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
     webm.type = "video/webm";
     video.append(mp4, webm);
     video.addEventListener("loadeddata", () => {
-      video.classList.add("is-ready");
+      ready = true;
       update();
     }, { once: true });
     video.preload = "auto";

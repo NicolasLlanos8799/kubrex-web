@@ -356,11 +356,10 @@ a { color: inherit; }
     height: 100%;
     object-fit: cover;
     object-position: 62% center;
+    transform: translateY(-28px);
     opacity: 0;
-    transition: opacity .45s ease;
     pointer-events: none;
   }
-  .hero-video.is-ready { opacity: 1; }
   .hero-overlay {
     background:
       linear-gradient(180deg, rgba(4, 8, 14, .3) 0%, rgba(4, 8, 14, .02) 36%, rgba(4, 8, 14, .18) 61%, rgba(4, 8, 14, .78) 100%),
