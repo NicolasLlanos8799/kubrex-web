@@ -58,3 +58,64 @@
 
 const currentYear = document.getElementById('current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+/* Hero: spray video scrubbed by scroll (mobile only) */
+(() => {
+  const wrap = document.querySelector(".hero-scroll");
+  const hero = document.querySelector(".hero-scroll .hero");
+  const video = document.querySelector(".hero-video");
+  if (!wrap || !hero || !video) return;
+
+  const mobile = window.matchMedia("(max-width: 820px)");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let target = 0, current = 0, raf = 0, loaded = false;
+
+  const progress = () => {
+    const total = wrap.offsetHeight - hero.offsetHeight;
+    if (total <= 0) return 0;
+    return Math.min(1, Math.max(0, -wrap.getBoundingClientRect().top / total));
+  };
+
+  const render = () => {
+    raf = 0;
+    current += (target - current) * 0.2;
+    if (Math.abs(target - current) < 0.002) current = target;
+    if (video.readyState >= 2 && video.duration) {
+      const t = current * (video.duration - 0.05);
+      if (Math.abs(video.currentTime - t) > 0.005) video.currentTime = t;
+    }
+    if (current !== target) raf = requestAnimationFrame(render);
+  };
+
+  const update = () => {
+    target = progress();
+    if (!raf) raf = requestAnimationFrame(render);
+  };
+
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const mp4 = document.createElement("source");
+    mp4.src = video.dataset.mp4;
+    mp4.type = "video/mp4";
+    const webm = document.createElement("source");
+    webm.src = video.dataset.webm;
+    webm.type = "video/webm";
+    video.append(mp4, webm);
+    video.addEventListener("loadeddata", () => {
+      video.classList.add("is-ready");
+      update();
+    }, { once: true });
+    video.preload = "auto";
+    video.load();
+  };
+
+  const sync = () => {
+    if (mobile.matches && !reduced.matches) { load(); update(); }
+  };
+
+  window.addEventListener("scroll", () => { if (mobile.matches && !reduced.matches) update(); }, { passive: true });
+  window.addEventListener("resize", sync);
+  mobile.addEventListener("change", sync);
+  sync();
+})();
