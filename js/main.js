@@ -59,7 +59,7 @@
 const currentYear = document.getElementById('current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-/* Hero: spray video scrubbed by scroll (mobile only). The hero image stays at rest and dissolves into the video. */
+/* Hero: spray video scrubbed by scroll (mobile only). The hero image is the video's own first frame, so it starts seamlessly. */
 (() => {
   const wrap = document.querySelector(".hero-scroll");
   const hero = document.querySelector(".hero-scroll .hero");
@@ -86,7 +86,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
       const t = current * (video.duration - 0.05);
       if (Math.abs(video.currentTime - t) > 0.005) video.currentTime = t;
     }
-    video.style.opacity = ready ? String(smooth(0, 0.3, current)) : "0";
+    video.style.opacity = ready ? "1" : "0";
     if (current !== target) raf = requestAnimationFrame(render);
   };
 
