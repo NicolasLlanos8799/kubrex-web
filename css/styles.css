@@ -191,20 +191,18 @@ a { color: inherit; }
 }
 
 .hero-wordmark {
-  width: 100%;
-  margin: 0;
-  color: transparent;
-  background: linear-gradient(180deg, #fff 0%, #f6f6f7 49%, #b5b8bf 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  font-family: var(--font);
-  font-size: clamp(104px, 19.5vw, 310px);
-  font-weight: 800;
-  letter-spacing: -.078em;
-  line-height: .79;
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  line-height: 0;
   text-align: center;
-  white-space: nowrap;
-  text-shadow: 0 10px 42px rgba(0, 0, 0, .12);
+}
+
+.hero-wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 32px rgba(0, 0, 0, .18));
 }
 
 .hero-bottom {
@@ -288,7 +286,7 @@ a { color: inherit; }
   .desktop-nav { gap: 24px; }
   .desktop-nav a { font-size: 14px; }
   .header-cta { padding: 0 16px; font-size: 14px; }
-  .hero-wordmark { font-size: clamp(100px, 18vw, 190px); }
+  .hero-wordmark { width: 100%; }
   .hero-description { margin-right: 2%; }
 }
 
@@ -306,10 +304,7 @@ a { color: inherit; }
       linear-gradient(90deg, rgba(4, 8, 14, .12), transparent 78%);
   }
   .hero-inner { padding: 132px 26px 0; }
-  .hero-wordmark {
-    font-size: clamp(82px, 17vw, 140px);
-    letter-spacing: -.085em;
-  }
+  .hero-wordmark { width: 100%; }
   .hero-bottom {
     right: 26px;
     bottom: calc(30px + env(safe-area-inset-bottom, 0px));
@@ -333,7 +328,7 @@ a { color: inherit; }
   :root { --page-gutter: 24px; }
   .hero { min-height: 740px; }
   .hero-inner { padding-top: 128px; }
-  .hero-wordmark { font-size: clamp(70px, 17.8vw, 88px); }
+  .hero-wordmark { width: 100%; }
   .hero-image { object-position: 69% center; }
   .hero-bottom { right: 24px; left: 24px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); }
   .hero-copy h2 { font-size: clamp(35px, 9vw, 44px); }
