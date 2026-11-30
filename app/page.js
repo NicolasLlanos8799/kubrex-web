@@ -102,7 +102,11 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--large application-card--vehicles" href="https://www.kubrex.com.ar/aplicaciones/protector-caja-hilux" target="_blank" rel="noopener">
-                  <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Pick-up%20oscura%20al%20atardecer.png" alt="Caja de pick-up protegida con revestimiento negro" loading="lazy" />
+                  <span className="application-image-gallery" aria-label="Pick-ups y utilitarios: tres aplicaciones">
+                    <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Pick-up%20oscura%20al%20atardecer.png" alt="Pick-up con caja protegida" loading="lazy" />
+                    <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Camioneta%20plana%20bajo%20luz%20dorada.png" alt="Camioneta de trabajo" loading="lazy" />
+                    <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png" alt="Furgoneta de trabajo" loading="lazy" />
+                  </span>
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">02 <span>/ VEHÍCULOS DE TRABAJO</span></span>
@@ -135,7 +139,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--small application-card--industrial" href="https://www.kubrex.com.ar/aplicaciones/sinfines-cementado-antidesgaste" target="_blank" rel="noopener">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/0bc88e51-64d8-4514-b6dd-66db60ee4c6b/CADC364B-0C27-4A01-B61B-CB6AB4118B4F.JPG" alt="Componente industrial con recubrimiento antidesgaste" loading="lazy" />
+                  <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Sinf%C3%ADn%20industrial%20negro%20con%20reflejos%20dorados.png" alt="Componente industrial con recubrimiento antidesgaste" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">05 <span>/ EQUIPOS INDUSTRIALES</span></span>
