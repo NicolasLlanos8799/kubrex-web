@@ -580,23 +580,35 @@ a { color: inherit; }
   position: absolute;
   z-index: -2;
   inset: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3px;
+  display: block;
   overflow: hidden;
+  background: #10151b;
 }
-.application-image-gallery img {
-  position: relative;
-  inset: auto;
-  z-index: 0;
+.application-image-gallery .vehicle-slide {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  min-width: 0;
   object-fit: cover;
-  object-position: center;
+  object-position: center 54%;
+  opacity: 0;
+  animation: vehicle-carousel 12s infinite;
+  transition: filter .45s ease;
 }
-.application-card--vehicles:hover .application-image-gallery img { transform: scale(1.035); }
+.application-image-gallery .vehicle-slide--1 { animation-delay: 0s; }
+.application-image-gallery .vehicle-slide--2 { animation-delay: 4s; }
+.application-image-gallery .vehicle-slide--3 { animation-delay: 8s; }
+@keyframes vehicle-carousel {
+  0%, 3% { opacity: 0; }
+  7%, 29% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+.application-card--vehicles:hover .application-image-gallery img { filter: saturate(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .application-image-gallery .vehicle-slide { animation: none; opacity: 0; }
+  .application-image-gallery .vehicle-slide--1 { opacity: 1; }
+}
 
 .application-card--agro img { object-position: center 58%; }
 .application-card--vehicles img { object-position: center 54%; }
