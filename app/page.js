@@ -128,7 +128,7 @@ export default function HomePage() {
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">04 <span>/ CAMIONES Y EQUIPOS</span></span>
-                    <span className="application-title">Bateas, volcadores e hidrogrúas</span>
+                    <span className="application-title">Volcadores e hidrogrúas</span>
                     <span className="application-description">Recubrimiento de alta resistencia para el trabajo pesado.</span>
                   </span>
                   <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
