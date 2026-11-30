@@ -25,8 +25,8 @@ export default function HomePage() {
             </nav>
 
             <a className="header-cta" href="#contacto">
-              <span className="cta-full">Contactanos <svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
-              <span className="cta-short">Contactar</span>
+              <span className="cta-full">Contactanos</span>
+              <span className="cta-short">Contactanos</span>
             </a>
 
             <button className="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
@@ -39,7 +39,7 @@ export default function HomePage() {
             <a href="#tecnologia">Tecnología</a>
             <a href="#proyectos">Proyectos</a>
             <a href="#nosotros">Nosotros</a>
-            <a href="#contacto">Solicitar asesoramiento <svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+            <a href="#contacto">Contactanos</a>
           </nav>
         </header>
 
