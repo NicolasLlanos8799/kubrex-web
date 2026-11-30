@@ -91,7 +91,7 @@ export default function HomePage() {
 
               <div className="applications-grid">
                 <a className="application-card application-card--large application-card--agro" href="https://www.kubrex.com.ar/aplicaciones/autodescargable-antidesgaste" target="_blank" rel="noopener">
-                  <img src="/assets/soluciones/solucion-agro.webp" alt="Camioneta KUBREX junto a maquinaria agrícola" loading="lazy" />
+                  <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Cosecha%20al%20atardecer%20con%20KUBREX.png" alt="Camioneta KUBREX junto a maquinaria agrícola" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">01 <span>/ AGROINDUSTRIA</span></span>
@@ -102,7 +102,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--large application-card--vehicles" href="https://www.kubrex.com.ar/aplicaciones/protector-caja-hilux" target="_blank" rel="noopener">
-                  <img src="/assets/soluciones/solucion-transporte.webp" alt="Caja de pick-up protegida con revestimiento negro" loading="lazy" />
+                  <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Pick-up%20oscura%20al%20atardecer.png" alt="Caja de pick-up protegida con revestimiento negro" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">02 <span>/ VEHÍCULOS DE TRABAJO</span></span>
