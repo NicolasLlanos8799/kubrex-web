@@ -124,7 +124,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--small application-card--heavy" href="https://www.kubrex.com.ar/aplicaciones/hidrogruas-bateas-volcadores" target="_blank" rel="noopener">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/bd74d031-e2ce-417a-bccd-4fb1b1cc91ab/E0798E61-3B56-4890-AACD-E4B1C16ACAC1.JPG" alt="Equipo de transporte pesado protegido con recubrimiento KUBREX" loading="lazy" />
+                  <img src="/assets/soluciones/solucion-transporte.webp" alt="Equipo de transporte pesado protegido con recubrimiento KUBREX" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">04 <span>/ CAMIONES Y EQUIPOS</span></span>
