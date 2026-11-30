@@ -128,7 +128,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--small application-card--heavy" href="https://www.kubrex.com.ar/aplicaciones/hidrogruas-bateas-volcadores" target="_blank" rel="noopener">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/bd74d031-e2ce-417a-bccd-4fb1b1cc91ab/E0798E61-3B56-4890-AACD-E4B1C16ACAC1.JPG" alt="Camión volcador con caja volcadora negra al atardecer" loading="lazy" />
+                  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LmqSmQCW0ChedDbsb7zoEZlAOF/c4e627e8-3cc2-4296-b154-745870d9b87f.jpg" alt="Camión volcador con caja volcadora negra al atardecer" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">04 <span>/ CAMIONES Y EQUIPOS</span></span>
