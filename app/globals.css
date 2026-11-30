@@ -241,16 +241,18 @@ a { color: inherit; }
 
 .headline-primary {
   display: block;
-  font-size: clamp(64px, 9.1vw, 140px);
+  font-size: clamp(64px, 9.5vw, 150px);
   white-space: nowrap;
 }
 
 .headline-secondary {
   display: block;
-  margin-top: .08em;
-  font-size: clamp(48px, 6.15vw, 94px);
+  margin-top: .025em;
+  font-size: clamp(64px, 9.5vw, 150px);
   white-space: nowrap;
 }
+
+.hl-a, .hl-b { display: block; }
 
 .headline-break { display: none; }
 
@@ -356,8 +358,8 @@ a { color: inherit; }
   .desktop-nav { gap: 24px; }
   .desktop-nav a { font-size: 14px; }
   .header-cta { padding: 0 16px; font-size: 14px; }
-  .headline-primary { font-size: clamp(58px, 8.5vw, 88px); }
-  .headline-secondary { font-size: clamp(42px, 5.9vw, 64px); }
+  .headline-primary { font-size: clamp(54px, 8.2vw, 92px); }
+  .headline-secondary { font-size: clamp(54px, 8.2vw, 92px); }
   .hero-description { margin-right: 2%; }
 }
 
