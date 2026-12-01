@@ -20,7 +20,6 @@ export default function HomePage() {
             <nav className="desktop-nav" aria-label="Navegación principal">
               <a href="#soluciones">Soluciones</a>
               <a href="#tecnologia">Tecnología</a>
-              <a href="#proyectos">Proyectos</a>
               <a href="#nosotros">Nosotros</a>
             </nav>
 
@@ -37,7 +36,6 @@ export default function HomePage() {
           <nav className="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
             <a href="#soluciones">Soluciones</a>
             <a href="#tecnologia">Tecnología</a>
-            <a href="#proyectos">Proyectos</a>
             <a href="#nosotros">Nosotros</a>
             <a href="#contacto">Contactanos</a>
           </nav>
@@ -188,31 +186,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="technology-features">
-                <article className="technology-feature">
-                  <span className="technology-feature-number">01</span>
-                  <div>
-                    <h3>RESISTENCIA</h3>
-                    <p>Protección frente al desgaste, la abrasión y los impactos del uso intensivo.</p>
-                  </div>
-                </article>
-                <article className="technology-feature">
-                  <span className="technology-feature-number">02</span>
-                  <div>
-                    <h3>APLICACIÓN CONTINUA</h3>
-                    <p>Una membrana uniforme, sin juntas, para cubrir y proteger la superficie.</p>
-                  </div>
-                </article>
-                <article className="technology-feature">
-                  <span className="technology-feature-number">03</span>
-                  <div>
-                    <h3>CURADO RÁPIDO</h3>
-                    <p>La poliurea aplicada con equipos especializados cura en segundos.</p>
-                  </div>
-                </article>
-              </div>
-
-              <p className="technology-note">El sistema y la preparación se definen según el tipo de superficie y las condiciones de cada proyecto.</p>
             </div>
           
 
@@ -273,55 +246,6 @@ export default function HomePage() {
           </div>
       </section>
 
-          <section className="projects" id="proyectos" aria-labelledby="projects-title">
-            <div className="projects-inner">
-              <div className="projects-heading">
-                <div>
-                  <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS Y APLICACIONES</span>
-                  <h2 id="projects-title">PROTECCIÓN<br /><span>EN ACCIÓN.</span></h2>
-                </div>
-                <p className="projects-lead">Soluciones aplicadas a superficies reales y entornos de trabajo exigentes. Cada proyecto parte de entender qué necesita protegerse.</p>
-              </div>
-
-              <div className="projects-showcase">
-                <article className="project-feature">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/59e2d5e7-4e26-4026-9a39-06fd51b03a8f/00609269-51CA-465E-8BCF-F148FFB19A75_1_102_o.jpeg" alt="Camión utilitario con superficie de carga protegida con Rhino Linings" loading="lazy" />
-                  <div className="project-image-shade"></div>
-                  <div className="project-feature-content">
-                    <span className="project-tag">01 / TRANSPORTE</span>
-                    <h3>LISTO PARA<br />EL TRABAJO.</h3>
-                    <p>Recubrimiento de alta resistencia para superficies de carga de vehículos utilitarios.</p>
-                  </div>
-                  <span className="project-photo-index">KUBREX — RHINO LININGS</span>
-                </article>
-
-                <div className="projects-side">
-                  <article className="project-secondary project-secondary--agro">
-                    <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/e09c5a3f-e53d-401f-b02d-a731e81c54af/IMG_3713.jpeg" alt="Aplicaciones KUBREX para el sector agroindustrial" loading="lazy" />
-                    <div className="project-image-shade"></div>
-                    <div className="project-secondary-content">
-                      <span className="project-tag">02 / AGROINDUSTRIA</span>
-                      <h3>EQUIPOS PARA<br />EL TRABAJO INTENSIVO.</h3>
-                    </div>
-                  </article>
-                  <article className="project-secondary project-secondary--roof">
-                    <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/e728285c-3d04-4de1-ac32-a2f7c1505734/IMG_1797.png" alt="Aplicación de recubrimiento impermeabilizante sobre cubierta" loading="lazy" />
-                    <div className="project-image-shade"></div>
-                    <div className="project-secondary-content">
-                      <span className="project-tag">03 / CUBIERTAS</span>
-                      <h3>PROTECCIÓN FRENTE<br />A LA HUMEDAD.</h3>
-                    </div>
-                  </article>
-                </div>
-              </div>
-
-              <div className="projects-footer">
-                <p>¿TENÉS UNA SUPERFICIE QUE NECESITA PROTECCIÓN?</p>
-                <a href="#contacto">CONVERSEMOS SOBRE TU PROYECTO <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </section>
-
           <section className="about" id="nosotros" aria-labelledby="about-title">
             <div className="about-inner">
               <div className="about-topline">
@@ -332,8 +256,7 @@ export default function HomePage() {
               <div className="about-layout">
                 <div className="about-copy">
                   <h2 id="about-title">PROTEGEMOS<br /><span>LO QUE</span><br />HACE AVANZAR<br />TU TRABAJO.</h2>
-                  <p className="about-intro">En KUBREX nos especializamos en recubrimientos de poliurea de alta resistencia para proteger, impermeabilizar y extender la vida útil de vehículos, maquinaria y estructuras.</p>
-                  <p className="about-description">Trabajamos con tecnología internacional Rhino Linings y soluciones adaptadas a las exigencias de cada superficie y actividad.</p>
+                  <p className="about-intro">En KUBREX nos especializamos en recubrimientos de poliurea de alta resistencia para proteger, impermeabilizar y extender la vida útil de vehículos, maquinaria y estructuras. Somos aplicadores oficiales de Rhino Linings en Argentina.</p>
                 </div>
 
                 <div className="about-visual">
@@ -342,30 +265,6 @@ export default function HomePage() {
                   <div className="about-visual-label">
                     <span>PROTECCIÓN DE ALTO DESEMPEÑO</span>
                     <strong>KUBREX</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div className="about-credentials">
-                <div className="about-credential">
-                  <span className="about-credential-mark">01</span>
-                  <div>
-                    <h3>ESPECIALIZACIÓN</h3>
-                    <p>Soluciones técnicas para vehículos, agroindustria, cubiertas y superficies industriales.</p>
-                  </div>
-                </div>
-                <div className="about-credential">
-                  <span className="about-credential-mark">02</span>
-                  <div>
-                    <h3>TECNOLOGÍA INTERNACIONAL</h3>
-                    <p>Trabajamos con sistemas Rhino Linings para aplicaciones de protección de alto desempeño.</p>
-                  </div>
-                </div>
-                <div className="about-credential">
-                  <span className="about-credential-mark">03</span>
-                  <div>
-                    <h3>APLICADORES OFICIALES</h3>
-                    <p>KUBREX es aplicador oficial de Rhino Linings en Argentina.</p>
                   </div>
                 </div>
               </div>
@@ -424,7 +323,6 @@ export default function HomePage() {
               <nav className="footer-nav" aria-label="Navegación del pie">
                 <a href="#soluciones">Soluciones</a>
                 <a href="#tecnologia">Tecnología</a>
-                <a href="#proyectos">Proyectos</a>
                 <a href="#nosotros">Nosotros</a>
                 <a href="#contacto">Contacto</a>
               </nav>
