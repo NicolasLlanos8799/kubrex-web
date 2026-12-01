@@ -1,12 +1,12 @@
 import Script from "next/script";
+import LoaderMark from "./loader-mark";
 
 export default function HomePage() {
   return (
     <>
       <div className="loader" id="loader" role="status" aria-label="KUBREX, cargando">
           <div className="loader-logo">
-            <img className="loader-ghost" src="/assets/wordmark.png" alt="" aria-hidden="true" />
-            <img className="loader-fill" src="/assets/wordmark.png" alt="" aria-hidden="true" />
+            <LoaderMark />
           </div>
           <span className="loader-line" aria-hidden="true"></span>
         </div>
