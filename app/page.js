@@ -260,12 +260,8 @@ export default function HomePage() {
                 </div>
 
                 <div className="about-visual">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/e09c5a3f-e53d-401f-b02d-a731e81c54af/IMG_3713.jpeg" alt="Aplicaciones de recubrimiento KUBREX para el trabajo en el sector agroindustrial" loading="lazy" />
+                  <img src="/assets/nosotros-kubrex.webp" alt="Caja de pick-up con recubrimiento de poliurea frente al cartel de KUBREX" loading="lazy" />
                   <div className="about-visual-overlay"></div>
-                  <div className="about-visual-label">
-                    <span>PROTECCIÓN DE ALTO DESEMPEÑO</span>
-                    <strong>KUBREX</strong>
-                  </div>
                 </div>
               </div>
 
