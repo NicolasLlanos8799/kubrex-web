@@ -35,7 +35,7 @@
   const loader = document.querySelector("#loader");
   if (!loader) { root.classList.remove("is-loading"); return; }
 
-  const MIN_MS = 1900;
+  const MIN_MS = 3300;
   const MAX_MS = 20000;      // never block the page longer than this on a slow connection
   const start = performance.now();
   let finished = false;

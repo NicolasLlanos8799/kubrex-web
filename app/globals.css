@@ -765,7 +765,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   position: relative;
   width: clamp(300px, 82vw, 1200px);
   transform-origin: center;
-  animation: loader-breathe 2.6s ease-in-out 1.6s infinite;
+  animation: loader-breathe 2.6s ease-in-out 3.2s infinite;
 }
 
 .loader-mark { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 22px rgba(255, 255, 255, .12)); }
@@ -773,7 +773,25 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 .lm-ghost path { opacity: .1; }
 
-/* The frame draws itself, then fills in */
+/* 1. The letters K U B R E are written one after another */
+.lm-letter {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: translate(-22px, 0) skewX(-14deg) scaleY(.7);
+  animation: lm-letter .5s cubic-bezier(.2, .9, .25, 1) calc(.15s + var(--i) * .16s) forwards;
+}
+
+/* 2. Then the X cuts in */
+.lm-x {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 30% 50%;
+  transform: translateX(-26px) scale(.72) skewX(-12deg);
+  animation: lm-x .55s cubic-bezier(.2, .9, .25, 1) 1.15s forwards;
+}
+
+/* 3. Finally the rest of the details: the frame draws itself and fills in */
 .lm-frame {
   fill-opacity: 0;
   stroke: #fff;
@@ -782,23 +800,14 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation:
-    lm-draw 1.1s cubic-bezier(.65, 0, .35, 1) .1s forwards,
-    lm-fill .5s ease-out .95s forwards;
-}
-
-/* Letters slam in one by one, slanted like the logo */
-.lm-letter {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transform: translate(-26px, 0) skewX(-14deg) scaleY(.7);
-  animation: lm-letter .55s cubic-bezier(.2, .9, .25, 1) calc(.55s + var(--i) * .11s) forwards;
+    lm-draw 1.1s cubic-bezier(.65, 0, .35, 1) 1.65s forwards,
+    lm-fill .5s ease-out 2.5s forwards;
 }
 
 /* A light sweep that keeps running while the page loads */
 .lm-shine {
   transform: translateX(0) skewX(-16deg);
-  animation: lm-shine 1.7s cubic-bezier(.5, 0, .3, 1) 1.5s infinite;
+  animation: lm-shine 1.7s cubic-bezier(.5, 0, .3, 1) 3.1s infinite;
 }
 
 .loader-line {
@@ -821,6 +830,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 @keyframes lm-draw { to { stroke-dashoffset: 0; } }
 @keyframes lm-fill { to { fill-opacity: 1; stroke-width: 0; } }
+@keyframes lm-x { to { opacity: 1; transform: none; } }
 @keyframes lm-letter { to { opacity: 1; transform: translate(0, 0) skewX(0) scaleY(1); } }
 @keyframes lm-shine { 0% { transform: translateX(0) skewX(-16deg); } 70%, 100% { transform: translateX(720px) skewX(-16deg); } }
 @keyframes lm-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
@@ -829,7 +839,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .loader-logo { animation: none; }
   .lm-frame { animation: none; fill-opacity: 1; stroke-width: 0; stroke-dashoffset: 0; }
-  .lm-letter { animation: none; opacity: 1; transform: none; }
+  .lm-letter, .lm-x { animation: none; opacity: 1; transform: none; }
   .lm-shine { animation: none; display: none; }
   .loader-line::after { animation: none; transform: none; }
 }

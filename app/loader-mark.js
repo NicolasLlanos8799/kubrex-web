@@ -6,6 +6,9 @@ export default function LoaderMark() {
   return (
     <svg className="loader-mark" viewBox="8 12 562 152" aria-hidden="true" focusable="false">
       <defs>
+        {/* Splits the frame into the X (right of a slanted cut) and everything else */}
+        <clipPath id="lm-clip-x"><polygon points="476,0 580,0 580,170 440,170" /></clipPath>
+        <clipPath id="lm-clip-rest"><polygon points="0,0 477,0 441,170 0,170" /></clipPath>
         <mask id="loader-shine-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="580" height="170">
           <path d={FRAME} fill="#fff" fillRule="evenodd" />
           {LETTERS.map((d, i) => <path key={i} d={d} fill="#fff" fillRule="evenodd" />)}
@@ -23,10 +26,17 @@ export default function LoaderMark() {
         {LETTERS.map((d, i) => <path key={i} d={d} fillRule="evenodd" />)}
       </g>
 
-      <path className="lm-frame" d={FRAME} pathLength="1" fillRule="evenodd" />
       {LETTERS.map((d, i) => (
         <path key={i} className="lm-letter" style={{ "--i": i }} d={d} fillRule="evenodd" />
       ))}
+
+      <g clipPath="url(#lm-clip-x)">
+        <path className="lm-x" d={FRAME} fillRule="evenodd" />
+      </g>
+
+      <g clipPath="url(#lm-clip-rest)">
+        <path className="lm-frame" d={FRAME} pathLength="1" fillRule="evenodd" />
+      </g>
 
       <g mask="url(#loader-shine-mask)">
         <rect className="lm-shine" x="-120" y="-10" width="150" height="190" fill="url(#loader-shine-grad)" />
