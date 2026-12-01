@@ -1677,7 +1677,8 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .about { padding: 82px 26px 76px; }
   .about-layout { grid-template-columns: 1fr; gap: 38px; }
   .about-copy h2 { font-size: clamp(54px, 10vw, 78px); }
-  .about-visual { min-height: 480px; }
+  .about-visual { min-height: 0; aspect-ratio: 4 / 3; }
+  .about-visual img { object-position: center 50%; }
   .about-credentials { gap: 24px; margin-top: 62px; }
 }
 
@@ -1687,7 +1688,6 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .about-location { max-width: 130px; text-align: right; line-height: 1.5; }
   .about-copy h2 { font-size: clamp(48px, 11.8vw, 62px); }
   .about-intro { margin-top: 22px; font-size: 17px; }
-  .about-visual { min-height: 400px; }
   .about-credentials { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; }
   .about-credential p { max-width: 100%; }
   .about-network { align-items: flex-start; flex-direction: column; gap: 12px; margin-top: 42px; }
