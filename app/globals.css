@@ -214,6 +214,11 @@ a { color: inherit; }
   object-position: center center;
 }
 
+/* Desktop: zoom in anchored to the left so the person is partly cropped by the right edge (like on mobile) */
+@media (min-width: 821px) {
+  .hero-image, .hero-video { transform: scale(1.22); transform-origin: 18% 58%; }
+}
+
 .hero-overlay {
   position: absolute;
   z-index: -1;
