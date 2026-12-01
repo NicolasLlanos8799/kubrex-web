@@ -216,7 +216,7 @@ a { color: inherit; }
 
 /* Desktop: zoom in anchored to the left so the person is partly cropped by the right edge (like on mobile) */
 @media (min-width: 821px) {
-  .hero-image, .hero-video { transform: scale(1.22); transform-origin: 18% 58%; }
+  .hero-image, .hero-video { transform: scale(1.1); transform-origin: 12% 58%; }
 }
 
 .hero-overlay {
