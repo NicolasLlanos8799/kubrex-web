@@ -1,15 +1,11 @@
 import Script from "next/script";
-import LoaderMark from "./loader-mark";
 
 export default function HomePage() {
   return (
     <>
       <div className="loader" id="loader" role="status" aria-label="KUBREX, cargando">
-          <div className="loader-logo">
-            <LoaderMark />
-          </div>
-          <span className="loader-line" aria-hidden="true"></span>
-        </div>
+        <img className="loader-ghost" src="/assets/wordmark.png" alt="" aria-hidden="true" />
+      </div>
 
         <header className="site-header">
           <div className="header-inner">
@@ -433,6 +429,7 @@ export default function HomePage() {
             </div>
           </footer>
         </main>
+      <Script src="/loader.js" strategy="afterInteractive" />
       <Script src="/main.js" strategy="afterInteractive" />
     </>
   );

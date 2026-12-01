@@ -35,7 +35,6 @@
   const loader = document.querySelector("#loader");
   if (!loader) { root.classList.remove("is-loading"); return; }
 
-  const MIN_MS = 3300;
   const MAX_MS = 20000;      // never block the page longer than this on a slow connection
   const start = performance.now();
   let finished = false;
@@ -52,7 +51,12 @@
     if (document.readyState === "complete") resolve();
     else window.addEventListener("load", resolve, { once: true });
   });
-  const minTime = new Promise((resolve) => setTimeout(resolve, Math.max(0, MIN_MS - (performance.now() - start))));
+  /* Wait for the spray animation (loader.js) to finish; fall back to a timer if it never reports. */
+  const minTime = new Promise((resolve) => {
+    if (window.kubrexLoaderDone) { resolve(); return; }
+    window.addEventListener("kubrex-loader-ready", resolve, { once: true });
+    setTimeout(resolve, 7000);
+  });
 
   /* The loader stays until the page, the minimum animation time and the heavy hero video are all ready. */
   const heroReady = Promise.resolve().then(() => window.kubrexHeroReady);   // read after the whole script ran
