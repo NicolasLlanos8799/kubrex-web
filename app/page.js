@@ -169,13 +169,13 @@ export default function HomePage() {
                   <h2 id="technology-title">NO ES SOLO<br />UN <span>RECUBRIMIENTO.</span></h2>
                   <p className="technology-intro">Es una barrera de protección de alto desempeño. KUBREX trabaja con tecnología de poliurea Rhino Linings para crear recubrimientos diseñados para superficies que necesitan soportar condiciones exigentes.</p>
                   <a className="technology-link" href="#contacto">
-                    <span className="technology-link-icon" aria-hidden="true">↗</span>
+                    <span className="technology-link-icon" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
                     <span>Hablemos de tu proyecto</span>
                   </a>
                 </div>
 
                 <div className="technology-visual">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/59e2d5e7-4e26-4026-9a39-06fd51b03a8f/00609269-51CA-465E-8BCF-F148FFB19A75_1_102_o.jpeg" alt="Superficie de carga protegida con recubrimiento Rhino Linings" loading="lazy" />
+                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/e728285c-3d04-4de1-ac32-a2f7c1505734/IMG_1797.png" alt="Aplicación de recubrimiento Rhino Linings sobre una superficie" loading="lazy" />
                   <div className="technology-visual-shade"></div>
                   <div className="technology-stamp">
                     <span>TECNOLOGÍA</span>
@@ -240,7 +240,7 @@ export default function HomePage() {
               <div className="process-bottom">
                 <span className="process-bottom-mark">K /</span>
                 <p>UN PROCESO PROFESIONAL.<br /><strong>UNA PROTECCIÓN DURADERA.</strong></p>
-                <a href="#contacto" className="process-cta">CONSULTÁ POR TU PROYECTO <span aria-hidden="true">↗</span></a>
+                <a href="#contacto" className="process-cta">CONSULTÁ POR TU PROYECTO</a>
               </div>
             </div>
           </div>
@@ -272,7 +272,7 @@ export default function HomePage() {
               <div className="about-network">
                 <span>UNA RED QUE CRECE</span>
                 <p>¿Querés formar parte de nuestra red de aplicadores?</p>
-                <a href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX">SUMATE A KUBREX <span aria-hidden="true">↗</span></a>
+                <a href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX">SUMATE A KUBREX</a>
               </div>
             </div>
           
@@ -292,7 +292,7 @@ export default function HomePage() {
                     <strong>HABLEMOS POR WHATSAPP</strong>
                     <span>+54 9 342 463-9391</span>
                   </span>
-                  <span className="contact-whatsapp-arrow" aria-hidden="true">↗</span>
+                  <span className="contact-whatsapp-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
                 </a>
 
                 <div className="contact-details">
@@ -302,7 +302,7 @@ export default function HomePage() {
                   </div>
                   <div className="contact-detail">
                     <span>UBICACIÓN</span>
-                    <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831<br />Franck, Santa Fe, Argentina ↗</a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831<br />Franck, Santa Fe, Argentina</a>
                   </div>
                   <div className="contact-detail">
                     <span>HORARIOS</span>
@@ -329,7 +329,7 @@ export default function HomePage() {
             </div>
             <div className="footer-bottom">
               <span>© <span id="current-year">2026</span> KUBREX. TODOS LOS DERECHOS RESERVADOS.</span>
-              <a href="#inicio">VOLVER ARRIBA ↑</a>
+              <a href="#inicio">VOLVER ARRIBA</a>
             </div>
           </footer>
         </main>

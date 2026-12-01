@@ -1849,3 +1849,5 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .footer-nav { gap: 14px 18px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 14px; margin-top: 34px; }
 }
+.technology-link-icon .arr { width: 20px; height: 20px; }
+.contact-whatsapp-arrow .arr { width: 22px; height: 22px; }
