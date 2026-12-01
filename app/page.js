@@ -175,7 +175,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="technology-visual">
-                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/e728285c-3d04-4de1-ac32-a2f7c1505734/IMG_1797.png" alt="Aplicación de recubrimiento Rhino Linings sobre una superficie" loading="lazy" />
+                  <img src="/assets/tecnologia-kubrex.webp" alt="Aplicador de KUBREX proyectando poliurea Rhino Linings sobre una cubierta" loading="lazy" />
                   <div className="technology-visual-shade"></div>
                   <div className="technology-stamp">
                     <span>TECNOLOGÍA</span>
