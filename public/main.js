@@ -63,14 +63,14 @@
 const currentYear = document.getElementById('current-year');
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
-/* Hero: spray video scrubbed by scroll (mobile only). The hero image is the video's own first frame, so it starts seamlessly. */
+/* Hero: spray video scrubbed by scroll (mobile and desktop, each with its own video). The hero image is the video's own first frame, so it starts seamlessly. */
 (() => {
   const wrap = document.querySelector(".hero-scroll");
   const hero = document.querySelector(".hero-scroll .hero");
   const video = document.querySelector(".hero-video");
   if (!wrap || !hero || !video) return;
 
-  const mobile = window.matchMedia("(max-width: 820px)");
+  const mobile = window.matchMedia("(max-width: 820px)");   // picks which video file is used
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let target = 0, current = 0, raf = 0, loaded = false, ready = false;
 
@@ -95,7 +95,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   };
 
   const update = () => {
-    if (!mobile.matches || reduced.matches) return;
+    if (reduced.matches) return;
     target = progress();
     if (!raf) raf = requestAnimationFrame(render);
   };
@@ -107,7 +107,9 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   const load = () => {
     if (loaded) return;
     loaded = true;
-    const url = video.canPlayType("video/mp4") ? video.dataset.mp4 : video.dataset.webm;
+    const mp4 = video.canPlayType("video/mp4");
+    const d = video.dataset;
+    const url = mobile.matches ? (mp4 ? d.mp4 : d.webm) : (mp4 ? d.mp4Desktop : d.webmDesktop);
     const onReady = () => { ready = true; update(); resolveHero(); };
     const direct = () => {            // fallback: let the browser stream it
       video.addEventListener("loadeddata", onReady, { once: true });
@@ -123,7 +125,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   };
 
   const sync = () => {
-    if (mobile.matches && !reduced.matches) { load(); update(); }
+    if (!reduced.matches) { load(); update(); }
     else resolveHero();
   };
 
@@ -167,7 +169,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   if (cta) {
     cta.addEventListener("click", (event) => {
       const section = document.querySelector(cta.getAttribute("href"));
-      if (!section || !mobile.matches || reduced.matches || !ready) return;   // otherwise: normal anchor jump
+      if (!section || reduced.matches || !ready) return;   // otherwise: normal anchor jump
       event.preventDefault();
       stopPlaying();
       playHero(section);
@@ -176,7 +178,6 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
 
   window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("resize", sync);
-  mobile.addEventListener("change", sync);
   sync();
 })();
 

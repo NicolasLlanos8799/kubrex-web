@@ -48,10 +48,12 @@ export default function HomePage() {
           <section className="hero" id="inicio" aria-labelledby="hero-title">
             <picture className="hero-media">
               <source media="(max-width: 820px)" srcSet="/assets/hero-mobile.webp" />
+              <source media="(min-width: 821px)" srcSet="/assets/hero-desktop.webp" />
               <img className="hero-image" src="/assets/kubrex-hero.webp" alt="Aplicación profesional de recubrimiento de poliurea sobre una superficie industrial" />
             </picture>
             <video className="hero-video" muted playsInline preload="none" tabIndex="-1" aria-hidden="true"
-              data-mp4="/assets/hero-spray.mp4" data-webm="/assets/hero-spray.webm"></video>
+              data-mp4="/assets/hero-spray.mp4" data-webm="/assets/hero-spray.webm"
+              data-mp4-desktop="/assets/hero-spray-desktop.mp4" data-webm-desktop="/assets/hero-spray-desktop.webm"></video>
             <div className="hero-overlay" aria-hidden="true"></div>
 
             <div className="hero-inner">
