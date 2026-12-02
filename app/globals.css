@@ -2011,3 +2011,11 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (prefers-reduced-motion: reduce) {
   .header-inner { transition: none; }
 }
+
+
+/* Preserve the original KUBREX navbar logo artwork and colors. */
+.site-header .brand img {
+  filter: none;
+  opacity: 1;
+  mix-blend-mode: normal;
+}
