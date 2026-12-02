@@ -2013,9 +2013,9 @@ body { color: var(--kub-black); background: var(--kub-white); }
 }
 
 
-/* Preserve the original KUBREX navbar logo artwork and colors. */
+/* Navbar logo: use the dark wordmark on the new light header. */
 .site-header .brand img {
-  filter: none;
+  filter: brightness(0);
   opacity: 1;
   mix-blend-mode: normal;
 }
