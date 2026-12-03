@@ -178,7 +178,7 @@ export default function HomePage() {
                   <img src="/assets/tecnologia-kubrex.webp" alt="Aplicador de KUBREX proyectando poliurea Rhino Linings sobre una cubierta" loading="lazy" />
                   <div className="technology-visual-shade"></div>
                   <div className="technology-stamp">
-                    <img className="technology-logo" src="https://www.pngkit.com/png/detail/416-4168626_home-rhino-logo-rhino-linings-logo.png" alt="Rhino Linings" loading="lazy" />
+                    <img className="technology-logo" src="/assets/rhinolinings.webp" alt="Rhino Linings" loading="lazy" />
                   </div>
                   <span className="technology-visual-caption">PROTECCIÓN APLICADA A LA SUPERFICIE</span>
                 </div>
