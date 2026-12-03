@@ -1052,6 +1052,19 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   .technology-copy h2 { font-size: clamp(48px, 12vw, 62px); }
   .technology-intro { margin-top: 22px; font-size: 16px; }
   .technology-visual { min-height: 400px; }
+  /* On narrow screens, keep the caption horizontal so it doesn't collide
+     with the TECHNOLOGÍA label or the RHINO LININGS lockup. */
+  .technology-visual-caption {
+    top: 18px;
+    right: 18px;
+    left: 18px;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 8px;
+    line-height: 1.3;
+    letter-spacing: .16em;
+  }
+  .technology-stamp { right: 18px; bottom: 22px; left: 18px; gap: 8px; }
   .technology-stamp strong { font-size: 64px; }
   .technology-features { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; }
   .technology-feature p { max-width: 100%; }
