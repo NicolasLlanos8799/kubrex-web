@@ -2120,3 +2120,18 @@ body { color: var(--kub-black); background: var(--kub-white); }
     transform: scale(1.08);
   }
 }
+
+
+/* Smaller Rhino Linings mark, anchored to the left */
+.technology-stamp {
+  right: auto;
+  left: clamp(24px, 4vw, 56px);
+  width: min(20%, 160px);
+}
+@media (max-width: 820px) {
+  .technology-stamp {
+    right: auto;
+    left: 18px;
+    width: min(32%, 128px);
+  }
+}
