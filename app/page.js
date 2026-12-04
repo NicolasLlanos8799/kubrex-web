@@ -238,7 +238,7 @@ export default function HomePage() {
               <div className="process-bottom">
                 <span className="process-bottom-mark">K /</span>
                 <p>UN PROCESO PROFESIONAL.<br /><strong>UNA PROTECCIÓN DURADERA.</strong></p>
-                <a href="#contacto" className="process-cta">CONSULTÁ POR TU PROYECTO</a>
+                <a href="#contacto" className="process-cta">CONSULTÁ POR TU PROYECTO <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </div>
