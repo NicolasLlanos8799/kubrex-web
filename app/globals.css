@@ -3031,3 +3031,10 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (max-width: 820px) {
   .network h3 { font-size: clamp(44px, 12.5vw, 76px); }
 }
+
+/* Network row: no ring around the button; give masked lines room so "¿" never clips */
+.network-cta, .network-cta:hover { animation: none; box-shadow: none; }
+.network .ln {
+  padding: .16em .12em .24em;
+  margin: -.16em -.12em -.24em;
+}
