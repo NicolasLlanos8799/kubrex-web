@@ -257,7 +257,9 @@ export default function HomePage() {
             </div>
           
 
-      <div className="contact" id="contacto" aria-labelledby="contact-title">
+          </section>
+
+          <section className="contact" id="contacto" aria-labelledby="contact-title">
             <div className="contact-inner">
               <div className="contact-heading">
                 <span className="section-kicker"><span className="kicker-line"></span> ACERCATE A KUBREX</span>
@@ -292,8 +294,7 @@ export default function HomePage() {
 
               <LocationMap />
             </div>
-          </div>
-      </section>
+          </section>
 
           <footer className="site-footer">
             <div className="footer-main">
