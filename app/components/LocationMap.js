@@ -120,7 +120,6 @@ export default function LocationMap() {
         <span ref={zoomRef} />
       </div>
       <div className="contact-map-bar">
-        <span>FRANCK, SANTA FE · ARGENTINA</span>
         <div>
           <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">CÓMO LLEGAR</a>
         </div>
