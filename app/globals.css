@@ -2655,8 +2655,6 @@ body { color: var(--kub-black); background: var(--kub-white); }
 
   .process-number,
   .process-step--featured .process-number {
-    color: #111111 !important;
-    -webkit-text-stroke: 0;
     font-size: 80px;
     letter-spacing: -.07em;
   }
@@ -2714,3 +2712,127 @@ body { color: var(--kub-black); background: var(--kub-white); }
 
 /* Heading reveal (must out-rank the hidden state above) */
 .process-anim .process-heading > .is-in { opacity: 1; transform: none; }
+
+/* ==========================================================
+   Process v3: standalone section + rich scroll animations
+   ========================================================== */
+@property --nf { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.process { border-radius: 0; }
+
+/* masked line reveal */
+.process .ln { display: block; overflow: hidden; padding-top: .16em; margin-top: -.16em; }
+.process .ln > span { display: block; }
+.process-heading h2 .gray { color: #777777; }
+
+/* number: outline that gets filled with a sweep */
+.process-number,
+.process-step--featured .process-number {
+  color: transparent;
+  -webkit-text-stroke: 2px #111111;
+  background: linear-gradient(90deg, #111111 var(--nf), transparent var(--nf));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* hidden initial states (only when JS is on) */
+.pv3 .section-kicker .kicker-line { transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.pv3 .process-heading.is-in .kicker-line,
+.pv3 .process-heading > .is-in .kicker-line { transform: none; }
+
+.pv3 .ln > span { transform: translateY(115%); transition: transform 1s cubic-bezier(.16,.85,.2,1); }
+.pv3 .is-in .ln > span { transform: none; }
+.pv3 .is-in .ln:nth-child(2) > span { transition-delay: .12s; }
+.pv3 .process-step .ln:nth-child(1) > span { transition-delay: .35s; }
+.pv3 .process-step .ln:nth-child(2) > span { transition-delay: .5s; }
+
+.pv3 .process-lead,
+.pv3 .process-step-body p,
+.pv3 .process-step-label { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.pv3 .process-lead.is-in,
+.pv3 .is-in .process-step-body p,
+.pv3 .is-in .process-step-label { opacity: 1; transform: none; }
+.pv3 .process-lead.is-in { transition-delay: .3s; }
+.pv3 .is-in .process-step-label { transition-delay: .1s; }
+.pv3 .is-in .process-step-body p { transition-delay: .7s; }
+.pv3 .process-step-label { clip-path: inset(0 100% 0 0 round 999px); transition: clip-path .8s cubic-bezier(.2,.7,.2,1), opacity .4s ease, transform .8s ease; }
+.pv3 .is-in .process-step-label { clip-path: inset(0 0 0 0 round 999px); }
+
+.pv3 .is-in .process-number { animation: pv-fill 1.2s cubic-bezier(.5,0,.2,1) .15s forwards; }
+@keyframes pv-fill { from { --nf: 0%; } to { --nf: 101%; } }
+
+/* connector line fills as you scroll (desktop) */
+@media (min-width: 821px) {
+  .process-sequence { gap: 0; }
+  .process-step,
+  .process-step:first-child,
+  .process-step--featured { padding-right: clamp(24px, 3.5vw, 64px); }
+  .process-step::after { width: calc(var(--fill, 0) * 100%); transition: none; }
+  .pv3 .process-step::before { transform: scale(0); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  .pv3 .process-step.is-reached::before { transform: scale(1); }
+}
+
+/* animated surface illustrations */
+.pv-art { display: block; width: 100%; max-width: 340px; height: auto; margin-top: 30px; overflow: hidden; }
+.pv-art .pa-base { stroke: rgba(17,17,17,.2); stroke-width: 2; }
+.pv-art .pa-rough { fill: rgba(17,17,17,.1); stroke: rgba(17,17,17,.55); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 4 4; }
+.pv-art .pa-clean { stroke: #111111; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 320; stroke-dashoffset: 320; }
+.pv-art .pa-wipe { fill: #111111; opacity: 0; }
+.pv-art .pa-dust { fill: rgba(17,17,17,.55); opacity: 0; }
+.pv-art .pa-band { fill: #111111; transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.pv-art .pa-gun { opacity: 0; }
+.pv-art .pa-gun-body { fill: #111111; }
+.pv-art .pa-spray { stroke: #111111; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 3 5; }
+.pv-art .pa-shield { fill: none; stroke: #111111; stroke-width: 3.5; stroke-linejoin: round; stroke-dasharray: 200; stroke-dashoffset: 200; }
+.pv-art .pa-check { fill: none; stroke: #111111; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 50; stroke-dashoffset: 50; }
+.pv-art .pa-shine { fill: rgba(255,255,255,.55); }
+.pv-art .pa-ray { stroke: #111111; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+
+/* 01 · cleaning wipe */
+.is-in .pv-art--1 .pa-clean { animation: pa-draw 1.7s cubic-bezier(.5,0,.2,1) .9s forwards; }
+.is-in .pv-art--1 .pa-rough { animation: pa-fade 1.7s linear .9s forwards; }
+.is-in .pv-art--1 .pa-wipe { animation: pa-sweep 1.7s cubic-bezier(.5,0,.2,1) .9s forwards; }
+.is-in .pv-art--1 .pa-dust { animation: pa-dust 1.6s ease-out forwards; }
+.is-in .pv-art--1 .d1 { animation-delay: 1.0s; } .is-in .pv-art--1 .d2 { animation-delay: 1.3s; } .is-in .pv-art--1 .d3 { animation-delay: 1.6s; } .is-in .pv-art--1 .d4 { animation-delay: 1.9s; } .is-in .pv-art--1 .d5 { animation-delay: 2.2s; }
+@keyframes pa-draw { to { stroke-dashoffset: 0; } }
+@keyframes pa-fade { to { opacity: 0; } }
+@keyframes pa-sweep { 0% { opacity: 1; transform: translateX(0); } 92% { opacity: 1; } 100% { opacity: 0; transform: translateX(314px); } }
+@keyframes pa-dust { 0% { opacity: 0; transform: translateY(0); } 25% { opacity: .9; } 100% { opacity: 0; transform: translateY(-36px); } }
+
+/* 02 · spray gun lays down the coating */
+.is-in .pv-art--2 .pa-band { animation: pa-grow 2.2s cubic-bezier(.45,0,.25,1) .9s forwards; }
+.is-in .pv-art--2 .pa-gun { animation: pa-gun 2.2s cubic-bezier(.45,0,.25,1) .9s forwards; }
+.is-in .pv-art--2 .pa-spray { animation: pa-flow .5s linear .9s infinite; }
+@keyframes pa-grow { to { transform: scaleX(1); } }
+@keyframes pa-gun { 0% { opacity: 1; transform: translateX(0); } 94% { opacity: 1; } 100% { opacity: 0; transform: translateX(320px); } }
+@keyframes pa-flow { to { stroke-dashoffset: -8; } }
+
+/* 03 · sealed + protected */
+.is-in .pv-art--3 .pa-band { animation: pa-grow .8s cubic-bezier(.45,0,.25,1) .8s forwards; }
+.is-in .pv-art--3 .pa-shield { animation: pa-draw 1.2s cubic-bezier(.5,0,.2,1) 1.3s forwards; }
+.is-in .pv-art--3 .pa-check { animation: pa-draw .6s ease-out 2.3s forwards; }
+.is-in .pv-art--3 .pa-shine { animation: pa-shine 2.4s ease-in-out 2.6s infinite; }
+.is-in .pv-art--3 .pa-ray { animation: pa-ray .5s ease-out forwards; }
+.is-in .pv-art--3 .r1 { animation-delay: 2.7s; } .is-in .pv-art--3 .r2 { animation-delay: 2.8s; } .is-in .pv-art--3 .r3 { animation-delay: 2.9s; } .is-in .pv-art--3 .r4 { animation-delay: 3s; }
+@keyframes pa-shine { 0% { transform: translateX(0); } 55%, 100% { transform: translateX(420px); } }
+@keyframes pa-ray { 0% { opacity: 0; transform: scale(.4); } 100% { opacity: 1; transform: scale(1); } }
+.pv-art--3 .pa-ray { transform-box: fill-box; transform-origin: center; }
+
+@media (max-width: 820px) {
+  .pv-art { max-width: 100%; margin-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv3 .ln > span, .pv3 .process-lead, .pv3 .process-step-body p, .pv3 .process-step-label { transform: none; opacity: 1; clip-path: none; transition: none; }
+  .pv3 .section-kicker .kicker-line { transform: none; }
+  .process-number { -webkit-text-stroke: 0; color: #111111; background: none; }
+  .pv-art .pa-clean { stroke-dashoffset: 0; } .pv-art .pa-rough { opacity: 0; }
+  .pv-art .pa-band { transform: none; } .pv-art .pa-shield, .pv-art .pa-check { stroke-dashoffset: 0; }
+  .pv-art .pa-ray { opacity: 1; } .pv-art * { animation: none !important; }
+}
+.process-heading h2 .ln > span { color: #111111; }
+.process-heading h2 .ln > .gray { color: #777777; }
+
+/* settle numbers into solid ink once the sweep ends */
+.pv3 .is-in .process-number { animation: pv-fill 1.2s cubic-bezier(.5,0,.2,1) .15s forwards, pv-solid .01s 1.35s forwards; }
+@keyframes pv-solid { to { color: #111111; } }

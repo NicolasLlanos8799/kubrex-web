@@ -190,20 +190,39 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   sync();
 })();
 
-/* Process section: reveal pieces gradually while scrolling */
+/* Process section: staged reveals + scroll-linked connector line */
 (() => {
   const section = document.querySelector(".process");
   if (!section || !("IntersectionObserver" in window)) return;
-  const targets = section.querySelectorAll(".process-heading > div, .process-lead, .process-step, .process-bottom");
-  section.classList.add("process-anim");
+  const targets = section.querySelectorAll(".process-heading > div, .process-lead, .process-step");
+  section.classList.add("pv3");
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("is-in");
       io.unobserve(e.target);
     });
-  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: 0.25, rootMargin: "0px 0px -6% 0px" });
   targets.forEach((t) => io.observe(t));
+
+  const seq = section.querySelector(".process-sequence");
+  const steps = seq ? Array.from(seq.querySelectorAll(".process-step")) : [];
+  const desktop = window.matchMedia("(min-width: 821px)");
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const line = () => {
+    if (!desktop.matches) { steps.forEach((s) => { s.style.removeProperty("--fill"); s.classList.add("is-reached"); }); return; }
+    const r = seq.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const p = clamp((vh * 0.85 - r.top) / (vh * 0.55));
+    steps.forEach((s, i) => {
+      const f = clamp(p * steps.length - i);
+      s.style.setProperty("--fill", f.toFixed(3));
+      s.classList.toggle("is-reached", f > 0.02);
+    });
+  };
+  window.addEventListener("scroll", line, { passive: true });
+  window.addEventListener("resize", line);
+  line();
 })();
 
 /* Process carousel (mobile): counter + progress bar that follow the swipe */

@@ -181,12 +181,14 @@ export default function HomePage() {
             </div>
           
 
-      <div className="process" id="proceso" aria-labelledby="process-title">
+</section>
+
+          <section className="process" id="proceso" aria-labelledby="process-title">
             <div className="process-inner">
               <div className="process-heading">
                 <div>
                   <span className="section-kicker"><span className="kicker-line"></span> EL PROCESO KUBREX</span>
-                  <h2 id="process-title">PRECISIÓN EN<br /><span>CADA ETAPA.</span></h2>
+                  <h2 id="process-title"><span className="ln"><span>PRECISIÓN EN</span></span><span className="ln"><span className="gray">CADA ETAPA.</span></span></h2>
                 </div>
                 <p className="process-lead">El resultado empieza mucho antes de aplicar el producto. Cada etapa es importante para lograr una superficie correctamente preparada y protegida.</p>
               </div>
@@ -198,10 +200,16 @@ export default function HomePage() {
                     <span className="process-step-label">PREPARACIÓN</span>
                   </div>
                   <div className="process-step-body">
-                    <h3>PREPARAR<br />LA SUPERFICIE.</h3>
+                    <h3><span className="ln"><span>PREPARAR</span></span><span className="ln"><span>LA SUPERFICIE.</span></span></h3>
                     <p>Se limpia y acondiciona la superficie para favorecer la adherencia del recubrimiento.</p>
                   </div>
-                  <span className="process-step-index">01 — 03</span>
+                  <svg className="pv-art pv-art--1" viewBox="0 0 320 96" aria-hidden="true">
+                    <path className="pa-rough" d="M0 80 L14 66 L22 78 L38 60 L50 76 L66 64 L80 79 L98 62 L112 76 L130 58 L146 78 L160 66 L176 79 L196 61 L210 76 L228 63 L244 78 L262 65 L280 79 L300 68 L320 80 Z" />
+                    <line className="pa-base" x1="0" y1="80" x2="320" y2="80" />
+                    <line className="pa-clean" x1="0" y1="80" x2="320" y2="80" pathLength="320" />
+                    <rect className="pa-wipe" x="0" y="52" width="6" height="34" rx="3" />
+                    <circle className="pa-dust d1" cx="40" cy="60" r="3" /><circle className="pa-dust d2" cx="110" cy="56" r="2.5" /><circle className="pa-dust d3" cx="170" cy="58" r="3" /><circle className="pa-dust d4" cx="230" cy="55" r="2.5" /><circle className="pa-dust d5" cx="290" cy="60" r="3" />
+                  </svg>
                 </article>
 
                 <article className="process-step process-step--featured">
@@ -210,10 +218,20 @@ export default function HomePage() {
                     <span className="process-step-label">APLICACIÓN</span>
                   </div>
                   <div className="process-step-body">
-                    <h3>APLICAR CON<br />EQUIPO ESPECIALIZADO.</h3>
+                    <h3><span className="ln"><span>APLICAR CON</span></span><span className="ln"><span>EQUIPO ESPECIALIZADO.</span></span></h3>
                     <p>La poliurea se proyecta en caliente y a alta presión para formar una capa continua y uniforme.</p>
                   </div>
-                  <span className="process-step-index">02 — 03</span>
+                  <svg className="pv-art pv-art--2" viewBox="0 0 320 96" aria-hidden="true">
+                    <line className="pa-base" x1="0" y1="80" x2="320" y2="80" />
+                    <rect className="pa-band" x="0" y="70" width="320" height="10" />
+                    <g className="pa-gun">
+                      <path className="pa-gun-body" d="M0 30 L26 26 L26 12 L58 12 L58 22 L74 22 L74 31 L64 31 L64 44 L52 44 L52 31 L26 31 Z" />
+                      <line className="pa-spray s1" x1="0" y1="31" x2="-18" y2="70" />
+                      <line className="pa-spray s2" x1="0" y1="31" x2="-6" y2="70" />
+                      <line className="pa-spray s3" x1="0" y1="31" x2="6" y2="70" />
+                      <line className="pa-spray s4" x1="0" y1="31" x2="18" y2="70" />
+                    </g>
+                  </svg>
                 </article>
 
                 <article className="process-step">
@@ -222,15 +240,20 @@ export default function HomePage() {
                     <span className="process-step-label">RESULTADO</span>
                   </div>
                   <div className="process-step-body">
-                    <h3>PROTEGER.<br />SEGUIR TRABAJANDO.</h3>
+                    <h3><span className="ln"><span>PROTEGER.</span></span><span className="ln"><span>SEGUIR TRABAJANDO.</span></span></h3>
                     <p>El material cura en segundos y la superficie puede quedar lista en pocas horas, según el sistema aplicado.</p>
                   </div>
-                  <span className="process-step-index">03 — 03</span>
+                  <svg className="pv-art pv-art--3" viewBox="0 0 320 96" aria-hidden="true">
+                    <rect className="pa-band pa-band--solid" x="0" y="70" width="320" height="10" />
+                    <path className="pa-shield" d="M160 4 L190 14 V34 C190 48 176 58 160 64 C144 58 130 48 130 34 V14 Z" pathLength="200" />
+                    <path className="pa-check" d="M146 34 L156 44 L176 22" pathLength="50" />
+                    <rect className="pa-shine" x="-60" y="70" width="50" height="10" />
+                    <line className="pa-ray r1" x1="196" y1="10" x2="206" y2="2" /><line className="pa-ray r2" x1="124" y1="10" x2="114" y2="2" /><line className="pa-ray r3" x1="200" y1="30" x2="214" y2="30" /><line className="pa-ray r4" x1="120" y1="30" x2="106" y2="30" />
+                  </svg>
                 </article>
               </div>
             </div>
-          </div>
-      </section>
+          </section>
 
           <section className="about" id="nosotros" aria-labelledby="about-title">
             <div className="about-inner">
