@@ -1,11 +1,27 @@
 import "./globals.css";
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://kubrex.com.ar";
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: "KUBREX | Recubrimientos de alta resistencia con poliurea",
   description:
     "KUBREX. Recubrimientos de alta resistencia con poliurea para proteger vehículos, maquinaria, techos y superficies industriales.",
-  icons: {
-    icon: "/assets/logo-circle.png",
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    siteName: "KUBREX",
+    title: "KUBREX | Recubrimientos de poliurea",
+    description:
+      "Protección de alta resistencia para camionetas, maquinaria y superficies industriales. Franck, Santa Fe.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "KUBREX | Recubrimientos de poliurea",
+    description:
+      "Protección de alta resistencia para camionetas, maquinaria y superficies industriales.",
   },
 };
 
