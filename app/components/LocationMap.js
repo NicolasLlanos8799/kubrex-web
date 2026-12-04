@@ -3,9 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
-// Franck, Santa Fe, Argentina (San Martín 3831).
-// TODO: replace with the exact coordinates of the shop (right click on Google Maps -> copy coordinates).
-const PLACE = [-31.59, -61.4];
+// KUBREX · San Martín 3831, Franck, Santa Fe, Argentina (from Google Maps).
+const PLACE = [-31.5715437, -60.9343338];
 const ARGENTINA = { center: [-38.4, -64.5], zoom: 4 };
 const FINAL_ZOOM = 17;
 const FLY_SECONDS = 7.5;
