@@ -249,14 +249,21 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="about-network">
-                <span>UNA RED QUE CRECE</span>
-                <p>¿Querés formar parte de nuestra red de aplicadores?</p>
-                <a href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX">SUMATE A KUBREX</a>
+              <div className="network">
+                <div className="network-copy">
+                  <span className="network-kicker"><i></i>UNA RED QUE CRECE</span>
+                  <h3><span className="ln"><span>¿QUERÉS FORMAR PARTE</span></span><span className="ln"><span>DE NUESTRA <em>RED DE APLICADORES?</em></span></span></h3>
+                </div>
+                <a className="network-cta" href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX"><span>SUMATE A KUBREX</span></a>
               </div>
             </div>
-          
 
+            <div className="network-marquee" aria-hidden="true">
+              <div className="network-track">
+                <span>UNA RED QUE CRECE <b>/</b></span><span className="o">SUMATE A KUBREX <b>/</b></span><span>UNA RED QUE CRECE <b>/</b></span><span className="o">SUMATE A KUBREX <b>/</b></span>
+                <span>UNA RED QUE CRECE <b>/</b></span><span className="o">SUMATE A KUBREX <b>/</b></span><span>UNA RED QUE CRECE <b>/</b></span><span className="o">SUMATE A KUBREX <b>/</b></span>
+              </div>
+            </div>
           </section>
 
           <section className="contact" id="contacto" aria-labelledby="contact-title">

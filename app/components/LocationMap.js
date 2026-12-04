@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 
 // KUBREX · San Martín 3831, Franck, Santa Fe, Argentina (from Google Maps).
@@ -17,7 +17,6 @@ export default function LocationMap() {
   const apiRef = useRef(null);
   const coordRef = useRef(null);
   const zoomRef = useRef(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let map;
@@ -37,10 +36,11 @@ export default function LocationMap() {
         zoomSnap: 0.25
       });
 
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-        subdomains: "abcd",
+      // OpenStreetMap tiles need no API key. They are darkened with a CSS filter (see .kx-tiles).
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        className: "kx-tiles",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
@@ -68,7 +68,6 @@ export default function LocationMap() {
       map.on("mouseout", () => map.scrollWheelZoom.disable());
 
       apiRef.current = { map, pinEl };
-      setReady(true);
 
       io = new IntersectionObserver(
         (entries) => {
@@ -89,12 +88,6 @@ export default function LocationMap() {
     };
   }, []);
 
-  function setArrived(on) {
-    const pin = apiRef.current?.pinEl();
-    if (!pin) return;
-    pin.classList.toggle("is-arrived", on);
-    if (!on) pin.classList.remove("is-drop");
-  }
 
   function fly() {
     const a = apiRef.current;
@@ -117,13 +110,6 @@ export default function LocationMap() {
     map.flyTo(PLACE, FINAL_ZOOM, { duration: FLY_SECONDS, easeLinearity: 0.1 });
   }
 
-  function replay() {
-    const a = apiRef.current;
-    if (!a) return;
-    setArrived(false);
-    a.map.setView(ARGENTINA.center, ARGENTINA.zoom, { animate: false });
-    setTimeout(fly, 400);
-  }
 
   return (
     <div className="contact-map" ref={wrapRef}>
@@ -136,7 +122,6 @@ export default function LocationMap() {
       <div className="contact-map-bar">
         <span>FRANCK, SANTA FE · ARGENTINA</span>
         <div>
-          <button type="button" onClick={replay} disabled={!ready}>REPETIR RECORRIDO</button>
           <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">CÓMO LLEGAR</a>
         </div>
       </div>

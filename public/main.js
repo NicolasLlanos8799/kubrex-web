@@ -247,3 +247,14 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   window.addEventListener("resize", update);
   update();
 })();
+
+/* Network band: reveal on scroll */
+(() => {
+  const el = document.querySelector(".network");
+  if (!el || !("IntersectionObserver" in window)) return;
+  el.classList.add("rv");
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { el.classList.add("is-in"); io.disconnect(); }
+  }, { threshold: 0.3 });
+  io.observe(el);
+})();
