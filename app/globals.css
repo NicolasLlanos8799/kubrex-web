@@ -2541,3 +2541,26 @@ body { color: var(--kub-black); background: var(--kub-white); }
   .contact-map-bar button, .contact-map-bar a { padding: 12px 14px; letter-spacing: .1em; }
   .contact-map .leaflet-bottom.leaflet-right { display: none; }
 }
+
+/* Links without arrows: give them a clear button shape */
+.hero-link,
+.technology-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 15px 28px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.hero-link:hover,
+.technology-link:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
+}

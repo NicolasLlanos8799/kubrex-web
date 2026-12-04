@@ -66,7 +66,6 @@ export default function HomePage() {
                 <div className="hero-copy">
                   <h2 id="hero-title" className="visually-hidden">Recubrimientos de alta resistencia con poliurea</h2>
                   <a className="hero-link" href="#soluciones">
-                    <span className="arrow-circle" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                     <span>Conocé nuestras soluciones</span>
                   </a>
                 </div>
@@ -99,7 +98,6 @@ export default function HomePage() {
                     <span className="application-title">Maquinaria agrícola</span>
                     <span className="application-description">Tolvas, sinfines, autodescargables y equipos de alto desgaste.</span>
                   </span>
-                  <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                 </a>
 
                 <a className="application-card application-card--large application-card--vehicles" href="https://www.kubrex.com.ar/aplicaciones/protector-caja-hilux" target="_blank" rel="noopener">
@@ -114,7 +112,6 @@ export default function HomePage() {
                     <span className="application-title">Pick-ups y utilitarios</span>
                     <span className="application-description">Cajas de carga, furgones y flotas de uso intensivo.</span>
                   </span>
-                  <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                 </a>
 
                 <a className="application-card application-card--small application-card--roofs" href="https://www.kubrex.com.ar/aplicaciones/impermeabilizacion-techos" target="_blank" rel="noopener">
@@ -125,7 +122,6 @@ export default function HomePage() {
                     <span className="application-title">Techos y cubiertas</span>
                     <span className="application-description">Protección continua contra filtraciones y desgaste.</span>
                   </span>
-                  <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                 </a>
 
                 <a className="application-card application-card--small application-card--heavy" href="https://www.kubrex.com.ar/aplicaciones/hidrogruas-bateas-volcadores" target="_blank" rel="noopener">
@@ -136,7 +132,6 @@ export default function HomePage() {
                     <span className="application-title">Volcadores e hidrogrúas</span>
                     <span className="application-description">Recubrimiento de alta resistencia para el trabajo pesado.</span>
                   </span>
-                  <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                 </a>
 
                 <a className="application-card application-card--small application-card--industrial" href="https://www.kubrex.com.ar/aplicaciones/sinfines-cementado-antidesgaste" target="_blank" rel="noopener">
@@ -147,7 +142,6 @@ export default function HomePage() {
                     <span className="application-title">Tolvas, bateas y mixers</span>
                     <span className="application-description">Recubrimiento antidesgaste para transporte y procesamiento de materiales.</span>
                   </span>
-                  <span className="application-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24"><path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5"/></svg></span>
                 </a>
               </div>
               <div className="applications-foot">
@@ -170,8 +164,7 @@ export default function HomePage() {
                   <h2 id="technology-title">NO ES SOLO<br />UN <span>RECUBRIMIENTO.</span></h2>
                   <p className="technology-intro">Es una barrera de protección de alto desempeño. KUBREX trabaja con tecnología de poliurea Rhino Linings para crear recubrimientos diseñados para superficies que necesitan soportar condiciones exigentes.</p>
                   <a className="technology-link" href="#contacto">
-                    <span className="technology-link-icon" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-                    <span>Hablemos de tu proyecto</span>
+                    <span>Consultanos por tu camioneta o equipo</span>
                   </a>
                 </div>
 
@@ -279,7 +272,7 @@ export default function HomePage() {
                     <strong>ESCRIBINOS POR WHATSAPP</strong>
                     <span>+54 9 342 463-9391</span>
                   </span>
-                  <span className="contact-whatsapp-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+                  
                 </a>
               </div>
 

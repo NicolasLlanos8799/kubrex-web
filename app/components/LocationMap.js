@@ -98,7 +98,7 @@ export default function LocationMap() {
         <span>FRANCK, SANTA FE · ARGENTINA</span>
         <div>
           <button type="button" onClick={replay} disabled={!ready}>REPETIR RECORRIDO</button>
-          <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">CÓMO LLEGAR ↗</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">CÓMO LLEGAR</a>
         </div>
       </div>
     </div>
