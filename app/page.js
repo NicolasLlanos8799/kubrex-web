@@ -251,8 +251,8 @@ export default function HomePage() {
 
               <div className="network">
                 <div className="network-copy">
-                  <span className="network-kicker">UNA RED QUE CRECE</span>
-                  <p>¿Querés formar parte de nuestra red de aplicadores?</p>
+                  <span className="section-kicker"><span className="kicker-line"></span> UNA RED QUE CRECE</span>
+                  <h3><span className="ln"><span>¿QUERÉS FORMAR</span></span><span className="ln"><span>PARTE DE NUESTRA</span></span><span className="ln"><span className="gray">RED DE APLICADORES?</span></span></h3>
                 </div>
                 <a className="network-cta" href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX"><span>SUMATE A KUBREX</span></a>
               </div>
