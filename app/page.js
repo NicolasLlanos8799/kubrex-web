@@ -199,6 +199,7 @@ export default function HomePage() {
 
               <div className="process-sequence">
                 <article className="process-step">
+                  <span className="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg></span>
                   <div className="process-step-top">
                     <span className="process-number">01</span>
                     <span className="process-step-label">PREPARACIÓN</span>
@@ -211,6 +212,7 @@ export default function HomePage() {
                 </article>
 
                 <article className="process-step process-step--featured">
+                  <span className="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
                   <div className="process-step-top">
                     <span className="process-number">02</span>
                     <span className="process-step-label">APLICACIÓN</span>
@@ -223,6 +225,7 @@ export default function HomePage() {
                 </article>
 
                 <article className="process-step">
+                  <span className="process-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.7-8 9-4.8-1.3-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
                   <div className="process-step-top">
                     <span className="process-number">03</span>
                     <span className="process-step-label">RESULTADO</span>

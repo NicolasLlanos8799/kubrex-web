@@ -2151,40 +2151,24 @@ body { color: var(--kub-black); background: var(--kub-white); }
   position: relative;
   min-height: 0;
   margin: 0;
-  padding: 54px 0 0;
+  padding: 0;
   justify-content: flex-start;
   gap: 0;
   border: 0;
-  border-top: 2px solid rgba(17,17,17,.16);
   background: transparent;
   color: #111111;
 }
-/* node on the line */
-.process-step::before {
-  content: "";
-  position: absolute;
-  top: -9px;
-  left: 0;
-  width: 16px;
-  height: 16px;
+.process-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 26px;
+  place-items: center;
   border-radius: 50%;
   background: #111111;
-  border: 2px solid #111111;
+  color: #ffffff;
 }
-/* progress segment of the line */
-.process-step::after {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 0;
-  width: 64px;
-  height: 2px;
-  background: #111111;
-}
-.process-step:last-of-type::before {
-  background: #111111;
-  box-shadow: 0 0 0 6px rgba(17,17,17,.12);
-}
+.process-icon svg { width: 26px; height: 26px; }
 
 .process-step-top,
 .process-step--featured .process-step-top {
@@ -2258,25 +2242,15 @@ body { color: var(--kub-black); background: var(--kub-white); }
 /* Mobile: vertical timeline with rail on the left */
 @media (max-width: 560px) {
   .process-sequence { grid-template-columns: 1fr; gap: 0; }
-  .process-sequence::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    bottom: 8px;
-    left: 7px;
-    width: 2px;
-    background: rgba(17,17,17,.16);
-  }
   .process-step,
   .process-step:first-child,
   .process-step--featured {
     margin: 0;
-    padding: 0 0 46px 44px;
+    padding: 0 0 52px;
     border: 0;
   }
   .process-step:last-of-type { padding-bottom: 0; }
-  .process-step::before { top: 6px; left: 0; }
-  .process-step::after { display: none; }
+  .process-icon { width: 48px; height: 48px; margin-bottom: 20px; }
   .process-step-top,
   .process-step--featured .process-step-top { gap: 12px; }
   .process-number,
@@ -2300,5 +2274,69 @@ body { color: var(--kub-black); background: var(--kub-white); }
     width: 100%;
     justify-content: space-between;
     margin: 6px 0 0;
+  }
+}
+
+/* Scroll reveal: elements appear one after another (only when JS is running) */
+.process-anim .process-heading > div,
+.process-anim .process-lead,
+.process-anim .process-icon,
+.process-anim .process-step-label,
+.process-anim .process-number,
+.process-anim .process-step-body h3,
+.process-anim .process-step-body p,
+.process-anim .process-bottom {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1), color .9s ease;
+}
+.process-anim .process-icon { transform: scale(.6); }
+.process-anim .is-in .process-icon,
+.process-anim .is-in.process-icon { transform: none; }
+.process-anim .is-in,
+.process-anim .is-in .process-icon,
+.process-anim .is-in .process-step-label,
+.process-anim .is-in .process-number,
+.process-anim .is-in .process-step-body h3,
+.process-anim .is-in .process-step-body p {
+  opacity: 1;
+  transform: none;
+}
+.process-anim .is-in .process-icon { transition-delay: 0s; }
+.process-anim .is-in .process-step-label { transition-delay: .12s; }
+.process-anim .is-in .process-number { transition-delay: .22s; }
+.process-anim .is-in .process-step-body h3 { transition-delay: .36s; }
+.process-anim .is-in .process-step-body p { transition-delay: .5s; }
+.process-anim .process-lead { transition-delay: .15s; }
+/* the outlined number fills in once visible */
+.process-anim .is-in .process-number,
+.process-anim .is-in .process-step--featured .process-number { color: #111111; }
+@media (prefers-reduced-motion: reduce) {
+  .process-anim .process-heading > div,
+  .process-anim .process-lead,
+  .process-anim .process-icon,
+  .process-anim .process-step-label,
+  .process-anim .process-number,
+  .process-anim .process-step-body h3,
+  .process-anim .process-step-body p,
+  .process-anim .process-bottom { opacity: 1; transform: none; transition: none; }
+}
+
+/* About (desktop): bigger, portrait image as the visual anchor */
+@media (min-width: 1025px) {
+  .about-layout {
+    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    align-items: center;
+    gap: clamp(40px, 5vw, 88px);
+  }
+  .about-copy h2 { font-size: clamp(52px, 5.3vw, 88px); }
+  .about-visual {
+    aspect-ratio: 4 / 4.6;
+    max-height: 92vh;
+    width: 100%;
+  }
+  .about-visual img {
+    object-position: center 45%;
+    transform: none;
   }
 }

@@ -189,3 +189,19 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   window.addEventListener("scroll", sync, { passive: true });
   sync();
 })();
+
+/* Process section: reveal pieces gradually while scrolling */
+(() => {
+  const section = document.querySelector(".process");
+  if (!section || !("IntersectionObserver" in window)) return;
+  const targets = section.querySelectorAll(".process-heading > div, .process-lead, .process-step, .process-bottom");
+  section.classList.add("process-anim");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+  targets.forEach((t) => io.observe(t));
+})();
