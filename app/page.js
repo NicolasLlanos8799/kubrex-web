@@ -268,34 +268,33 @@ export default function HomePage() {
       <div className="contact" id="contacto" aria-labelledby="contact-title">
             <div className="contact-inner">
               <div className="contact-heading">
-                <span className="section-kicker"><span className="kicker-line"></span> HABLEMOS DE TU PROYECTO</span>
+                <span className="section-kicker"><span className="kicker-line"></span> ACERCATE A KUBREX</span>
                 <h2 id="contact-title">¿QUÉ<br /><span>NECESITÁS</span><br />PROTEGER?</h2>
-                <p>Contanos qué superficie querés proteger. Nuestro equipo puede orientarte para encontrar la solución adecuada.</p>
-              </div>
+                <p>Traé tu camioneta, tu equipo o tu maquinaria. Escribinos para coordinar y te orientamos sobre la solución adecuada.</p>
 
-              <div className="contact-content">
-                <a className="contact-whatsapp" href="https://wa.me/5493424639391?text=Hola%20KUBREX%2C%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener noreferrer">
+                <a className="contact-whatsapp" href="https://wa.me/5493424639391?text=Hola%20KUBREX%2C%20quiero%20consultar%20por%20un%20recubrimiento%20para%20mi%20camioneta%20o%20equipo." target="_blank" rel="noopener noreferrer">
                   <span className="contact-whatsapp-copy">
                     <small>CONTACTO DIRECTO</small>
-                    <strong>HABLEMOS POR WHATSAPP</strong>
+                    <strong>ESCRIBINOS POR WHATSAPP</strong>
                     <span>+54 9 342 463-9391</span>
                   </span>
                   <span className="contact-whatsapp-arrow" aria-hidden="true"><svg className="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
                 </a>
+              </div>
 
-                <div className="contact-details">
-                  <div className="contact-detail">
-                    <span>EMAIL</span>
-                    <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
-                  </div>
-                  <div className="contact-detail">
-                    <span>UBICACIÓN</span>
-                    <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831<br />Franck, Santa Fe, Argentina</a>
-                  </div>
-                  <div className="contact-detail">
-                    <span>HORARIOS</span>
-                    <p>Lunes a viernes<br />09:00 a 17:00</p>
-                  </div>
+              <div className="contact-card">
+                <span className="contact-card-title">DÓNDE ENCONTRARNOS</span>
+                <div className="contact-detail">
+                  <span>UBICACIÓN</span>
+                  <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831<br />Franck, Santa Fe, Argentina</a>
+                </div>
+                <div className="contact-detail">
+                  <span>HORARIOS</span>
+                  <p>Lunes a viernes<br />09:00 a 17:00</p>
+                </div>
+                <div className="contact-detail">
+                  <span>EMAIL</span>
+                  <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
                 </div>
               </div>
             </div>
