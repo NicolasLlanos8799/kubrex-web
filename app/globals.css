@@ -2339,22 +2339,20 @@ body { color: var(--kub-black); background: var(--kub-white); }
   .process-anim .process-bottom { opacity: 1; transform: none; transition: none; }
 }
 
-/* About (desktop): bigger, portrait image as the visual anchor */
+/* About (desktop): same landscape crop as before, but much larger */
 @media (min-width: 1025px) {
   .about-layout {
-    grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+    grid-template-columns: minmax(0, .68fr) minmax(0, 1.32fr);
     align-items: center;
-    gap: clamp(40px, 5vw, 88px);
+    gap: clamp(36px, 4.5vw, 80px);
   }
-  .about-copy h2 { font-size: clamp(52px, 5.3vw, 88px); }
+  .about-copy h2 { font-size: clamp(48px, 4.7vw, 80px); }
   .about-visual {
-    aspect-ratio: 4 / 4.6;
-    max-height: 92vh;
+    aspect-ratio: 4 / 3;
     width: 100%;
   }
   .about-visual img {
-    object-position: center 45%;
-    transform: none;
+    object-position: center 52%;
+    transform: scale(1.08);
   }
 }
-.process-anim .process-heading > .is-in { opacity: 1; transform: none; }
