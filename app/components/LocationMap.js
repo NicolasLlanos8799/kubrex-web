@@ -3,15 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 
-// Franck, Santa Fe, Argentina (San Martín 3831). Adjust if the pin needs to be exact.
-const PLACE = [-31.5833, -61.7833];
+// Franck, Santa Fe, Argentina (San Martín 3831).
+// TODO: replace with the exact coordinates of the shop (right click on Google Maps -> copy coordinates).
+const PLACE = [-31.59, -61.4];
 const ARGENTINA = { center: [-38.4, -64.5], zoom: 4 };
-const FINAL_ZOOM = 16;
+const FINAL_ZOOM = 17;
+const FLY_SECONDS = 7.5;
+
+const fmt = (v) => `${v < 0 ? "-" : ""}${Math.abs(v).toFixed(4)}°`;
 
 export default function LocationMap() {
   const wrapRef = useRef(null);
   const mapEl = useRef(null);
-  const mapRef = useRef(null);
+  const apiRef = useRef(null);
+  const coordRef = useRef(null);
+  const zoomRef = useRef(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -31,27 +37,38 @@ export default function LocationMap() {
         attributionControl: true,
         zoomSnap: 0.25
       });
-      mapRef.current = { map, L };
 
       L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
         subdomains: "abcd",
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
       }).addTo(map);
-
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
       const icon = L.divIcon({
-        className: "map-pin",
-        html: '<span class="map-pin-pulse"></span><span class="map-pin-dot"></span><span class="map-pin-label">KUBREX</span>',
-        iconSize: [0, 0]
+        className: "kx-marker",
+        iconSize: [40, 52],
+        iconAnchor: [20, 52],
+        html:
+          '<div class="kx-pin"><span class="kx-pulse"></span>' +
+          '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C6 33 1 25 1 18a19 19 0 0 1 38 0c0 7-5 15-19 33z" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="20" cy="18" r="7" fill="#111"/></svg>' +
+          '<div class="kx-card"><small>KUBREX</small><strong>San Martín 3831</strong><span>Franck, Santa Fe, Argentina</span></div></div>'
       });
-      L.marker(PLACE, { icon, keyboard: false }).addTo(map);
+      const marker = L.marker(PLACE, { icon, keyboard: false, interactive: false }).addTo(map);
+      const pinEl = () => marker.getElement()?.querySelector(".kx-pin");
 
-      // Wheel zoom only after the visitor clicks the map (so page scrolling is not hijacked)
+      const updateHud = () => {
+        const c = map.getCenter();
+        if (coordRef.current) coordRef.current.textContent = `${fmt(c.lat)}  ${fmt(c.lng)}`;
+        if (zoomRef.current) zoomRef.current.textContent = `ZOOM ×${Math.round(Math.pow(2, map.getZoom() - ARGENTINA.zoom))}`;
+      };
+      map.on("move zoom", updateHud);
+      updateHud();
+
       map.on("click focus", () => map.scrollWheelZoom.enable());
       map.on("mouseout", () => map.scrollWheelZoom.disable());
 
+      apiRef.current = { map, pinEl };
       setReady(true);
 
       io = new IntersectionObserver(
@@ -73,27 +90,50 @@ export default function LocationMap() {
     };
   }, []);
 
+  function setArrived(on) {
+    const pin = apiRef.current?.pinEl();
+    if (!pin) return;
+    pin.classList.toggle("is-arrived", on);
+    if (!on) pin.classList.remove("is-drop");
+  }
+
   function fly() {
-    const m = mapRef.current;
-    if (!m) return;
+    const a = apiRef.current;
+    if (!a) return;
+    const { map, pinEl } = a;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const arrive = () => {
+      const pin = pinEl();
+      if (!pin) return;
+      pin.classList.add("is-drop");
+      setTimeout(() => pin.classList.add("is-arrived"), 650);
+    };
     if (reduce) {
-      m.map.setView(PLACE, FINAL_ZOOM, { animate: false });
+      map.setView(PLACE, FINAL_ZOOM, { animate: false });
+      const pin = pinEl();
+      if (pin) pin.classList.add("is-drop", "is-arrived");
       return;
     }
-    m.map.flyTo(PLACE, FINAL_ZOOM, { duration: 6, easeLinearity: 0.2 });
+    map.once("moveend", arrive);
+    map.flyTo(PLACE, FINAL_ZOOM, { duration: FLY_SECONDS, easeLinearity: 0.1 });
   }
 
   function replay() {
-    const m = mapRef.current;
-    if (!m) return;
-    m.map.setView(ARGENTINA.center, ARGENTINA.zoom, { animate: false });
-    setTimeout(fly, 350);
+    const a = apiRef.current;
+    if (!a) return;
+    setArrived(false);
+    a.map.setView(ARGENTINA.center, ARGENTINA.zoom, { animate: false });
+    setTimeout(fly, 400);
   }
 
   return (
     <div className="contact-map" ref={wrapRef}>
       <div className="contact-map-canvas" ref={mapEl} role="region" aria-label="Mapa con la ubicación de KUBREX en Franck, Santa Fe" />
+      <div className="contact-map-hud" aria-hidden="true">
+        <small>COORDENADAS</small>
+        <strong ref={coordRef} />
+        <span ref={zoomRef} />
+      </div>
       <div className="contact-map-bar">
         <span>FRANCK, SANTA FE · ARGENTINA</span>
         <div>
