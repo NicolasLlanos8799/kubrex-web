@@ -2964,3 +2964,35 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (max-width: 820px) {
   .network-cta { min-width: 0; width: 100%; padding: 28px 24px; font-size: 15px; }
 }
+
+/* Network row v3: full-width accent band, bigger copy, attention-grabbing button */
+.about { padding-bottom: 0; }
+.network {
+  margin-top: clamp(56px, 7vw, 100px);
+  padding: clamp(44px, 5vw, 72px) 0;
+  border-top: 0;
+  background: #8290a2;
+  box-shadow: 0 0 0 100vmax #8290a2;
+  clip-path: inset(0 -100vmax);
+}
+.network-kicker { color: rgba(17,17,17,.7); font-size: 12px; letter-spacing: .22em; margin-bottom: 14px; }
+.network-copy p {
+  max-width: 760px;
+  color: #111111;
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.network-cta {
+  background: #111111;
+  border-color: #111111;
+  animation: net-ring 2.4s ease-out infinite;
+}
+.network-cta:hover { animation: none; background: #fff; border-color: #fff; color: #111; }
+.network-cta::before { display: none; }
+@keyframes net-ring {
+  0% { box-shadow: 0 0 0 0 rgba(17,17,17,.45); }
+  70%, 100% { box-shadow: 0 0 0 22px rgba(17,17,17,0); }
+}
+@media (prefers-reduced-motion: reduce) { .network-cta { animation: none; } }
