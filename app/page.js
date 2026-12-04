@@ -1,4 +1,5 @@
 import Script from "next/script";
+import LocationMap from "./components/LocationMap";
 
 export default function HomePage() {
   return (
@@ -297,6 +298,8 @@ export default function HomePage() {
                   <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
                 </div>
               </div>
+
+              <LocationMap />
             </div>
           </div>
       </section>
