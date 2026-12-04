@@ -205,3 +205,26 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   }, { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
   targets.forEach((t) => io.observe(t));
 })();
+
+/* Process carousel (mobile): counter + progress bar that follow the swipe */
+(() => {
+  const seq = document.querySelector(".process-sequence");
+  if (!seq) return;
+  const steps = seq.querySelectorAll(".process-step");
+  const bar = document.createElement("div");
+  bar.className = "process-progress";
+  bar.innerHTML = '<span class="process-progress-count">01 / 0' + steps.length + '</span><span class="process-progress-track"><span class="process-progress-bar"></span></span><span class="process-progress-hint">DESLIZÁ</span>';
+  seq.insertAdjacentElement("afterend", bar);
+  const count = bar.querySelector(".process-progress-count");
+  const fill = bar.querySelector(".process-progress-bar");
+  const update = () => {
+    const max = seq.scrollWidth - seq.clientWidth;
+    const ratio = max > 0 ? seq.scrollLeft / max : 0;
+    const idx = Math.min(steps.length - 1, Math.round(ratio * (steps.length - 1)));
+    count.textContent = "0" + (idx + 1) + " / 0" + steps.length;
+    fill.style.width = (100 / steps.length + ratio * (100 - 100 / steps.length)) + "%";
+  };
+  seq.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
