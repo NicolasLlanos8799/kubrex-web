@@ -246,6 +246,10 @@ export default function HomePage() {
                 <div className="about-visual">
                   <img src="/assets/nosotros-kubrex.webp" alt="Caja de pick-up con recubrimiento de poliurea frente al cartel de KUBREX" loading="lazy" />
                   <div className="about-visual-overlay"></div>
+                  <a className="about-visual-caption" href="https://www.lacapital.com.ar/la-region/agroactivauna-vidriera-que-laspymes-santafesinas-muestren-innovacion-y-conquisten-nuevos-mercados-n10263603.html" target="_blank" rel="noopener noreferrer">
+                    <span>FOTO TOMADA EN AGROACTIVA</span>
+                    <strong>Leé la nota en La Capital →</strong>
+                  </a>
                 </div>
               </div>
 

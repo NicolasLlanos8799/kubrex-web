@@ -3052,3 +3052,30 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (max-width: 560px) {
   .contact-map-bar a { padding: 18px 16px; }
 }
+
+.about-visual-caption {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: 0 1px 8px rgba(0,0,0,.6);
+}
+.about-visual-caption span {
+  color: rgba(255,255,255,.8);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+}
+.about-visual-caption strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.about-visual-caption:hover strong { text-decoration: underline; }
+.about-visual-overlay {
+  background: linear-gradient(180deg, rgba(4,8,14,.02), rgba(4,8,14,.04) 58%, rgba(4,8,14,.55));
+}
