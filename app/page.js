@@ -6,8 +6,8 @@ export default function HomePage() {
     <>
       <div className="loader" id="loader" role="status" aria-label="KUBREX, cargando">
           <div className="loader-logo">
-            <img className="loader-ghost" src="/assets/wordmark.png" alt="" aria-hidden="true" />
-            <img className="loader-fill" src="/assets/wordmark.png" alt="" aria-hidden="true" />
+            <img className="loader-ghost" src="/assets/wordmark.svg" alt="" aria-hidden="true" />
+            <img className="loader-fill" src="/assets/wordmark.svg" alt="" aria-hidden="true" />
           </div>
           <span className="loader-line" aria-hidden="true"></span>
         </div>
@@ -15,7 +15,7 @@ export default function HomePage() {
         <header className="site-header">
           <div className="header-inner">
             <a className="brand" href="#inicio" aria-label="KUBREX, inicio">
-              <img src="/assets/wordmark.png" alt="KUBREX" />
+              <img src="/assets/wordmark.svg" alt="KUBREX" />
             </a>
 
             <nav className="desktop-nav" aria-label="Navegación principal">
@@ -303,7 +303,7 @@ export default function HomePage() {
           <footer className="site-footer">
             <div className="footer-main">
               <a className="footer-brand" href="#inicio" aria-label="KUBREX, volver al inicio">
-                <img src="/assets/wordmark.png" alt="KUBREX" />
+                <img src="/assets/wordmark.svg" alt="KUBREX" />
               </a>
               <p>RECUBRIMIENTOS DE ALTA RESISTENCIA<br />CON POLIUREA.</p>
               <nav className="footer-nav" aria-label="Navegación del pie">
