@@ -773,7 +773,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 28px;
+  gap: 0;
   background: var(--ink);
   transition: opacity .7s ease, visibility .7s ease;
 }
@@ -782,7 +782,7 @@ html.is-loading, html.is-loading body { overflow: hidden; }
 
 .loader-logo {
   position: relative;
-  width: clamp(190px, 46vw, 340px);
+  width: clamp(280px, 78vw, 640px);
   transform-origin: center;
   animation: loader-breathe 2.4s ease-in-out infinite;
 }
@@ -796,7 +796,6 @@ html.is-loading, html.is-loading body { overflow: hidden; }
   inset: 0;
   clip-path: inset(0 100% 0 0);
   animation: loader-draw 1.5s cubic-bezier(.65, 0, .35, 1) .15s forwards;
-  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .18));
 }
 
 .loader-line {

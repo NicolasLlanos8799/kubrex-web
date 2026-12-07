@@ -10,7 +10,6 @@ export default function HomePage() {
             <Wordmark className="loader-ghost" />
             <Wordmark className="loader-fill" />
           </div>
-          <span className="loader-line" aria-hidden="true"></span>
         </div>
 
         <header className="site-header">
