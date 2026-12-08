@@ -8,7 +8,6 @@ export default function SubHeader() {
           <Wordmark label="KUBREX" />
         </a>
         <nav className="desktop-nav" aria-label="Navegación principal">
-          <a href="/#soluciones">Soluciones</a>
           <a href="/#aplicaciones">Aplicaciones</a>
           <a href="/#nosotros">Nosotros</a>
           <a href="/trabajos">Trabajos</a>

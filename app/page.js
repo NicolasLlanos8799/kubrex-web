@@ -22,7 +22,6 @@ export default function HomePage() {
             </a>
 
             <nav className="desktop-nav" aria-label="Navegación principal">
-              <a href="#soluciones">Soluciones</a>
               <a href="#aplicaciones">Aplicaciones</a>
               <a href="#tecnologia">Tecnología</a>
               <a href="#nosotros">Nosotros</a>
@@ -40,7 +39,6 @@ export default function HomePage() {
           </div>
 
           <nav className="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
-            <a href="#soluciones">Soluciones</a>
             <a href="#aplicaciones">Aplicaciones</a>
             <a href="#tecnologia">Tecnología</a>
             <a href="#nosotros">Nosotros</a>
@@ -72,8 +70,8 @@ export default function HomePage() {
               <div className="hero-bottom">
                 <div className="hero-copy">
                   <h2 id="hero-title" className="visually-hidden">Recubrimientos de alta resistencia con poliurea</h2>
-                  <a className="hero-link" href="#soluciones">
-                    <span>Conocé nuestras soluciones</span>
+                  <a className="hero-link" href="#aplicaciones">
+                    <span>Conocé dónde lo aplicamos</span>
                   </a>
                 </div>
 
@@ -85,41 +83,6 @@ export default function HomePage() {
             </div>
           </section>
           </div>
-
-          <section className="applications solutions" id="soluciones" aria-labelledby="solutions-title">
-            <div className="applications-inner">
-              <div className="applications-heading">
-                <div className="applications-intro">
-                  <span className="section-kicker"><span className="kicker-line"></span> SOLUCIONES</span>
-                  <h2 id="solutions-title">Soluciones<br /><span>que protegen</span></h2>
-                </div>
-                <p className="applications-lead">Un mismo recubrimiento de poliuretano que protege, refuerza y extiende la vida útil de tus equipos y superficies.</p>
-              </div>
-
-              <ul className="solutions-grid">
-                <li className="solution-item">
-                  <span className="solution-problem">Si tu equipo se gasta</span>
-                  <h3>Protección antidesgaste</h3>
-                  <p>Una capa continua que resiste el roce de granos, piedra, arena y materiales pesados, y alarga la vida útil.</p>
-                </li>
-                <li className="solution-item">
-                  <span className="solution-problem">Si el agua se filtra</span>
-                  <h3>Impermeabilización sin juntas</h3>
-                  <p>Una membrana continua, sin uniones ni costuras, que sella la superficie contra filtraciones y humedad.</p>
-                </li>
-                <li className="solution-item">
-                  <span className="solution-problem">Si el metal se oxida</span>
-                  <h3>Barrera anticorrosiva</h3>
-                  <p>Aísla el metal del agua, los fertilizantes y los químicos que lo deterioran.</p>
-                </li>
-                <li className="solution-item">
-                  <span className="solution-problem">Si los golpes lo dañan</span>
-                  <h3>Resistencia a impactos y antideslizante</h3>
-                  <p>Absorbe golpes y deja una superficie con agarre, segura para la carga y para quien trabaja.</p>
-                </li>
-              </ul>
-            </div>
-          </section>
 
           <section className="applications" id="aplicaciones" aria-labelledby="applications-title">
             <div className="applications-inner">
@@ -197,7 +160,7 @@ export default function HomePage() {
           <section className="technology" id="tecnologia" aria-labelledby="technology-title">
             <div className="technology-inner">
               <div className="technology-topline">
-                <span className="section-kicker"><span className="kicker-line"></span> TECNOLOGÍA Y DESEMPEÑO</span>
+                <span className="section-kicker"><span className="kicker-line"></span> TECNOLOGÍA Y SOLUCIONES</span>
                 <span className="technology-edition">KUBREX / RHINO LININGS</span>
               </div>
 
@@ -220,10 +183,38 @@ export default function HomePage() {
                 </div>
               </div>
 
+              <div className="technology-features technology-features--four" id="soluciones">
+                <div className="technology-feature">
+                  <span className="technology-feature-number">01</span>
+                  <div>
+                    <h3>Protección antidesgaste</h3>
+                    <p>Una capa continua que resiste el roce de granos, piedra, arena y materiales pesados.</p>
+                  </div>
+                </div>
+                <div className="technology-feature">
+                  <span className="technology-feature-number">02</span>
+                  <div>
+                    <h3>Impermeabilización sin juntas</h3>
+                    <p>Membrana continua, sin uniones ni costuras, contra filtraciones y humedad.</p>
+                  </div>
+                </div>
+                <div className="technology-feature">
+                  <span className="technology-feature-number">03</span>
+                  <div>
+                    <h3>Barrera anticorrosiva</h3>
+                    <p>Aísla el metal del agua, los fertilizantes y los químicos que lo deterioran.</p>
+                  </div>
+                </div>
+                <div className="technology-feature">
+                  <span className="technology-feature-number">04</span>
+                  <div>
+                    <h3>Resistencia a impactos</h3>
+                    <p>Absorbe golpes y deja una superficie antideslizante, segura para la carga y el trabajo.</p>
+                  </div>
+                </div>
+              </div>
             </div>
-          
-
-</section>
+          </section>
 
           <section className="process" id="proceso" aria-labelledby="process-title">
             <div className="process-inner">
@@ -376,7 +367,6 @@ export default function HomePage() {
               </a>
               <p>RECUBRIMIENTOS DE ALTA RESISTENCIA<br />CON POLIUREA.</p>
               <nav className="footer-nav" aria-label="Navegación del pie">
-                <a href="#soluciones">Soluciones</a>
                 <a href="#aplicaciones">Aplicaciones</a>
                 <a href="#tecnologia">Tecnología</a>
                 <a href="#nosotros">Nosotros</a>
