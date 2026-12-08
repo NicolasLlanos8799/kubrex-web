@@ -4,7 +4,7 @@ import { albums, resumen } from "../data/trabajos";
 
 export const metadata = {
   title: "Trabajos realizados | KUBREX",
-  description: "Galería de trabajos reales de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, Ranger, furgones, volcadores y maquinaria agrícola.",
+  description: "Galería de trabajos de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, Ranger, furgones, volcadores y maquinaria agrícola.",
 };
 
 export default function TrabajosPage() {
@@ -17,7 +17,7 @@ export default function TrabajosPage() {
         <div className="works-inner">
           <a className="works-back" href="/#trabajos">← Volver al inicio</a>
           <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
-          <h1>Fotos reales,<br /><span>trabajos reales.</span></h1>
+          <h1>Nuestros<br /><span>trabajos.</span></h1>
           <p className="works-lead">
             Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
           </p>

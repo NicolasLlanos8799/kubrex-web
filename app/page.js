@@ -276,11 +276,11 @@ export default function HomePage() {
               </div>
 
               <div className="proof-layout">
-                <a className="proof-count" href="/trabajos" aria-label="Ver los trabajos realizados">
+                <a className="proof-count" href="/trabajos" aria-label="Ver nuestros trabajos">
                   <span className="proof-number">{resumen.mostrarMas ? "+" : ""}{resumen.totalTrabajos}</span>
                   <span className="proof-label">TRABAJOS REALIZADOS</span>
                   {resumen.puntaje ? <span className="proof-rating"><span aria-hidden="true">★★★★★</span> {resumen.puntaje.toString().replace(".", ",")} de valoración</span> : null}
-                  <span className="proof-more">Ver fotos reales de todos los trabajos <span aria-hidden="true">→</span></span>
+                  <span className="proof-more">Ver nuestros trabajos <span aria-hidden="true">→</span></span>
                 </a>
 
                 <div className="proof-reviews">

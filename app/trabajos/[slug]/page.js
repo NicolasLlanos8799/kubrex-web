@@ -14,7 +14,7 @@ export async function generateMetadata({ params }) {
   if (!album) return {};
   return {
     title: `${album.nombre}: trabajos realizados | KUBREX`,
-    description: `Fotos reales de trabajos de recubrimiento de poliurea en ${album.nombre}. ${album.descripcion}`,
+    description: `Trabajos de recubrimiento de poliurea en ${album.nombre}. ${album.descripcion}`,
   };
 }
 
