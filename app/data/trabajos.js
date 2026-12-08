@@ -42,6 +42,48 @@ export const opiniones = [
     texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
     ejemplo: true,
   },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Amarok · Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Furgón · Franck, Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Maquinaria agrícola · Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "S10 · Esperanza, Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Tolva · Rafaela, Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Hilux · Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
+  {
+    nombre: "Nombre del cliente",
+    detalle: "Camión · Santa Fe",
+    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
+    ejemplo: true,
+  },
 ];
 
 export const albums = [
