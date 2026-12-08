@@ -9,8 +9,8 @@ export default function SubHeader() {
         </a>
         <nav className="desktop-nav" aria-label="Navegación principal">
           <a href="/#soluciones">Soluciones</a>
-          <a href="/trabajos">Trabajos</a>
           <a href="/#nosotros">Nosotros</a>
+          <a href="/trabajos">Trabajos</a>
         </nav>
         <a className="header-cta" href="/#contacto">
           <span className="cta-full">Contactanos</span>

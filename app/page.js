@@ -24,8 +24,8 @@ export default function HomePage() {
             <nav className="desktop-nav" aria-label="Navegación principal">
               <a href="#soluciones">Soluciones</a>
               <a href="#tecnologia">Tecnología</a>
-              <a href="#trabajos">Trabajos</a>
               <a href="#nosotros">Nosotros</a>
+              <a href="#trabajos">Trabajos</a>
             </nav>
 
             <a className="header-cta" href="#contacto">
@@ -41,8 +41,8 @@ export default function HomePage() {
           <nav className="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
             <a href="#soluciones">Soluciones</a>
             <a href="#tecnologia">Tecnología</a>
-            <a href="#trabajos">Trabajos</a>
-              <a href="#nosotros">Nosotros</a>
+            <a href="#nosotros">Nosotros</a>
+              <a href="#trabajos">Trabajos</a>
             <a href="#contacto">Contactanos</a>
           </nav>
         </header>
@@ -235,33 +235,6 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section className="proof" id="trabajos" aria-labelledby="proof-title">
-            <div className="proof-inner">
-              <div className="proof-heading">
-                <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS Y OPINIONES</span>
-                <h2 id="proof-title">LO QUE DICEN<br /><span>NUESTROS CLIENTES.</span></h2>
-              </div>
-
-              <div className="proof-layout">
-                <a className="proof-count" href="/trabajos" aria-label="Ver los trabajos realizados">
-                  <span className="proof-number">{resumen.mostrarMas ? "+" : ""}{resumen.totalTrabajos}</span>
-                  <span className="proof-label">TRABAJOS REALIZADOS</span>
-                  {resumen.puntaje ? <span className="proof-rating"><span aria-hidden="true">★★★★★</span> {resumen.puntaje.toString().replace(".", ",")} de valoración</span> : null}
-                  <span className="proof-more">Ver fotos reales de todos los trabajos <span aria-hidden="true">→</span></span>
-                </a>
-
-                <div className="proof-reviews">
-                  {opiniones.map((o, i) => (
-                    <figure className="proof-review" key={i}>
-                      <blockquote>“{o.texto}”</blockquote>
-                      <figcaption><strong>{o.nombre}</strong><span>{o.detalle}</span></figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section className="about" id="nosotros" aria-labelledby="about-title">
             <div className="about-inner">
               <div className="about-topline">
@@ -291,6 +264,33 @@ export default function HomePage() {
                   <h3><span className="ln"><span>¿QUERÉS FORMAR</span></span><span className="ln"><span>PARTE DE NUESTRA</span></span><span className="ln"><span className="gray">RED DE APLICADORES?</span></span></h3>
                 </div>
                 <a className="network-cta" href="mailto:info@kubrex.com.ar?subject=Red%20de%20aplicadores%20KUBREX"><span>SUMATE A KUBREX</span></a>
+              </div>
+            </div>
+          </section>
+
+          <section className="proof" id="trabajos" aria-labelledby="proof-title">
+            <div className="proof-inner">
+              <div className="proof-heading">
+                <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS Y OPINIONES</span>
+                <h2 id="proof-title">LO QUE DICEN<br /><span>NUESTROS CLIENTES.</span></h2>
+              </div>
+
+              <div className="proof-layout">
+                <a className="proof-count" href="/trabajos" aria-label="Ver los trabajos realizados">
+                  <span className="proof-number">{resumen.mostrarMas ? "+" : ""}{resumen.totalTrabajos}</span>
+                  <span className="proof-label">TRABAJOS REALIZADOS</span>
+                  {resumen.puntaje ? <span className="proof-rating"><span aria-hidden="true">★★★★★</span> {resumen.puntaje.toString().replace(".", ",")} de valoración</span> : null}
+                  <span className="proof-more">Ver fotos reales de todos los trabajos <span aria-hidden="true">→</span></span>
+                </a>
+
+                <div className="proof-reviews">
+                  {opiniones.map((o, i) => (
+                    <figure className="proof-review" key={i}>
+                      <blockquote>“{o.texto}”</blockquote>
+                      <figcaption><strong>{o.nombre}</strong><span>{o.detalle}</span></figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
@@ -341,8 +341,8 @@ export default function HomePage() {
               <nav className="footer-nav" aria-label="Navegación del pie">
                 <a href="#soluciones">Soluciones</a>
                 <a href="#tecnologia">Tecnología</a>
-                <a href="#trabajos">Trabajos</a>
-              <a href="#nosotros">Nosotros</a>
+                <a href="#nosotros">Nosotros</a>
+              <a href="#trabajos">Trabajos</a>
                 <a href="#contacto">Contacto</a>
               </nav>
             </div>
