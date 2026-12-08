@@ -91,31 +91,31 @@ export default function HomePage() {
               <div className="applications-heading">
                 <div className="applications-intro">
                   <span className="section-kicker"><span className="kicker-line"></span> SOLUCIONES</span>
-                  <h2 id="solutions-title">Qué<br /><span>resolvemos</span></h2>
+                  <h2 id="solutions-title">Soluciones<br /><span>que protegen</span></h2>
                 </div>
                 <p className="applications-lead">Un mismo recubrimiento de poliuretano que protege, refuerza y extiende la vida útil de tus equipos y superficies.</p>
               </div>
 
               <ul className="solutions-grid">
                 <li className="solution-item">
-                  <span className="solution-index">01</span>
-                  <h3>Desgaste y abrasión</h3>
-                  <p>Una capa continua que resiste el roce constante de granos, piedra, arena y materiales pesados.</p>
+                  <span className="solution-problem">Si tu equipo se gasta</span>
+                  <h3>Protección antidesgaste</h3>
+                  <p>Una capa continua que resiste el roce de granos, piedra, arena y materiales pesados, y alarga la vida útil.</p>
                 </li>
                 <li className="solution-item">
-                  <span className="solution-index">02</span>
-                  <h3>Impermeabilización</h3>
-                  <p>Sin juntas ni uniones: protege contra filtraciones, humedad y agua estancada.</p>
+                  <span className="solution-problem">Si el agua se filtra</span>
+                  <h3>Impermeabilización sin juntas</h3>
+                  <p>Una membrana continua, sin uniones ni costuras, que sella la superficie contra filtraciones y humedad.</p>
                 </li>
                 <li className="solution-item">
-                  <span className="solution-index">03</span>
-                  <h3>Corrosión y óxido</h3>
-                  <p>Aísla el metal del agua, fertilizantes y químicos que lo deterioran.</p>
+                  <span className="solution-problem">Si el metal se oxida</span>
+                  <h3>Barrera anticorrosiva</h3>
+                  <p>Aísla el metal del agua, los fertilizantes y los químicos que lo deterioran.</p>
                 </li>
                 <li className="solution-item">
-                  <span className="solution-index">04</span>
-                  <h3>Impactos y deslizamiento</h3>
-                  <p>Absorbe golpes y ofrece una superficie antideslizante para la carga y para quien trabaja.</p>
+                  <span className="solution-problem">Si los golpes lo dañan</span>
+                  <h3>Resistencia a impactos y antideslizante</h3>
+                  <p>Absorbe golpes y deja una superficie con agarre, segura para la carga y para quien trabaja.</p>
                 </li>
               </ul>
             </div>
