@@ -23,6 +23,7 @@ export default function HomePage() {
 
             <nav className="desktop-nav" aria-label="Navegación principal">
               <a href="#soluciones">Soluciones</a>
+              <a href="#aplicaciones">Aplicaciones</a>
               <a href="#tecnologia">Tecnología</a>
               <a href="#nosotros">Nosotros</a>
               <a href="#trabajos">Trabajos</a>
@@ -40,6 +41,7 @@ export default function HomePage() {
 
           <nav className="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
             <a href="#soluciones">Soluciones</a>
+            <a href="#aplicaciones">Aplicaciones</a>
             <a href="#tecnologia">Tecnología</a>
             <a href="#nosotros">Nosotros</a>
               <a href="#trabajos">Trabajos</a>
@@ -84,14 +86,49 @@ export default function HomePage() {
           </section>
           </div>
 
-          <section className="applications" id="soluciones" aria-labelledby="applications-title">
+          <section className="applications solutions" id="soluciones" aria-labelledby="solutions-title">
             <div className="applications-inner">
               <div className="applications-heading">
                 <div className="applications-intro">
                   <span className="section-kicker"><span className="kicker-line"></span> SOLUCIONES</span>
-                  <h2 id="applications-title">Nuestras<br /><span>soluciones</span></h2>
+                  <h2 id="solutions-title">Qué<br /><span>resolvemos</span></h2>
                 </div>
-                <p className="applications-lead">Recubrimientos de poliuretano para proteger, reforzar y extender la vida útil de tus equipos y superficies.</p>
+                <p className="applications-lead">Un mismo recubrimiento de poliuretano que protege, refuerza y extiende la vida útil de tus equipos y superficies.</p>
+              </div>
+
+              <ul className="solutions-grid">
+                <li className="solution-item">
+                  <span className="solution-index">01</span>
+                  <h3>Desgaste y abrasión</h3>
+                  <p>Una capa continua que resiste el roce constante de granos, piedra, arena y materiales pesados.</p>
+                </li>
+                <li className="solution-item">
+                  <span className="solution-index">02</span>
+                  <h3>Impermeabilización</h3>
+                  <p>Sin juntas ni uniones: protege contra filtraciones, humedad y agua estancada.</p>
+                </li>
+                <li className="solution-item">
+                  <span className="solution-index">03</span>
+                  <h3>Corrosión y óxido</h3>
+                  <p>Aísla el metal del agua, fertilizantes y químicos que lo deterioran.</p>
+                </li>
+                <li className="solution-item">
+                  <span className="solution-index">04</span>
+                  <h3>Impactos y deslizamiento</h3>
+                  <p>Absorbe golpes y ofrece una superficie antideslizante para la carga y para quien trabaja.</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section className="applications" id="aplicaciones" aria-labelledby="applications-title">
+            <div className="applications-inner">
+              <div className="applications-heading">
+                <div className="applications-intro">
+                  <span className="section-kicker"><span className="kicker-line"></span> APLICACIONES</span>
+                  <h2 id="applications-title">Dónde lo<br /><span>aplicamos</span></h2>
+                </div>
+                <p className="applications-lead">Del campo a la obra y a la ruta: los equipos y superficies donde trabajamos todos los días.</p>
               </div>
 
               <div className="applications-grid">
@@ -123,7 +160,7 @@ export default function HomePage() {
                   <img src="/assets/soluciones/solucion-techos.webp" alt="Techo industrial impermeabilizado con poliurea" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
-                    <span className="application-index">03 <span>/ IMPERMEABILIZACIÓN</span></span>
+                    <span className="application-index">03 <span>/ CONSTRUCCIÓN</span></span>
                     <span className="application-title">Techos y cubiertas</span>
                     <span className="application-description">Protección continua contra filtraciones y desgaste.</span>
                   </span>
@@ -340,6 +377,7 @@ export default function HomePage() {
               <p>RECUBRIMIENTOS DE ALTA RESISTENCIA<br />CON POLIUREA.</p>
               <nav className="footer-nav" aria-label="Navegación del pie">
                 <a href="#soluciones">Soluciones</a>
+                <a href="#aplicaciones">Aplicaciones</a>
                 <a href="#tecnologia">Tecnología</a>
                 <a href="#nosotros">Nosotros</a>
               <a href="#trabajos">Trabajos</a>
