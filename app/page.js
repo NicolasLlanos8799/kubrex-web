@@ -12,6 +12,8 @@ export default function HomePage() {
           </div>
         </div>
 
+        <div className="scroll-progress" aria-hidden="true"></div>
+
         <header className="site-header">
           <div className="header-inner">
             <a className="brand" href="#inicio" aria-label="KUBREX, inicio">

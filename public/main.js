@@ -258,3 +258,92 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
   }, { threshold: 0.3 });
   io.observe(el);
 })();
+
+/* Scroll motion: progress bar, section reveals, image parallax, card zoom and the "coating" wipe */
+(() => {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = window.matchMedia("(max-width: 820px)");
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const smooth = (x) => { const t = clamp(x); return t * t * (3 - 2 * t); };
+
+  const bar = document.querySelector(".scroll-progress");
+  const parallax = [];
+  const zooms = [];
+  const coats = [];
+
+  if (!reduced) {
+    /* Reveal on scroll (classes are added by JS, so without JS everything stays visible) */
+    if ("IntersectionObserver" in window) {
+      const selectors = [
+        ".applications-heading > *", ".application-card", ".applications-foot",
+        ".technology-topline", ".technology-copy > *",
+        ".about-topline", ".about-copy > *",
+        ".contact-heading > *", ".contact-card", ".footer-main"
+      ];
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          io.unobserve(el);
+          el.classList.add("is-in");
+          // once the transition is over, drop the helper classes so hover styles etc. go back to normal
+          setTimeout(() => { el.classList.remove("rvl", "is-in"); el.style.removeProperty("--rv-d"); }, 2200);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      selectors.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el, i) => {
+          el.style.setProperty("--rv-d", (i % 3) * 0.1 + "s");
+          el.classList.add("rvl");
+          io.observe(el);
+        });
+      });
+    }
+
+    document.querySelectorAll(".technology-visual > img, .about-visual img").forEach((img) => {
+      img.classList.add("px-img");
+      parallax.push(img);
+    });
+    document.querySelectorAll(".application-card > img, .application-card > .application-image-gallery").forEach((el) => zooms.push(el));
+    document.querySelectorAll(".technology-visual, .about-visual").forEach((el) => { el.classList.add("coat"); coats.push(el); });
+  }
+
+  const render = () => {
+    const vh = window.innerHeight;
+    const k = mobile.matches ? 0.5 : 1;
+
+    if (bar) {
+      const max = document.documentElement.scrollHeight - vh;
+      bar.style.transform = "scaleX(" + (max > 0 ? clamp(window.scrollY / max) : 0).toFixed(4) + ")";
+    }
+
+    parallax.forEach((img) => {
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.bottom < -50 || box.top > vh + 50) return;
+      const t = (vh - box.top) / (vh + box.height);
+      img.style.setProperty("--py", ((t - 0.5) * 2 * 0.08 * box.height * k).toFixed(1) + "px");
+    });
+
+    zooms.forEach((el) => {
+      const box = el.parentElement.getBoundingClientRect();
+      if (box.bottom < -50 || box.top > vh + 50) return;
+      const p = clamp((vh - box.top) / (vh * 0.9));
+      el.style.setProperty("--zoom", (1 + 0.12 * k * (1 - smooth(p))).toFixed(4));
+    });
+
+    coats.forEach((el) => {
+      const box = el.getBoundingClientRect();
+      if (box.bottom < -50 || box.top > vh + 50) return;
+      el.style.setProperty("--coat", smooth((vh * 0.92 - box.top) / (vh * 0.62)).toFixed(4));
+    });
+  };
+
+  let queued = false;
+  const onScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; render(); });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  render();
+})();

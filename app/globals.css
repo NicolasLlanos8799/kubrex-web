@@ -3088,3 +3088,72 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .about-visual-overlay {
   background: linear-gradient(180deg, rgba(4,8,14,.02), rgba(4,8,14,.04) 58%, rgba(4,8,14,.55));
 }
+
+/* ===== Scroll motion ===== */
+.scroll-progress {
+  position: fixed;
+  z-index: 1100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Reveal: JS adds .rvl, then .is-in when the element enters the viewport */
+.rvl {
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity .9s ease var(--rv-d, 0s),
+    translate .9s cubic-bezier(.2, .7, .2, 1) var(--rv-d, 0s),
+    border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.rvl.is-in { opacity: 1; translate: none; }
+.rvl .kicker-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(var(--rv-d, 0s) + .25s);
+}
+.rvl.is-in .kicker-line { transform: none; }
+
+/* Parallax: the photo is oversized and drifts slower than its frame */
+.technology-visual > img.px-img,
+.about-visual img.px-img {
+  inset: -9% 0;
+  height: 118%;
+  translate: 0 var(--py, 0px);
+  will-change: translate;
+}
+
+/* Cards: the photo settles from a slight zoom as the card scrolls in */
+.application-card > img,
+.application-card > .application-image-gallery { scale: var(--zoom, 1); }
+
+/* Coating: a dark layer is "sprayed off" the photo as it scrolls into view */
+.coat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, #0b0f14 0%, #1b2530 48%, #0b0f14 100%);
+  --coat-mask: linear-gradient(100deg, #000 0 40%, transparent 60%);
+  -webkit-mask-image: var(--coat-mask);
+  mask-image: var(--coat-mask);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: calc(var(--coat, 0) * 100%) 0;
+  mask-position: calc(var(--coat, 0) * 100%) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rvl, .rvl .kicker-line { opacity: 1; translate: none; transform: none; transition: none; }
+}
