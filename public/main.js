@@ -34,6 +34,10 @@
   const root = document.documentElement;
   const loader = document.querySelector("#loader");
   if (!loader) { root.classList.remove("is-loading"); return; }
+  /* Already seen in this visit (e.g. coming back from the gallery): skip the intro */
+  try {
+    if (sessionStorage.getItem("kubrex-loaded")) { loader.remove(); root.classList.remove("is-loading"); return; }
+  } catch (e) {}
 
   const MIN_MS = 1900;
   const MAX_MS = 20000;      // never block the page longer than this on a slow connection
@@ -43,6 +47,7 @@
   const finish = () => {
     if (finished) return;
     finished = true;
+    try { sessionStorage.setItem("kubrex-loaded", "1"); } catch (e) {}
     loader.classList.add("is-done");
     root.classList.remove("is-loading");
     setTimeout(() => loader.remove(), 900);
