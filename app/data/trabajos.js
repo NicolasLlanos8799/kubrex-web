@@ -172,7 +172,7 @@ export const albums = [
     nombre: "Máquinas agrícolas",
     grupo: "Agroindustria",
     descripcion: "Autodescargable antidesgaste para máquinas agrícolas.",
-    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/23b590a2-7508-41c2-a46c-a17a511f232b/C99741F7-F895-481E-8663-95CF825A999F.JPG?format=1500w",
     fotos: [
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w", alt: "Máquinas agrícolas 1" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b421dbdc-a6ba-4d86-bf42-070b22842b58/801D17D4-AF17-40AC-896D-1654233BF66A.poster.JPG?format=1500w", alt: "Máquinas agrícolas 2" },
