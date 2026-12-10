@@ -3484,3 +3484,12 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .tw-hero-copy h1 { font-size: clamp(56px, 8vw, 136px); }
 .tw-hero-lead { margin: 0 0 clamp(6px, 1vw, 16px); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.6; color: rgba(238,242,247,.72); }
 @media (max-width: 820px) { .tw-hero { grid-template-columns: 1fr; } .tw-hero-lead { margin: 0; } }
+
+/* ===== /trabajos con el estilo de Aplicaciones (lienzo blanco, tarjetas con foto y texto encima) ===== */
+.tl-wrap { background: #fff; }
+.tl-wrap .header-inner { background: rgba(11,17,27,.92); }
+.tl-section { padding-top: clamp(120px, 12vw, 170px); min-height: 100vh; }
+.tl-back { display: block; width: fit-content; margin-bottom: 28px; color: #555; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-decoration: none; }
+.tl-back:hover { color: #111; }
+.tl-card img { object-position: center 60%; }
+.tl-section .works-insta { margin-top: clamp(28px, 3vw, 44px); }

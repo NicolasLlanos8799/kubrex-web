@@ -1,7 +1,6 @@
 import Script from "next/script";
 import SubHeader from "../components/SubHeader";
 import InstagramCta from "../components/InstagramCta";
-import TrabajosExplorer from "../components/TrabajosExplorer";
 import { albums, resumen, thumb } from "../data/trabajos";
 
 export const metadata = {
@@ -10,36 +9,46 @@ export const metadata = {
 };
 
 export default function TrabajosPage() {
-  // Datos mínimos para el cliente (miniaturas livianas)
-  const items = albums.map((a) => ({
-    slug: a.slug,
-    nombre: a.nombre,
-    grupo: a.grupo,
-    fotos: a.fotos.length,
-    portada: thumb(a.portada, 900),
-  }));
-
   return (
-    <>
+    <div className="tl-wrap">
       <SubHeader />
-      <main className="works-page tw-page">
-        <div className="works-inner">
-          <section className="tw-hero" aria-labelledby="tw-title">
-            <div className="tw-hero-copy">
-              <a className="works-back" href="/#trabajos">← Volver al inicio</a>
-              <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
-              <h1 id="tw-title">Nuestros<br /><span>trabajos.</span></h1>
+      <main>
+        <section className="applications tl-section" aria-labelledby="tl-title">
+          <div className="applications-inner">
+            <a className="tl-back" href="/#trabajos">← Volver al inicio</a>
+            <div className="applications-heading">
+              <div className="applications-intro">
+                <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
+                <h2 id="tl-title">Nuestros<br /><span>trabajos.</span></h2>
+              </div>
+              <p className="applications-lead">
+                Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
+              </p>
             </div>
-            <p className="tw-hero-lead">
-              Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
-            </p>
-          </section>
 
-          <TrabajosExplorer items={items} />
-          <InstagramCta />
-        </div>
+            <div className="applications-grid">
+              {albums.map((a, i) => (
+                <a
+                  key={a.slug}
+                  className={`application-card ${i < 2 ? "application-card--large" : "application-card--small"} tl-card`}
+                  href={`/trabajos/${a.slug}`}
+                >
+                  <img src={thumb(a.portada, i < 2 ? 1400 : 900)} alt={`Álbum ${a.nombre}`} loading={i < 3 ? "eager" : "lazy"} />
+                  <span className="application-shade" aria-hidden="true"></span>
+                  <span className="application-content">
+                    <span className="application-index">{a.grupo} <span>/ {a.fotos.length} {a.fotos.length === 1 ? "foto" : "fotos"}</span></span>
+                    <span className="application-title">{a.nombre}</span>
+                    <span className="application-description">{a.descripcion}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <InstagramCta />
+          </div>
+        </section>
       </main>
       <Script src="/main.js" strategy="afterInteractive" />
-    </>
+    </div>
   );
 }
