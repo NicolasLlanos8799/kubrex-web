@@ -1,4 +1,5 @@
 import Script from "next/script";
+import Footer from "../components/Footer";
 import SubHeader from "../components/SubHeader";
 import InstagramCta from "../components/InstagramCta";
 import TrabajosExplorer from "../components/TrabajosExplorer";
@@ -54,6 +55,7 @@ export default function TrabajosPage() {
           <InstagramCta />
         </div>
       </main>
+      <Footer />
       <Script src="/main.js" strategy="afterInteractive" />
     </>
   );

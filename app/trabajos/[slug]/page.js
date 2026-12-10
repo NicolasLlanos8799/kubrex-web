@@ -1,5 +1,6 @@
 import Script from "next/script";
 import { notFound } from "next/navigation";
+import Footer from "../../components/Footer";
 import SubHeader from "../../components/SubHeader";
 import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
@@ -65,6 +66,7 @@ export default async function AlbumPage({ params }) {
           </section>
         </div>
       </main>
+      <Footer />
       <Script src="/main.js" strategy="afterInteractive" />
     </>
   );
