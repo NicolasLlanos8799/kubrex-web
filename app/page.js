@@ -148,6 +148,33 @@ export default function HomePage() {
                     <span className="application-description">Recubrimiento antidesgaste para transporte y procesamiento de materiales.</span>
                   </span>
                 </a>
+
+                <a className="application-card application-card--small application-card--raptor" href="https://www.kubrex.com.ar/aplicaciones/protector-caja-raptor" target="_blank" rel="noopener">
+                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/f200e0c8-b655-4648-b2b9-f7f836b42db3/3B88BB44-3010-4A3B-8276-E87CB35B6B7B.JPG?format=1000w" alt="F150 Raptor" loading="lazy" />
+                  <span className="application-shade" aria-hidden="true"></span>
+                  <span className="application-content">
+                    <span className="application-index">06</span>
+                    <span className="application-title">F150 Raptor</span>
+                  </span>
+                </a>
+
+                <a className="application-card application-card--small application-card--furgon" href="https://www.kubrex.com.ar/aplicaciones/proteccion-furgon-caja" target="_blank" rel="noopener">
+                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b739f75e-5df8-4959-a036-bcf3585dcac3/663BD9B9-B66A-48A2-9B6E-16B18854B6CF.JPG?format=1000w" alt="Furgón" loading="lazy" />
+                  <span className="application-shade" aria-hidden="true"></span>
+                  <span className="application-content">
+                    <span className="application-index">07</span>
+                    <span className="application-title">Furgón</span>
+                  </span>
+                </a>
+
+                <a className="application-card application-card--small application-card--livianos" href="https://www.kubrex.com.ar/aplicaciones/mini-trucks-con-baranda-volcable" target="_blank" rel="noopener">
+                  <img src="https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/a56d5211-6ee5-44d2-9a0b-501aff65bc05/C9565DD9-07E2-4810-8330-AFA9C048E286.JPG?format=1000w" alt="Camiones livianos baranda volcable" loading="lazy" />
+                  <span className="application-shade" aria-hidden="true"></span>
+                  <span className="application-content">
+                    <span className="application-index">08</span>
+                    <span className="application-title">Camiones livianos baranda volcable</span>
+                  </span>
+                </a>
               </div>
               <div className="applications-foot">
                 <span>UNA SOLUCIÓN PARA CADA SUPERFICIE.</span>
