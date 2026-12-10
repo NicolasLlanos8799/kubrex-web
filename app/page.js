@@ -108,8 +108,8 @@ export default function HomePage() {
                 <a className="application-card application-card--large application-card--vehicles" href="/trabajos/toyota-hilux">
                   <span className="application-image-gallery" aria-label="Pick-ups y utilitarios: galería automática">
                     <img className="vehicle-slide vehicle-slide--1" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Pick-up%20oscura%20al%20atardecer.png" alt="Pick-up con caja protegida" loading="lazy" />
-                    <img className="vehicle-slide vehicle-slide--2" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Camioneta%20plana%20bajo%20luz%20dorada.png" alt="Camioneta de trabajo" loading="lazy" />
-                    <img className="vehicle-slide vehicle-slide--3" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png" alt="Furgoneta de trabajo" loading="lazy" />
+                    <img className="vehicle-slide vehicle-slide--2" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Camioneta%20plana%20bajo%20luz%20dorada.png" alt="Camioneta de trabajo" loading="eager" decoding="async" />
+                    <img className="vehicle-slide vehicle-slide--3" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png" alt="Furgoneta de trabajo" loading="eager" decoding="async" />
                   </span>
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">

@@ -621,7 +621,7 @@ a { color: inherit; }
   object-fit: cover;
   object-position: center 54%;
   opacity: 0;
-  animation: vehicle-carousel 21s infinite;
+  animation: vehicle-carousel 21s linear infinite;
   transition: filter .45s ease;
 }
 .application-image-gallery .vehicle-slide--1 { animation-delay: 0s; }
@@ -630,10 +630,12 @@ a { color: inherit; }
   transform: scale(1.35);
 }
 .application-image-gallery .vehicle-slide--3 { animation-delay: 14s; }
+/* Cambio casi imperceptible: la imagen nueva aparece (~0,25 s) ENCIMA de la anterior, que sigue visible
+   hasta que la nueva ya es opaca; nunca hay un fundido a oscuro entre fotos. */
 @keyframes vehicle-carousel {
-  0%, 3% { opacity: 0; }
-  6%, 31% { opacity: 1; }
-  34%, 100% { opacity: 0; }
+  0% { opacity: 0; }
+  1.2%, 34.5% { opacity: 1; }
+  34.6%, 100% { opacity: 0; }
 }
 .application-card--vehicles:hover .application-image-gallery img { filter: saturate(1.08); }
 @media (prefers-reduced-motion: reduce) {
