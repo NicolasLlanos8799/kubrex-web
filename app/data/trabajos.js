@@ -88,55 +88,13 @@ export const opiniones = [
 
 export const albums = [
   {
-    slug: "hilux",
+    slug: "toyota-hilux",
     nombre: "Toyota Hilux",
     grupo: "Camionetas",
-    descripcion: "Protección de caja y accesorios para Hilux.",
-    portada: RAW + "Pick-up%20oscura%20al%20atardecer.png",
+    descripcion: "Protector de caja para Toyota Hilux.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/239ae339-e884-4020-b768-48027aa5bcc8/7DF92719-D31B-4253-99A1-D22F3DDAF8D7_4_5005_c.jpeg?format=1500w",
     fotos: [
-      { src: RAW + "Pick-up%20oscura%20al%20atardecer.png", alt: "Hilux con caja protegida con poliurea", ejemplo: true },
-      { src: RAW + "Camioneta%20plana%20bajo%20luz%20dorada.png", alt: "Hilux con recubrimiento KUBREX", ejemplo: true },
-    ],
-  },
-  {
-    slug: "ranger",
-    nombre: "Ford Ranger",
-    grupo: "Camionetas",
-    descripcion: "Cajas de carga recubiertas en Ranger.",
-    portada: RAW + "Camioneta%20plana%20bajo%20luz%20dorada.png",
-    fotos: [
-      { src: RAW + "Camioneta%20plana%20bajo%20luz%20dorada.png", alt: "Ranger con caja protegida", ejemplo: true },
-    ],
-  },
-  {
-    slug: "furgones",
-    nombre: "Furgones y utilitarios",
-    grupo: "Utilitarios",
-    descripcion: "Pisos y cajas de furgones de reparto y trabajo.",
-    portada: RAW + "Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png",
-    fotos: [
-      { src: RAW + "Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png", alt: "Furgón con piso recubierto", ejemplo: true },
-    ],
-  },
-  {
-    slug: "volcadores",
-    nombre: "Volcadores y camiones",
-    grupo: "Camiones y equipos",
-    descripcion: "Cajas volcadoras y equipos de trabajo pesado.",
-    portada: RAW + "Volquete%20Blanco%20al%20Atardecer.png",
-    fotos: [
-      { src: RAW + "Volquete%20Blanco%20al%20Atardecer.png", alt: "Volcador con caja recubierta", ejemplo: true },
-    ],
-  },
-  {
-    slug: "maquinaria-agricola",
-    nombre: "Maquinaria agrícola",
-    grupo: "Agroindustria",
-    descripcion: "Tolvas, sinfines y autodescargables.",
-    portada: RAW + "Cosecha%20al%20atardecer%20con%20KUBREX.png",
-    fotos: [
-      { src: RAW + "Cosecha%20al%20atardecer%20con%20KUBREX.png", alt: "Maquinaria agrícola con recubrimiento", ejemplo: true },
-      { src: RAW + "Sinf%C3%ADn%20industrial%20negro%20con%20reflejos%20dorados.png", alt: "Sinfín con recubrimiento antidesgaste", ejemplo: true },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/239ae339-e884-4020-b768-48027aa5bcc8/7DF92719-D31B-4253-99A1-D22F3DDAF8D7_4_5005_c.jpeg?format=1500w", alt: "Toyota Hilux" },
     ],
   },
   {
@@ -160,6 +118,16 @@ export const albums = [
     ],
   },
   {
+    slug: "hidrogruas",
+    nombre: "Hidrogrúas",
+    grupo: "Camiones y equipos",
+    descripcion: "Hidrogrúas, bateas y volcadores.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/bd74d031-e2ce-417a-bccd-4fb1b4cc91ab/E0798E61-3B56-4890-AACD-E4B1C16ACAC1.JPG?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/bd74d031-e2ce-417a-bccd-4fb1b4cc91ab/E0798E61-3B56-4890-AACD-E4B1C16ACAC1.JPG?format=1500w", alt: "Hidrogrúas" },
+    ],
+  },
+  {
     slug: "camiones-livianos-baranda-volcable",
     nombre: "Camiones livianos baranda volcable",
     grupo: "Camiones y equipos",
@@ -167,6 +135,36 @@ export const albums = [
     portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/a56d5211-6ee5-44d2-9a0b-501aff65bc05/C9565DD9-07E2-4810-8330-AFA9C048E286.JPG?format=1500w",
     fotos: [
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/a56d5211-6ee5-44d2-9a0b-501aff65bc05/C9565DD9-07E2-4810-8330-AFA9C048E286.JPG?format=1500w", alt: "Camiones livianos baranda volcable" },
+    ],
+  },
+  {
+    slug: "maquinas-agricolas",
+    nombre: "Máquinas agrícolas",
+    grupo: "Agroindustria",
+    descripcion: "Autodescargable antidesgaste para máquinas agrícolas.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/15504b37-84fc-4181-9bde-b259239aa0e7/feac91_d9f33c0285954af88f41b048b817f9c0%7Emv2.jpeg?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/15504b37-84fc-4181-9bde-b259239aa0e7/feac91_d9f33c0285954af88f41b048b817f9c0%7Emv2.jpeg?format=1500w", alt: "Máquinas agrícolas" },
+    ],
+  },
+  {
+    slug: "sinfines-cosechadora",
+    nombre: "Sinfines cosechadora",
+    grupo: "Agroindustria",
+    descripcion: "Sinfines de cosechadora con cementado antidesgaste.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/0bc88e51-64d8-4514-b6dd-66db60ee4c6b/CADC364B-0C27-4A01-B61B-CB6AB4118B4F.JPG?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/0bc88e51-64d8-4514-b6dd-66db60ee4c6b/CADC364B-0C27-4A01-B61B-CB6AB4118B4F.JPG?format=1500w", alt: "Sinfines cosechadora" },
+    ],
+  },
+  {
+    slug: "impermeabilizacion",
+    nombre: "Impermeabilización",
+    grupo: "Impermeabilización",
+    descripcion: "Impermeabilización de techos.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/017c71e8-0b06-44bc-9d9f-78d55781b720/IMG_1797.png?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/017c71e8-0b06-44bc-9d9f-78d55781b720/IMG_1797.png?format=1500w", alt: "Impermeabilización" },
     ],
   },
 ];

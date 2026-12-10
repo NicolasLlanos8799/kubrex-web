@@ -4,7 +4,7 @@ import { albums, resumen } from "../data/trabajos";
 
 export const metadata = {
   title: "Trabajos realizados | KUBREX",
-  description: "Galería de trabajos de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, Ranger, furgones, volcadores y maquinaria agrícola.",
+  description: "Galería de trabajos de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, F150 Raptor, furgón, hidrogrúas, camiones livianos, máquinas agrícolas y más.",
 };
 
 export default function TrabajosPage() {
