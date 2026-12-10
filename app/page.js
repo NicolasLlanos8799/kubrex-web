@@ -354,6 +354,10 @@ export default function HomePage() {
                   <span>EMAIL</span>
                   <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
                 </div>
+                <div className="contact-detail">
+                  <span>INSTAGRAM</span>
+                  <a href="https://www.instagram.com/kubrex.oficial/" target="_blank" rel="noopener noreferrer">@kubrex.oficial</a>
+                </div>
               </div>
 
               <LocationMap />
