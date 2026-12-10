@@ -23,10 +23,6 @@ export default function TrabajosPage() {
       segunda: segunda ? thumb(segunda.src, 900) : null,
     };
   });
-  const collage = ["hidrogruas", "toyota-hilux", "impermeabilizacion"]
-    .map((s) => albums.find((a) => a.slug === s))
-    .filter(Boolean);
-
   return (
     <>
       <SubHeader />
@@ -37,17 +33,10 @@ export default function TrabajosPage() {
               <a className="works-back" href="/#trabajos">← Volver al inicio</a>
               <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
               <h1 id="tw-title">Nuestros<br /><span>trabajos.</span></h1>
-              <p className="works-lead">
-                Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
-              </p>
             </div>
-            <div className="tw-hero-collage" aria-hidden="true">
-              {collage.map((a, i) => (
-                <span key={a.slug} className={`tw-tile tw-tile--${i + 1}`}>
-                  <img src={thumb(a.portada, 700)} alt="" loading="eager" />
-                </span>
-              ))}
-            </div>
+            <p className="tw-hero-lead">
+              Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
+            </p>
           </section>
 
           <TrabajosExplorer items={items} />
