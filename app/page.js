@@ -120,7 +120,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--small application-card--roofs" href="/trabajos/impermeabilizacion">
-                  <img src="/assets/soluciones/solucion-techos.webp" alt="Techo industrial impermeabilizado con poliurea" loading="lazy" />
+                  <img src="/assets/aplicaciones/techos-y-cubiertas.webp" alt="Techo impermeabilizado con poliurea al atardecer" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">03 <span>/ CONSTRUCCIÓN</span></span>
@@ -130,7 +130,7 @@ export default function HomePage() {
                 </a>
 
                 <a className="application-card application-card--small application-card--heavy" href="/trabajos/hidrogruas">
-                  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LmqSmQCW0ChedDbsb7zoEZlAOF/c4e627e8-3cc2-4296-b154-745870d9b87f.jpg" alt="Camión volcador con caja volcadora negra al atardecer" loading="lazy" />
+                  <img src="/assets/aplicaciones/volcadores-e-hidrogruas.webp" alt="Camión con hidrogrúa y caja protegida con poliurea al atardecer" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">04 <span>/ CAMIONES Y EQUIPOS</span></span>
