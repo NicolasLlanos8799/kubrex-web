@@ -30,7 +30,6 @@ export default function TrabajosPage() {
                 <img src={a.portada} alt={`Álbum ${a.nombre}`} loading={i < 4 ? "eager" : "lazy"} />
                 <span className="album-shade" aria-hidden="true"></span>
                 <span className="album-tag">{a.grupo}</span>
-                <span className="album-arrow" aria-hidden="true">↗</span>
                 <span className="album-info">
                   <strong>{a.nombre}</strong>
                   <small>{a.fotos.length} {a.fotos.length === 1 ? "foto" : "fotos"}</small>
