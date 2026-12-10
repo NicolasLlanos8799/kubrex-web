@@ -3230,3 +3230,11 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .technology-features--four { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 1024px) { .technology-features--four { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 820px) { .technology-features--four { grid-template-columns: 1fr; } }
+
+/* "SUMATE A KUBREX": la sección es blanca, así que en hover el botón no puede pasar a blanco (desaparecía). Pasa a contorno oscuro. */
+.network-cta:hover,
+.network-cta:focus-visible {
+  background: transparent;
+  border-color: #111111;
+  color: #111111;
+}
