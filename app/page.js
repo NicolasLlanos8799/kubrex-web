@@ -169,7 +169,7 @@ export default function HomePage() {
                   <h2 id="technology-title">NO ES SOLO<br />UN <span>RECUBRIMIENTO.</span></h2>
                   <p className="technology-intro">Es una barrera de protección de alto desempeño. KUBREX trabaja con tecnología de poliurea Rhino Linings para crear recubrimientos diseñados para superficies que necesitan soportar condiciones exigentes.</p>
                   <a className="technology-link" href="#contacto">
-                    <span>Consultanos por tu camioneta o equipo</span>
+                    <span>Solicitá tu cotización</span>
                   </a>
                 </div>
 
