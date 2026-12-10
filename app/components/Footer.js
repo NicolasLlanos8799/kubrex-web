@@ -1,6 +1,5 @@
 import Wordmark from "./Wordmark";
 
-const WHATSAPP = "https://wa.me/5493424639391?text=Hola%20KUBREX%2C%20quiero%20consultar%20por%20un%20recubrimiento%20para%20mi%20camioneta%20o%20equipo.";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina";
 
 export default function Footer() {
@@ -18,10 +17,6 @@ export default function Footer() {
           <a href="/#trabajos">Trabajos</a>
           <a href="/#contacto">Contacto</a>
         </nav>
-        <a className="footer-cta" href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-          <span>Pedir presupuesto</span>
-          <span className="footer-cta-arrow" aria-hidden="true">→</span>
-        </a>
       </div>
 
       <div className="footer-info">
