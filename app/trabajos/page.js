@@ -1,5 +1,6 @@
 import Script from "next/script";
 import SubHeader from "../components/SubHeader";
+import InstagramCta from "../components/InstagramCta";
 import { albums, resumen } from "../data/trabajos";
 
 export const metadata = {
@@ -37,6 +38,8 @@ export default function TrabajosPage() {
               </a>
             ))}
           </div>
+
+          <InstagramCta />
         </div>
       </main>
       <Script src="/main.js" strategy="afterInteractive" />

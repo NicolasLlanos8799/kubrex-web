@@ -3345,3 +3345,22 @@ body { color: var(--kub-black); background: var(--kub-white); }
 }
 
 .works-hero { grid-template-columns: minmax(0, 1fr); }
+
+/* Instagram (trabajos) */
+.works-insta {
+  display: flex; align-items: center; gap: clamp(14px, 2vw, 24px);
+  margin-top: clamp(32px, 4vw, 56px); padding: clamp(18px, 2vw, 26px) clamp(20px, 2.4vw, 32px);
+  border-radius: 20px; border: 1px solid rgba(247,247,248,.16);
+  background: linear-gradient(160deg, #18212f, #101722);
+  color: #f7f7f8; text-decoration: none;
+  transition: transform .3s ease, border-color .3s ease;
+}
+.works-insta:hover, .works-insta:focus-visible { transform: translateY(-3px); border-color: rgba(247,247,248,.45); }
+.works-insta-icon { flex: none; width: 44px; height: 44px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: #f7f7f8; color: #080d15; }
+.works-insta-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.works-insta-copy strong { font-size: clamp(17px, 1.6vw, 22px); letter-spacing: -.02em; }
+.works-insta-copy small { font-size: 13px; letter-spacing: .08em; color: rgba(247,247,248,.65); }
+.works-insta-go { margin-left: auto; flex: none; padding: 12px 22px; border: 1px solid rgba(247,247,248,.3); border-radius: 999px; font-size: 15px; font-weight: 700; }
+.works-more .works-insta, .works-cta + .works-insta { margin-top: clamp(28px, 3vw, 44px); }
+@media (max-width: 560px) { .works-insta-go { display: none; } }
+@media (prefers-reduced-motion: reduce) { .works-insta { transition: none; } .works-insta:hover { transform: none; } }

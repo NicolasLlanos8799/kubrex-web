@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import SubHeader from "../../components/SubHeader";
+import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
 import { albums, getAlbum } from "../../data/trabajos";
 
@@ -38,6 +39,8 @@ export default async function AlbumPage({ params }) {
           <p className="works-lead">{album.descripcion}</p>
           <Lightbox fotos={album.fotos} titulo={album.nombre} />
           <a className="works-cta" href="/#contacto">Consultanos por tu {album.nombre}</a>
+
+          <InstagramCta />
 
           <section className="works-more" aria-label="Más trabajos">
             <h2>Más trabajos</h2>
