@@ -172,8 +172,9 @@ export const albums = [
     nombre: "Máquinas agrícolas",
     grupo: "Agroindustria",
     descripcion: "Autodescargable antidesgaste para máquinas agrícolas.",
-    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/23b590a2-7508-41c2-a46c-a17a511f232b/C99741F7-F895-481E-8663-95CF825A999F.JPG?format=1500w",
+    portada: "/assets/trabajos/maquinas-agricolas/tolva.webp",
     fotos: [
+      { src: "/assets/trabajos/maquinas-agricolas/tolva.webp", alt: "Acoplado tolva" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w", alt: "Máquinas agrícolas 1" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b421dbdc-a6ba-4d86-bf42-070b22842b58/801D17D4-AF17-40AC-896D-1654233BF66A.poster.JPG?format=1500w", alt: "Máquinas agrícolas 2" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/9c5da017-1a20-410c-b3fe-d9b210436b3c/AB65B9A5-5417-4C20-9992-5A1D1B3A0649.JPG?format=1500w", alt: "Máquinas agrícolas 3" },
@@ -218,5 +219,8 @@ export const albums = [
     ],
   },
 ];
+
+/* Miniatura liviana de una imagen de Squarespace (cambia el ancho pedido). */
+export const thumb = (src, w = 900) => src.replace(/format=\d+w/, `format=${w}w`);
 
 export const getAlbum = (slug) => albums.find((a) => a.slug === slug);

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import SubHeader from "../../components/SubHeader";
 import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
-import { albums, getAlbum } from "../../data/trabajos";
+import { albums, getAlbum, thumb } from "../../data/trabajos";
 
 export function generateStaticParams() {
   return albums.map((a) => ({ slug: a.slug }));
@@ -31,12 +31,17 @@ export default async function AlbumPage({ params }) {
   return (
     <>
       <SubHeader />
-      <main className="works-page">
+      <main className="works-page tw-page">
+        <header className="tw-album-hero" style={{ "--cover": `url("${thumb(album.portada, 900)}")` }}>
+          <div className="works-inner tw-album-hero-inner">
+            <a className="works-back" href="/trabajos">← Todos los álbumes</a>
+            <span className="tw-pill">{album.grupo}</span>
+            <h1>{album.nombre}</h1>
+            <p className="works-lead">{album.descripcion}</p>
+            <span className="tw-count">{album.fotos.length} {album.fotos.length === 1 ? "foto" : "fotos"}</span>
+          </div>
+        </header>
         <div className="works-inner">
-          <a className="works-back" href="/trabajos">← Todos los álbumes</a>
-          <span className="section-kicker"><span className="kicker-line"></span> {album.grupo.toUpperCase()}</span>
-          <h1>{album.nombre}</h1>
-          <p className="works-lead">{album.descripcion}</p>
           <Lightbox fotos={album.fotos} titulo={album.nombre} />
           <a className="works-cta" href="/#contacto">Consultanos por tu {album.nombre}</a>
 
