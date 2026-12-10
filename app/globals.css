@@ -646,7 +646,6 @@ a { color: inherit; }
 .application-card--roofs img { object-position: center 54%; }
 .application-card--heavy img { object-position: center 52%; }
 .application-card--industrial img { object-position: center 52%; }
-.application-card--raptor img, .application-card--furgon img, .application-card--livianos img { object-position: center 52%; }
 .application-card::after {
   position: absolute;
   z-index: -1;
