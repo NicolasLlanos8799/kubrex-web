@@ -8,6 +8,7 @@ export default function Footer() {
           <Wordmark label="KUBREX" />
         </a>
         <nav className="footer-nav" aria-label="Navegación del pie">
+          <a href="/servicios">Servicios</a>
           <a href="/#aplicaciones">Aplicaciones</a>
           <a href="/#tecnologia">Tecnología</a>
           <a href="/#nosotros">Nosotros</a>

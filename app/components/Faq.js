@@ -1,5 +1,6 @@
 import JsonLd from "./JsonLd";
 import { faqs } from "../data/faq";
+import { servicios } from "../data/servicios";
 
 export default function Faq() {
   const data = {
@@ -25,6 +26,11 @@ export default function Faq() {
             </details>
           ))}
         </div>
+        <nav className="faq-services" aria-label="Servicios de poliurea">
+          <strong>Nuestros servicios:</strong>
+          {servicios.map((s) => <a key={s.slug} href={`/servicios/${s.slug}`}>{s.nombre}</a>)}
+          <a href="/que-es-la-poliurea">¿Qué es la poliurea?</a>
+        </nav>
       </div>
     </section>
   );
