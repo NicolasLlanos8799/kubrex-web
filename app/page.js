@@ -387,18 +387,11 @@ export default function HomePage() {
                 <a href="#contacto">Contacto</a>
               </nav>
 
-              <div className="footer-col">
-                <span className="footer-heading">CONTACTO</span>
-                <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831, Franck<br />Santa Fe, Argentina</a>
-                <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
-                <a href="https://www.instagram.com/kubrex.oficial/" target="_blank" rel="noopener noreferrer">@kubrex.oficial</a>
-                <span className="footer-hours">Lun a vie · 09:00 a 17:00</span>
-              </div>
             </div>
 
             <div className="footer-bottom">
               <span>© <span id="current-year">2026</span> KUBREX. TODOS LOS DERECHOS RESERVADOS.</span>
-              <a className="footer-top" href="#inicio">VOLVER ARRIBA <span aria-hidden="true">↑</span></a>
+              <a className="footer-credit" href="https://www.weareleba.com" target="_blank" rel="noopener noreferrer">Desarrollado por <strong>We Are Leba</strong></a>
             </div>
           </footer>
         </main>
