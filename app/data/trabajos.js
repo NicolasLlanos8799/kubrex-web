@@ -139,6 +139,36 @@ export const albums = [
       { src: RAW + "Sinf%C3%ADn%20industrial%20negro%20con%20reflejos%20dorados.png", alt: "Sinfín con recubrimiento antidesgaste", ejemplo: true },
     ],
   },
+  {
+    slug: "f150-raptor",
+    nombre: "F150 Raptor",
+    grupo: "Camionetas",
+    descripcion: "Protector de caja para F150 Raptor.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/f200e0c8-b655-4648-b2b9-f7f836b42db3/3B88BB44-3010-4A3B-8276-E87CB35B6B7B.JPG?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/f200e0c8-b655-4648-b2b9-f7f836b42db3/3B88BB44-3010-4A3B-8276-E87CB35B6B7B.JPG?format=1500w", alt: "F150 Raptor" },
+    ],
+  },
+  {
+    slug: "furgon",
+    nombre: "Furgón",
+    grupo: "Utilitarios",
+    descripcion: "Protección de caja de furgón.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b739f75e-5df8-4959-a036-bcf3585dcac3/663BD9B9-B66A-48A2-9B6E-16B18854B6CF.JPG?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b739f75e-5df8-4959-a036-bcf3585dcac3/663BD9B9-B66A-48A2-9B6E-16B18854B6CF.JPG?format=1500w", alt: "Furgón" },
+    ],
+  },
+  {
+    slug: "camiones-livianos-baranda-volcable",
+    nombre: "Camiones livianos baranda volcable",
+    grupo: "Camiones y equipos",
+    descripcion: "Camiones livianos con baranda volcable.",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/a56d5211-6ee5-44d2-9a0b-501aff65bc05/C9565DD9-07E2-4810-8330-AFA9C048E286.JPG?format=1500w",
+    fotos: [
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/a56d5211-6ee5-44d2-9a0b-501aff65bc05/C9565DD9-07E2-4810-8330-AFA9C048E286.JPG?format=1500w", alt: "Camiones livianos baranda volcable" },
+    ],
+  },
 ];
 
 export const getAlbum = (slug) => albums.find((a) => a.slug === slug);
