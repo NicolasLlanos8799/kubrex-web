@@ -35,7 +35,6 @@ export default function TrabajosPage() {
         <div className="works-inner">
           <section className="tw-hero" aria-labelledby="tw-title">
             <div className="tw-hero-copy">
-              <a className="works-back" href="/#trabajos">← Volver al inicio</a>
               <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
               <h1 id="tw-title">Nuestros<br /><span>trabajos.</span></h1>
               <p className="works-lead">

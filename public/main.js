@@ -283,7 +283,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
         ".applications-heading > *", ".application-card", ".applications-foot",
         ".technology-topline", ".technology-copy > *",
         ".about-topline", ".about-copy > *",
-        ".contact-heading > *", ".contact-card", ".footer-grid"
+        ".contact-heading > *", ".contact-card", ".footer-main"
       ];
       const io = new IntersectionObserver((entries) => {
         entries.forEach((e) => {
