@@ -92,7 +92,7 @@ export const albums = [
     nombre: "Toyota Hilux",
     grupo: "Camionetas",
     descripcion: "Protector de caja para Toyota Hilux.",
-    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/239ae339-e884-4020-b768-48027aa5bcc8/7DF92719-D31B-4253-99A1-D22F3DDAF8D7_4_5005_c.jpeg?format=1500w",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/2772f18f-e71e-4274-be9f-eac484eaaa4c/7DF92719-D31B-4253-99A1-D22F3DDAF8D7.JPG?format=1500w",
     fotos: [
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/8b688922-7953-42c7-a0a1-3eb31c66c6f6/3B601F98-44BE-4CEF-89CB-1FC5E4F6874C.poster.JPG?format=1500w", alt: "Toyota Hilux 1" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/35af3a51-8964-47aa-80bd-57610de061b2/5B4E55CA-4BAE-4AF7-9F61-36F8DD37F86B.poster.JPG?format=1500w", alt: "Toyota Hilux 2" },
@@ -172,7 +172,7 @@ export const albums = [
     nombre: "Máquinas agrícolas",
     grupo: "Agroindustria",
     descripcion: "Autodescargable antidesgaste para máquinas agrícolas.",
-    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/15504b37-84fc-4181-9bde-b259239aa0e7/feac91_d9f33c0285954af88f41b048b817f9c0%7Emv2.jpeg?format=1500w",
+    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w",
     fotos: [
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w", alt: "Máquinas agrícolas 1" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b421dbdc-a6ba-4d86-bf42-070b22842b58/801D17D4-AF17-40AC-896D-1654233BF66A.poster.JPG?format=1500w", alt: "Máquinas agrícolas 2" },
