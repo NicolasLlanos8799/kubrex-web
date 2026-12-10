@@ -1,28 +1,82 @@
 import "./globals.css";
+import JsonLd from "./components/JsonLd";
+import { absoluteUrl, business, siteUrl } from "./lib/site";
 
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://kubrex.com.ar";
+const defaultTitle = "KUBREX | Recubrimientos de poliurea en Franck, Santa Fe";
+const defaultDescription =
+  "Recubrimientos de poliurea de alta resistencia (Rhino Linings) para cajas de camionetas, camiones, hidrogrúas, maquinaria agrícola y techos. Aplicación profesional en Franck, Santa Fe, con envíos a todo el país.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: "KUBREX | Recubrimientos de alta resistencia con poliurea",
-  description:
-    "KUBREX. Recubrimientos de alta resistencia con poliurea para proteger vehículos, maquinaria, techos y superficies industriales.",
+  title: { default: defaultTitle, template: "%s | KUBREX" },
+  description: defaultDescription,
+  applicationName: "KUBREX",
+  keywords: [
+    "poliurea",
+    "recubrimiento de poliurea",
+    "Rhino Linings",
+    "protección de caja de camioneta",
+    "bedliner",
+    "impermeabilización de techos",
+    "recubrimiento antidesgaste",
+    "poliurea Santa Fe",
+    "poliurea Franck",
+    "recubrimiento maquinaria agrícola",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
     type: "website",
     locale: "es_AR",
     siteName: "KUBREX",
-    title: "KUBREX | Recubrimientos de poliurea",
-    description:
-      "Protección de alta resistencia para camionetas, maquinaria y superficies industriales. Franck, Santa Fe.",
+    url: "/",
+    title: defaultTitle,
+    description: defaultDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "KUBREX | Recubrimientos de poliurea",
-    description:
-      "Protección de alta resistencia para camionetas, maquinaria y superficies industriales.",
+    title: defaultTitle,
+    description: defaultDescription,
   },
+  // Cuando tengas el código de Google Search Console, pegalo acá:
+  // verification: { google: "CODIGO_DE_VERIFICACION" },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "KUBREX",
+      inLanguage: "es-AR",
+      publisher: { "@id": `${siteUrl}/#negocio` },
+    },
+    {
+      "@type": ["LocalBusiness", "AutomotiveBusiness"],
+      "@id": `${siteUrl}/#negocio`,
+      name: business.name,
+      url: siteUrl,
+      description: business.legalDescription,
+      image: absoluteUrl("/opengraph-image.png"),
+      logo: absoluteUrl("/icon.png"),
+      telephone: business.telephone,
+      email: business.email,
+      address: { "@type": "PostalAddress", ...business.address },
+      geo: { "@type": "GeoCoordinates", ...business.geo },
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Santa Fe" },
+        { "@type": "Country", name: "Argentina" },
+      ],
+      sameAs: [business.instagram],
+      knowsAbout: ["Poliurea", "Rhino Linings", "Impermeabilización", "Protección de cajas de camionetas", "Recubrimientos antidesgaste"],
+    },
+  ],
 };
 
 export const viewport = {
@@ -49,7 +103,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={structuredData} />
+        {children}
+      </body>
     </html>
   );
 }

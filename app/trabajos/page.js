@@ -5,7 +5,9 @@ import InstagramCta from "../components/InstagramCta";
 import { albums, resumen, thumb } from "../data/trabajos";
 
 export const metadata = {
-  title: "Trabajos realizados | KUBREX",
+  title: "Trabajos realizados",
+  alternates: { canonical: "/trabajos" },
+  openGraph: { url: "/trabajos", title: "Trabajos realizados | KUBREX" },
   description: "Galería de trabajos de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, F150 Raptor, furgón, hidrogrúas, camiones livianos, máquinas agrícolas y más.",
 };
 

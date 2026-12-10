@@ -2,6 +2,7 @@ import Script from "next/script";
 import LocationMap from "./components/LocationMap";
 import Wordmark from "./components/Wordmark";
 import Footer from "./components/Footer";
+import Faq from "./components/Faq";
 import { resumen, opiniones } from "./data/trabajos";
 
 export default function HomePage() {
@@ -323,6 +324,8 @@ export default function HomePage() {
               </div>
             </div>
           </section>
+
+          <Faq />
 
           <section className="contact" id="contacto" aria-labelledby="contact-title">
             <div className="contact-inner">

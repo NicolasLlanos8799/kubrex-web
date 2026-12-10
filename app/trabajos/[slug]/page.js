@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import SubHeader from "../../components/SubHeader";
 import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
+import JsonLd from "../../components/JsonLd";
+import { absoluteUrl } from "../../lib/site";
 import { albums, getAlbum, thumb } from "../../data/trabajos";
 
 export function generateStaticParams() {
@@ -14,9 +16,15 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const album = getAlbum(slug);
   if (!album) return {};
+  const title = `${album.nombre}: recubrimiento de poliurea`;
+  const description = `Trabajos de recubrimiento de poliurea en ${album.nombre}. ${album.descripcion}`;
+  const url = `/trabajos/${album.slug}`;
   return {
-    title: `${album.nombre}: trabajos realizados | KUBREX`,
-    description: `Trabajos de recubrimiento de poliurea en ${album.nombre}. ${album.descripcion}`,
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", url, title: `${title} | KUBREX`, description, images: [{ url: album.portada, alt: `Álbum ${album.nombre}` }] },
+    twitter: { card: "summary_large_image", title: `${title} | KUBREX`, description, images: [album.portada] },
   };
 }
 
@@ -29,8 +37,19 @@ export default async function AlbumPage({ params }) {
   const i = albums.findIndex((a) => a.slug === slug);
   const otros = [1, 2, 3, 4].map((n) => albums[(i + n) % albums.length]);
 
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: "Trabajos", item: absoluteUrl("/trabajos") },
+      { "@type": "ListItem", position: 3, name: album.nombre, item: absoluteUrl(`/trabajos/${album.slug}`) },
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={breadcrumbs} />
       <SubHeader />
       <main className="works-page tw-page">
         <header className="tw-album-hero" style={{ "--cover": `url("${thumb(album.portada, 900)}")` }}>
