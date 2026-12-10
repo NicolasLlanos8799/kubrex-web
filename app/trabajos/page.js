@@ -8,8 +8,6 @@ export const metadata = {
 };
 
 export default function TrabajosPage() {
-  const totalFotos = albums.reduce((n, a) => n + a.fotos.length, 0);
-
   return (
     <>
       <SubHeader />
@@ -24,10 +22,6 @@ export default function TrabajosPage() {
                 Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
               </p>
             </div>
-            <dl className="works-stats works-hero-stats">
-              <div><dt>{albums.length}</dt><dd>álbumes</dd></div>
-              <div><dt>{totalFotos}</dt><dd>fotos</dd></div>
-            </dl>
           </div>
 
           <div className="album-grid album-grid--all">

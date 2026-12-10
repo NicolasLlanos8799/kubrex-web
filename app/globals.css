@@ -3352,3 +3352,5 @@ body { color: var(--kub-black); background: var(--kub-white); }
   .proof-review blockquote { margin-top: 26px; }
   .proof-review figcaption { margin-bottom: 26px; }
 }
+
+.works-hero { grid-template-columns: minmax(0, 1fr); }
