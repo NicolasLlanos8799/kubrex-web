@@ -1,5 +1,6 @@
 import Script from "next/script";
 import SubHeader from "../components/SubHeader";
+import InstagramCta from "../components/InstagramCta";
 import { albums, resumen } from "../data/trabajos";
 
 export const metadata = {
@@ -8,8 +9,6 @@ export const metadata = {
 };
 
 export default function TrabajosPage() {
-  const totalFotos = albums.reduce((n, a) => n + a.fotos.length, 0);
-
   return (
     <>
       <SubHeader />
@@ -24,10 +23,6 @@ export default function TrabajosPage() {
                 Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
               </p>
             </div>
-            <dl className="works-stats works-hero-stats">
-              <div><dt>{albums.length}</dt><dd>álbumes</dd></div>
-              <div><dt>{totalFotos}</dt><dd>fotos</dd></div>
-            </dl>
           </div>
 
           <div className="album-grid album-grid--all">
@@ -36,7 +31,6 @@ export default function TrabajosPage() {
                 <img src={a.portada} alt={`Álbum ${a.nombre}`} loading={i < 4 ? "eager" : "lazy"} />
                 <span className="album-shade" aria-hidden="true"></span>
                 <span className="album-tag">{a.grupo}</span>
-                <span className="album-arrow" aria-hidden="true">↗</span>
                 <span className="album-info">
                   <strong>{a.nombre}</strong>
                   <small>{a.fotos.length} {a.fotos.length === 1 ? "foto" : "fotos"}</small>
@@ -44,6 +38,8 @@ export default function TrabajosPage() {
               </a>
             ))}
           </div>
+
+          <InstagramCta />
         </div>
       </main>
       <Script src="/main.js" strategy="afterInteractive" />

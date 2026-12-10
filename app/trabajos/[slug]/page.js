@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { notFound } from "next/navigation";
 import SubHeader from "../../components/SubHeader";
+import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
 import { albums, getAlbum } from "../../data/trabajos";
 
@@ -39,6 +40,8 @@ export default async function AlbumPage({ params }) {
           <Lightbox fotos={album.fotos} titulo={album.nombre} />
           <a className="works-cta" href="/#contacto">Consultanos por tu {album.nombre}</a>
 
+          <InstagramCta />
+
           <section className="works-more" aria-label="Más trabajos">
             <h2>Más trabajos</h2>
             <div className="album-grid album-grid--more">
@@ -47,7 +50,6 @@ export default async function AlbumPage({ params }) {
                   <img src={a.portada} alt={`Álbum ${a.nombre}`} loading="lazy" />
                   <span className="album-shade" aria-hidden="true"></span>
                   <span className="album-tag">{a.grupo}</span>
-                  <span className="album-arrow" aria-hidden="true">↗</span>
                   <span className="album-info">
                     <strong>{a.nombre}</strong>
                     <small>{a.fotos.length} {a.fotos.length === 1 ? "foto" : "fotos"}</small>
