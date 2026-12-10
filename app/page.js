@@ -365,22 +365,40 @@ export default function HomePage() {
           </section>
 
           <footer className="site-footer">
-            <div className="footer-main">
-              <a className="footer-brand" href="#inicio" aria-label="KUBREX, volver al inicio">
-                <Wordmark label="KUBREX" />
-              </a>
-              <p>RECUBRIMIENTOS DE ALTA RESISTENCIA<br />CON POLIUREA.</p>
-              <nav className="footer-nav" aria-label="Navegación del pie">
+            <div className="footer-accent" aria-hidden="true"></div>
+            <div className="footer-grid">
+              <div className="footer-col footer-col--brand">
+                <a className="footer-brand" href="#inicio" aria-label="KUBREX, volver al inicio">
+                  <Wordmark label="KUBREX" />
+                </a>
+                <p className="footer-tagline">Recubrimientos de alta resistencia con poliurea.</p>
+                <a className="footer-cta" href="https://wa.me/5493424639391?text=Hola%20KUBREX%2C%20quiero%20consultar%20por%20un%20recubrimiento%20para%20mi%20camioneta%20o%20equipo." target="_blank" rel="noopener noreferrer">
+                  <span>Pedir presupuesto</span>
+                  <span className="footer-cta-arrow" aria-hidden="true">→</span>
+                </a>
+              </div>
+
+              <nav className="footer-col" aria-label="Navegación del pie">
+                <span className="footer-heading">EXPLORAR</span>
                 <a href="#aplicaciones">Aplicaciones</a>
                 <a href="#tecnologia">Tecnología</a>
                 <a href="#nosotros">Nosotros</a>
-              <a href="#trabajos">Trabajos</a>
+                <a href="#trabajos">Trabajos</a>
                 <a href="#contacto">Contacto</a>
               </nav>
+
+              <div className="footer-col">
+                <span className="footer-heading">CONTACTO</span>
+                <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831, Franck<br />Santa Fe, Argentina</a>
+                <a href="mailto:info@kubrex.com.ar">info@kubrex.com.ar</a>
+                <a href="https://www.instagram.com/kubrex.oficial/" target="_blank" rel="noopener noreferrer">@kubrex.oficial</a>
+                <span className="footer-hours">Lun a vie · 09:00 a 17:00</span>
+              </div>
             </div>
+
             <div className="footer-bottom">
               <span>© <span id="current-year">2026</span> KUBREX. TODOS LOS DERECHOS RESERVADOS.</span>
-              <a href="#inicio">VOLVER ARRIBA</a>
+              <a className="footer-top" href="#inicio">VOLVER ARRIBA <span aria-hidden="true">↑</span></a>
             </div>
           </footer>
         </main>
