@@ -1967,12 +1967,6 @@ body { color: var(--kub-black); background: var(--kub-white); }
   color: #ffffff;
   background: #111111;
 }
-.footer-accent {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(90deg, #ffffff 0, #ffffff 120px, rgba(255,255,255,.12) 120px);
-}
 .footer-main,
 .footer-info,
 .footer-bottom {

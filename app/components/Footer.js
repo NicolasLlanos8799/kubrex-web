@@ -5,7 +5,6 @@ const MAPS = "https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="footer-accent" aria-hidden="true"></div>
       <div className="footer-main">
         <a className="footer-brand" href="/#inicio" aria-label="KUBREX, volver al inicio">
           <Wordmark label="KUBREX" />
