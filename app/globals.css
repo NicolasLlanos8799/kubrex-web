@@ -3517,3 +3517,4 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (max-width: 820px) { .svc-hero, .svc-body { grid-template-columns: 1fr; } }
 .faq-services { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 36px; font-size: 15px; }
 .faq-services a { color: #111; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.svc-points { padding-left: 20px; line-height: 1.8; color: rgba(247,247,248,.82); }

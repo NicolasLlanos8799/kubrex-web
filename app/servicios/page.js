@@ -3,6 +3,8 @@ import Footer from "../components/Footer";
 import SubHeader from "../components/SubHeader";
 import JsonLd from "../components/JsonLd";
 import { servicios } from "../data/servicios";
+import { zonas } from "../data/zonas";
+import { modelos } from "../data/modelos";
 import { absoluteUrl } from "../lib/site";
 
 export const metadata = {
@@ -36,6 +38,22 @@ export default function ServiciosPage() {
             ))}
             <a className="svc-card svc-card--text" href="/que-es-la-poliurea"><span className="svc-card-body"><small>Guía</small><strong>¿Qué es la poliurea?</strong><span>Qué es, cómo se aplica y en qué se diferencia de otros recubrimientos.</span></span></a>
           </div>
+
+          <section className="svc-more">
+            <h2>Protección de caja por modelo</h2>
+            <ul>{modelos.map((m) => <li key={m.slug}><a href={`/proteccion-caja/${m.slug}`}>Caja {m.nombre}</a></li>)}</ul>
+          </section>
+          <section className="svc-more">
+            <h2>Poliurea en tu zona</h2>
+            <ul>{zonas.map((z) => <li key={z.slug}><a href={`/poliurea-en/${z.slug}`}>Poliurea en {z.nombre}</a></li>)}</ul>
+          </section>
+          <section className="svc-more">
+            <h2>Guías</h2>
+            <ul>
+              <li><a href="/que-es-la-poliurea">¿Qué es la poliurea?</a></li>
+              <li><a href="/poliurea-vs-bedliner-vs-pintura-anticorrosiva">Poliurea vs bedliner vs pintura anticorrosiva</a></li>
+            </ul>
+          </section>
         </div>
       </main>
       <Footer />

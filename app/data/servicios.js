@@ -215,6 +215,28 @@ export const servicios = [
       { q: "¿Puedo consultar por una pieza o equipo que no está en la lista?", a: "Por supuesto. Escribinos por WhatsApp con fotos y detalles del uso y evaluamos la mejor solución." },
     ],
   },
+  {
+    slug: "recubrimiento-pisos-industriales-poliurea",
+    nombre: "Pisos industriales y galpones",
+    corto: "Pisos y superficies",
+    title: "Recubrimiento de pisos industriales y galpones con poliurea",
+    description:
+      "Recubrimiento de poliurea para pisos de galpones, depósitos y talleres: resistente al tránsito, impactos y productos químicos, sin juntas y fácil de limpiar.",
+    h1: "Recubrimiento de pisos industriales con poliurea",
+    lead: "Pisos de galpones, talleres y depósitos que soportan tránsito, golpes y derrames necesitan una capa continua y resistente.",
+    imagen: "/assets/tecnologia-kubrex.webp",
+    alt: "Aplicación de poliurea KUBREX sobre una superficie industrial",
+    album: "impermeabilizacion",
+    bloques: [
+      { h: "Un piso continuo y resistente", p: "La poliurea forma una capa sin juntas que resiste el tránsito, los impactos y el desgaste, y facilita la limpieza. Es una alternativa a las pinturas epoxi y a los selladores que se desgastan con el uso." },
+      { h: "Dónde se aplica", p: "Pisos de galpones, depósitos, talleres, rampas, plataformas de carga, bases de maquinaria y superficies de hormigón expuestas a desgaste o a derrames." },
+    ],
+    beneficios: ["Capa continua sin juntas", "Resiste tránsito, golpes y desgaste", "Fácil de limpiar", "Protege el hormigón de la humedad", "Curado rápido: poco tiempo fuera de servicio", "Terminación prolija y duradera"],
+    faqs: [
+      { q: "¿Se puede aplicar sobre hormigón existente?", a: "Sí, previa preparación de la superficie. Consultanos con fotos y metros aproximados." },
+      { q: "¿Cuánto tiempo hay que parar el sector?", a: "La poliurea cura rápido; el plazo exacto depende de la superficie. Escribinos y lo evaluamos." },
+    ],
+  },
 ];
 
 export const getServicio = (slug) => servicios.find((s) => s.slug === slug);
