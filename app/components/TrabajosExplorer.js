@@ -22,9 +22,7 @@ export default function TrabajosExplorer({ items }) {
         {visibles.map((a, i) => (
           <a key={a.slug} className="tw-card" href={`/trabajos/${a.slug}`} style={{ "--i": i }}>
             <img className="tw-img tw-img--a" src={a.portada} alt={`Álbum ${a.nombre}`} loading={i < 4 ? "eager" : "lazy"} />
-            {a.segunda ? <img className="tw-img tw-img--b" src={a.segunda} alt="" loading="lazy" aria-hidden="true" /> : null}
             <span className="tw-shade" aria-hidden="true"></span>
-            <span className="tw-index" aria-hidden="true">{String(a.n).padStart(2, "0")}</span>
             <span className="tw-info">
               <small>{a.grupo}</small>
               <strong>{a.nombre}</strong>

@@ -10,19 +10,15 @@ export const metadata = {
 };
 
 export default function TrabajosPage() {
-  // Datos mínimos para el cliente (miniaturas livianas; segunda foto = primera que no sea un cuadro de video)
-  const items = albums.map((a, i) => {
-    const segunda = a.fotos.find((f) => f.src !== a.portada && !f.src.includes(".poster"));
-    return {
-      slug: a.slug,
-      nombre: a.nombre,
-      grupo: a.grupo,
-      n: i + 1,
-      fotos: a.fotos.length,
-      portada: thumb(a.portada, 900),
-      segunda: segunda ? thumb(segunda.src, 900) : null,
-    };
-  });
+  // Datos mínimos para el cliente (miniaturas livianas)
+  const items = albums.map((a) => ({
+    slug: a.slug,
+    nombre: a.nombre,
+    grupo: a.grupo,
+    fotos: a.fotos.length,
+    portada: thumb(a.portada, 900),
+  }));
+
   return (
     <>
       <SubHeader />
