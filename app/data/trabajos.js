@@ -172,8 +172,9 @@ export const albums = [
     nombre: "Máquinas agrícolas",
     grupo: "Agroindustria",
     descripcion: "Autodescargable antidesgaste para máquinas agrícolas.",
-    portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w",
+    portada: "/assets/trabajos/maquinas-agricolas/tolva.webp",
     fotos: [
+      { src: "/assets/trabajos/maquinas-agricolas/tolva.webp", alt: "Acoplado tolva" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/90c75d86-fd08-453c-b574-18df286b0f94/IMG_2327.JPG?format=1500w", alt: "Máquinas agrícolas 1" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/b421dbdc-a6ba-4d86-bf42-070b22842b58/801D17D4-AF17-40AC-896D-1654233BF66A.poster.JPG?format=1500w", alt: "Máquinas agrícolas 2" },
       { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/9c5da017-1a20-410c-b3fe-d9b210436b3c/AB65B9A5-5417-4C20-9992-5A1D1B3A0649.JPG?format=1500w", alt: "Máquinas agrícolas 3" },
@@ -205,19 +206,21 @@ export const albums = [
     descripcion: "Impermeabilización de techos.",
     portada: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/017c71e8-0b06-44bc-9d9f-78d55781b720/IMG_1797.png?format=1500w",
     fotos: [
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/1781027477247-CR2C7ADPS1KBOXUOXT2U/DA871A88-1E50-4B75-A593-C2E21BC43560.png?format=1500w", alt: "Impermeabilización 1" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/ff759162-09b9-4c5d-a4f3-fa34598793be/DA92B872-7461-4F68-A5E3-650FF39933E4.JPG?format=1500w", alt: "Impermeabilización 2" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/6db6c2a2-8f64-4c8f-b1ad-dc1090f61f49/A6D912FD-BD76-4B55-B2A5-BB0B968E1DAA.JPG?format=1500w", alt: "Impermeabilización 3" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/7647acaf-539d-4473-87cd-d7a6d94459b7/B0DE6197-1285-4262-B5BE-9EB517AF8014.JPG?format=1500w", alt: "Impermeabilización 4" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/cc0df950-d59d-40d4-8df1-e76f85830436/2b040d39-9f20-4cdd-bccc-d7a21a298ba2.jpg?format=1500w", alt: "Impermeabilización 5" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/aee823ed-4205-48c9-99e3-cac1f6ce9bd4/12329B1B-2882-4F25-8DDD-7A8B2504F4C8.JPG?format=1500w", alt: "Impermeabilización 6" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/59349f1b-8d7a-4623-8bba-a8112205d5e1/AB4772DB-DB4F-487A-BBA7-1606C1B2F47B.JPG?format=1500w", alt: "Impermeabilización 7" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/cab43eca-8a23-492b-98f3-a9a52fc00810/IMG_4123.jpeg?format=1500w", alt: "Impermeabilización 8" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/8ba06dc9-064e-493e-a7d8-3539e08be36a/B20DEF7E-30FD-4BDD-A2EF-4DC72E63E5A8.poster.JPG?format=1500w", alt: "Impermeabilización 9" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/13949bcd-a123-4b19-be24-0d59daafd014/C4EC2C3C-3B86-45A6-A89B-0928035E94BD.poster.JPG?format=1500w", alt: "Impermeabilización 10" },
-      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/8f104e3b-115a-4d32-9f5b-92d2d6ea345b/719D4CBA-1190-48C1-B0CA-7639C60EEA38.JPG?format=1500w", alt: "Impermeabilización 11" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/ff759162-09b9-4c5d-a4f3-fa34598793be/DA92B872-7461-4F68-A5E3-650FF39933E4.JPG?format=1500w", alt: "Impermeabilización 1" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/6db6c2a2-8f64-4c8f-b1ad-dc1090f61f49/A6D912FD-BD76-4B55-B2A5-BB0B968E1DAA.JPG?format=1500w", alt: "Impermeabilización 2" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/7647acaf-539d-4473-87cd-d7a6d94459b7/B0DE6197-1285-4262-B5BE-9EB517AF8014.JPG?format=1500w", alt: "Impermeabilización 3" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/cc0df950-d59d-40d4-8df1-e76f85830436/2b040d39-9f20-4cdd-bccc-d7a21a298ba2.jpg?format=1500w", alt: "Impermeabilización 4" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/aee823ed-4205-48c9-99e3-cac1f6ce9bd4/12329B1B-2882-4F25-8DDD-7A8B2504F4C8.JPG?format=1500w", alt: "Impermeabilización 5" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/59349f1b-8d7a-4623-8bba-a8112205d5e1/AB4772DB-DB4F-487A-BBA7-1606C1B2F47B.JPG?format=1500w", alt: "Impermeabilización 6" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/cab43eca-8a23-492b-98f3-a9a52fc00810/IMG_4123.jpeg?format=1500w", alt: "Impermeabilización 7" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/8ba06dc9-064e-493e-a7d8-3539e08be36a/B20DEF7E-30FD-4BDD-A2EF-4DC72E63E5A8.poster.JPG?format=1500w", alt: "Impermeabilización 8" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/13949bcd-a123-4b19-be24-0d59daafd014/C4EC2C3C-3B86-45A6-A89B-0928035E94BD.poster.JPG?format=1500w", alt: "Impermeabilización 9" },
+      { src: "https://images.squarespace-cdn.com/content/v1/6897d2dc994d8c31d9e62655/8f104e3b-115a-4d32-9f5b-92d2d6ea345b/719D4CBA-1190-48C1-B0CA-7639C60EEA38.JPG?format=1500w", alt: "Impermeabilización 10" },
     ],
   },
 ];
+
+/* Miniatura liviana de una imagen de Squarespace (cambia el ancho pedido). */
+export const thumb = (src, w = 900) => src.replace(/format=\d+w/, `format=${w}w`);
 
 export const getAlbum = (slug) => albums.find((a) => a.slug === slug);

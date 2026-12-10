@@ -95,7 +95,7 @@ export default function HomePage() {
               </div>
 
               <div className="applications-grid">
-                <a className="application-card application-card--large application-card--agro" href="https://www.kubrex.com.ar/aplicaciones/autodescargable-antidesgaste" target="_blank" rel="noopener">
+                <a className="application-card application-card--large application-card--agro" href="/trabajos/maquinas-agricolas">
                   <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Cosecha%20al%20atardecer%20con%20KUBREX.png" alt="Camioneta KUBREX junto a maquinaria agrícola" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
@@ -105,11 +105,11 @@ export default function HomePage() {
                   </span>
                 </a>
 
-                <a className="application-card application-card--large application-card--vehicles" href="https://www.kubrex.com.ar/aplicaciones/protector-caja-hilux" target="_blank" rel="noopener">
+                <a className="application-card application-card--large application-card--vehicles" href="/trabajos/toyota-hilux">
                   <span className="application-image-gallery" aria-label="Pick-ups y utilitarios: galería automática">
                     <img className="vehicle-slide vehicle-slide--1" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Pick-up%20oscura%20al%20atardecer.png" alt="Pick-up con caja protegida" loading="lazy" />
-                    <img className="vehicle-slide vehicle-slide--2" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Camioneta%20plana%20bajo%20luz%20dorada.png" alt="Camioneta de trabajo" loading="lazy" />
-                    <img className="vehicle-slide vehicle-slide--3" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png" alt="Furgoneta de trabajo" loading="lazy" />
+                    <img className="vehicle-slide vehicle-slide--2" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Camioneta%20plana%20bajo%20luz%20dorada.png" alt="Camioneta de trabajo" loading="eager" decoding="async" />
+                    <img className="vehicle-slide vehicle-slide--3" src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Furgoneta%20blanca%20en%20garaje%20industrial%20al%20atardecer.png" alt="Furgoneta de trabajo" loading="eager" decoding="async" />
                   </span>
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
@@ -119,8 +119,8 @@ export default function HomePage() {
                   </span>
                 </a>
 
-                <a className="application-card application-card--small application-card--roofs" href="https://www.kubrex.com.ar/aplicaciones/impermeabilizacion-techos" target="_blank" rel="noopener">
-                  <img src="/assets/soluciones/solucion-techos.webp" alt="Techo industrial impermeabilizado con poliurea" loading="lazy" />
+                <a className="application-card application-card--small application-card--roofs" href="/trabajos/impermeabilizacion">
+                  <img src="/assets/aplicaciones/techos-y-cubiertas.webp" alt="Techo impermeabilizado con poliurea al atardecer" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">03 <span>/ CONSTRUCCIÓN</span></span>
@@ -129,8 +129,8 @@ export default function HomePage() {
                   </span>
                 </a>
 
-                <a className="application-card application-card--small application-card--heavy" href="https://www.kubrex.com.ar/aplicaciones/hidrogruas-bateas-volcadores" target="_blank" rel="noopener">
-                  <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3LmqSmQCW0ChedDbsb7zoEZlAOF/c4e627e8-3cc2-4296-b154-745870d9b87f.jpg" alt="Camión volcador con caja volcadora negra al atardecer" loading="lazy" />
+                <a className="application-card application-card--small application-card--heavy" href="/trabajos/hidrogruas">
+                  <img src="/assets/aplicaciones/volcadores-e-hidrogruas.webp" alt="Camión con hidrogrúa y caja protegida con poliurea al atardecer" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
                     <span className="application-index">04 <span>/ CAMIONES Y EQUIPOS</span></span>
@@ -139,7 +139,7 @@ export default function HomePage() {
                   </span>
                 </a>
 
-                <a className="application-card application-card--small application-card--industrial" href="https://www.kubrex.com.ar/aplicaciones/sinfines-cementado-antidesgaste" target="_blank" rel="noopener">
+                <a className="application-card application-card--small application-card--industrial" href="/trabajos/sinfines-cosechadora">
                   <img src="https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/Sinf%C3%ADn%20industrial%20negro%20con%20reflejos%20dorados.png" alt="Componente industrial con recubrimiento antidesgaste" loading="lazy" />
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">
