@@ -23,6 +23,10 @@ export default async function AlbumPage({ params }) {
   const album = getAlbum(slug);
   if (!album) notFound();
 
+  // los 4 álbumes siguientes (circular), para seguir navegando
+  const i = albums.findIndex((a) => a.slug === slug);
+  const otros = [1, 2, 3, 4].map((n) => albums[(i + n) % albums.length]);
+
   return (
     <>
       <SubHeader />
@@ -34,6 +38,24 @@ export default async function AlbumPage({ params }) {
           <p className="works-lead">{album.descripcion}</p>
           <Lightbox fotos={album.fotos} titulo={album.nombre} />
           <a className="works-cta" href="/#contacto">Consultanos por tu {album.nombre}</a>
+
+          <section className="works-more" aria-label="Más trabajos">
+            <h2>Más trabajos</h2>
+            <div className="album-grid album-grid--more">
+              {otros.map((a) => (
+                <a key={a.slug} className="album-card" href={`/trabajos/${a.slug}`}>
+                  <img src={a.portada} alt={`Álbum ${a.nombre}`} loading="lazy" />
+                  <span className="album-shade" aria-hidden="true"></span>
+                  <span className="album-tag">{a.grupo}</span>
+                  <span className="album-arrow" aria-hidden="true">↗</span>
+                  <span className="album-info">
+                    <strong>{a.nombre}</strong>
+                    <small>{a.fotos.length} {a.fotos.length === 1 ? "foto" : "fotos"}</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
         </div>
       </main>
       <Script src="/main.js" strategy="afterInteractive" />

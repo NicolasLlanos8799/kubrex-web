@@ -17,19 +17,17 @@ export default function TrabajosPage() {
         <div className="works-inner">
           <a className="works-back" href="/#trabajos">← Volver al inicio</a>
           <div className="works-hero">
-            <div>
+            <div className="works-hero-left">
               <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
               <h1>Nuestros<br /><span>trabajos.</span></h1>
-            </div>
-            <div className="works-hero-side">
               <p className="works-lead">
                 Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
               </p>
-              <dl className="works-stats">
-                <div><dt>{albums.length}</dt><dd>álbumes</dd></div>
-                <div><dt>{totalFotos}</dt><dd>fotos</dd></div>
-              </dl>
             </div>
+            <dl className="works-stats works-hero-stats">
+              <div><dt>{albums.length}</dt><dd>álbumes</dd></div>
+              <div><dt>{totalFotos}</dt><dd>fotos</dd></div>
+            </dl>
           </div>
 
           <div className="album-grid album-grid--all">
