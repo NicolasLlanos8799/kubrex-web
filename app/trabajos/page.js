@@ -10,14 +10,20 @@ export const metadata = {
 };
 
 export default function TrabajosPage() {
-  // Datos mínimos para el cliente (miniaturas livianas)
-  const items = albums.map((a) => ({
-    slug: a.slug,
-    nombre: a.nombre,
-    grupo: a.grupo,
-    fotos: a.fotos.length,
-    portada: thumb(a.portada, 900),
-  }));
+  // Datos mínimos para el cliente: 3 muestras por álbum (la portada + 2 fotos reales, sin cuadros de video ni capturas)
+  const items = albums.map((a) => {
+    const otras = a.fotos
+      .map((f) => f.src)
+      .filter((src) => src !== a.portada && !src.includes(".poster") && !/screenshot/i.test(src))
+      .slice(0, 2);
+    return {
+      slug: a.slug,
+      nombre: a.nombre,
+      grupo: a.grupo,
+      fotos: a.fotos.length,
+      muestras: [a.portada, ...otras].map((src) => thumb(src, 700)),
+    };
+  });
 
   return (
     <>
