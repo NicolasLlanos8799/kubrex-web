@@ -14,6 +14,7 @@ export default function SubHeader() {
           <a href="/#tecnologia">Tecnología</a>
           <a href="/#nosotros">Nosotros</a>
           <a href="/trabajos">Trabajos</a>
+          <a href="/login">Ingresar</a>
         </nav>
 
         <a className="header-cta" href="/#contacto">
@@ -31,6 +32,7 @@ export default function SubHeader() {
         <a href="/#tecnologia">Tecnología</a>
         <a href="/#nosotros">Nosotros</a>
         <a href="/trabajos">Trabajos</a>
+        <a href="/login">Ingresar</a>
         <a href="/#contacto">Contactanos</a>
       </nav>
     </header>
