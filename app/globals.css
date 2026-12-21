@@ -3473,3 +3473,27 @@ body { color: var(--kub-black); background: var(--kub-white); }
   .tw-card, .tw-img, .tw-meta i { transition: none; }
   .tw-card:hover { transform: none; }
 }
+
+/* ---------- Login y paneles ---------- */
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 48px var(--page-gutter); }
+.auth-page--panel { align-items: start; }
+.auth-card { width: 100%; max-width: 420px; padding: 40px 32px; border: 1px solid rgba(247,247,248,.14); border-radius: 12px; background: rgba(247,247,248,.04); }
+.auth-card--wide { max-width: 720px; }
+.auth-brand { display: block; width: 150px; margin-bottom: 28px; }
+.auth-card h1 { margin: 0 0 8px; font-size: 1.8rem; font-weight: 800; }
+.auth-card h2 { margin: 36px 0 12px; font-size: 1.15rem; font-weight: 700; }
+.auth-lead { margin: 0 0 24px; color: var(--muted); }
+.auth-form { display: grid; gap: 8px; }
+.auth-form label { font-size: .9rem; font-weight: 600; margin-top: 8px; }
+.auth-form input, .auth-invite input { width: 100%; padding: 12px 14px; color: var(--white); background: rgba(247,247,248,.07); border: 1px solid rgba(247,247,248,.2); border-radius: 8px; font: inherit; }
+.auth-form input:focus, .auth-invite input:focus { outline: 2px solid var(--white); outline-offset: 1px; }
+.auth-button { margin-top: 16px; padding: 12px 20px; color: var(--ink); background: var(--white); border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+.auth-button:disabled { opacity: .6; cursor: wait; }
+.auth-button--ghost { color: var(--white); background: transparent; border: 1px solid rgba(247,247,248,.3); }
+.auth-error { margin: 8px 0 0; color: #ff8a8a; font-size: .92rem; }
+.auth-link { color: var(--white); font-weight: 600; }
+.auth-invite { display: grid; gap: 8px; margin-top: 20px; padding: 16px; border-radius: 8px; background: rgba(247,247,248,.07); }
+.auth-invite p { margin: 0; font-size: .9rem; }
+.auth-list { margin: 0 0 32px; padding: 0; list-style: none; display: grid; gap: 8px; }
+.auth-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(247,247,248,.1); }
+.auth-list span { color: var(--muted); }
