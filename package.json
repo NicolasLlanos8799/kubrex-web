@@ -5,15 +5,21 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "db:setup": "node scripts/setup-db.mjs",
+    "admin:invite": "node scripts/create-admin-invite.mjs"
   },
   "engines": {
     "node": ">=20.9.0"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
+    "bcryptjs": "^3.0.3",
+    "jose": "^6.3.1",
     "leaflet": "^1.9.4",
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1"
   }
 }
