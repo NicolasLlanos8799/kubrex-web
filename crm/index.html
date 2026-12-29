@@ -529,7 +529,7 @@ function equipo(){
   const pend=S.inv.filter(i=>!invLinked(i));
   return `<h2 style="margin-top:20px">Equipo</h2>
   <div class="panel"><strong>Dar de alta a una persona</strong>
-  <p class="small" style="margin:4px 0 10px">Cargá sus datos acá y mandale el mensaje de invitación. Con ese link crea su contraseña y sus datos se vinculan solos.</p>
+  <p class="small" style="margin:4px 0 10px">Cargá sus datos acá y mandale el mensaje de invitación. Entra con su cuenta de Google (el mismo email) y sus datos se vinculan solos.</p>
   <button class="pri" data-act="newInv">Agregar persona</button> <button data-act="copyLink">Copiar link de la página</button> <span class="small" id="copiedLink"></span></div>
   ${pend.length?`<h2>Esperando que entren</h2><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Email</th><th>Función</th><th>Sede</th><th></th></tr></thead><tbody>
   ${pend.map(i=>`<tr><td><strong>${esc(i.nombre)}</strong><div class="small">${esc(i.telefono||'')}</div></td><td>${esc(i.email)}</td><td>${esc(i.funcion)}</td><td>${esc(sedeName(i.sede))}</td>
@@ -547,12 +547,12 @@ function equipo(){
 }
 function formInv(){fst={kind:'invitados'};
   open(`<h2>Agregar persona</h2><div class="grid">
-  <label>Nombre y apellido<input id="f_nombre"></label><label>Email<input id="f_email" type="email" autocomplete="off" placeholder="nombre@gmail.com"></label>
+  <label>Nombre y apellido<input id="f_nombre"></label><label>Email (el de su cuenta de Google)<input id="f_email" type="email" autocomplete="off" placeholder="nombre@gmail.com"></label>
   <label>Teléfono<input id="f_telefono" type="tel"></label><label>Función<select id="f_funcion">${optsA(FUNC,'Vendedor')}</select></label>
   <label>Sede / franquicia<select id="f_sede">${sedeOpts('kubrex')}</select></label></div>
-  <p class="small" style="margin-top:10px">Va a ingresar con este email y la contraseña que elija. Los administradores se crean aparte.</p>
+  <p class="small" style="margin-top:10px">Tiene que ser una cuenta de Google (Gmail o el email de la empresa en Google). Los administradores se crean aparte.</p>
   <div class="row"><button data-act="close">Cancelar</button><button class="pri" data-act="saveInv">Guardar</button></div><p class="small" id="ferr"></p>`)}
-function inviteMsg(i,r){return `Hola ${i.nombre||''}, te sumé a la plataforma comercial de Kubrex como ${String(i.funcion||'Vendedor').toLowerCase()} de ${sedeName(i.sede)}. ${r.existing?'Entrá con tu cuenta':'Creá tu contraseña con este link (vale 7 días)'} (${i.email}): ${r.link}\nDesde ahí cargás tus obras, ves tus comisiones y las tareas de tu sede. Cualquier duda, escribime.`}
+function inviteMsg(i){return `Hola ${i.nombre||''}, te sumé a la plataforma comercial de Kubrex como ${String(i.funcion||'Vendedor').toLowerCase()} de ${sedeName(i.sede)}. Entrá desde este link con "Entrar con Google" (${i.email}): ${LINK}\nDesde ahí cargás tus obras, ves tus comisiones y las tareas de tu sede. Cualquier duda, escribime.`}
 
 function ajustes(){
   const t=S.tasas,f=(k,l)=>`<label>${l}<input type="number" step="0.1" min="0" id="t_${k}" value="${esc(t[k])}"></label>`;
@@ -738,8 +738,8 @@ document.addEventListener('click',async e=>{
   else if(a==='tf'){S.tf[b.dataset.k]=b.dataset.v;render()}
   else if(a==='newInv')formInv();else if(a==='saveInv'){b.disabled=true;await saveInv();b.disabled=false}
   else if(a==='delInv'){try{await db.doc('invitados/'+id).delete()}catch(err){}}
-  else if(a==='msgInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;let r;try{r=await window.kubrexInvite(id)}catch(err){S.err='No se pudo crear el link de invitación.';render();return}const m=inviteMsg(i,r);
-    open(`<h2>Mensaje de invitación</h2><textarea id="invTxt" rows="6" readonly>${esc(m)}</textarea><p class="small">${r.existing?'Ya tiene una cuenta con este email.':'El link sirve una sola vez. Si generás otro, el anterior deja de funcionar.'}</p><div class="row">${waLink(i.telefono)?`<a class="btn" href="${esc(waLink(i.telefono)+'?text='+encodeURIComponent(m))}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`:''}<button data-act="copyInv">Copiar</button><button data-act="close">Cerrar</button></div><p class="small" id="ferr"></p>`)}
+  else if(a==='msgInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;const m=inviteMsg(i);
+    open(`<h2>Mensaje de invitación</h2><textarea id="invTxt" rows="6" readonly>${esc(m)}</textarea><p class="small">Tiene que entrar con la cuenta de Google ${esc(i.email)}.</p><div class="row">${waLink(i.telefono)?`<a class="btn" href="${esc(waLink(i.telefono)+'?text='+encodeURIComponent(m))}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`:''}<button data-act="copyInv">Copiar</button><button data-act="close">Cerrar</button></div><p class="small" id="ferr"></p>`)}
   else if(a==='copyInv'){try{await navigator.clipboard.writeText($('#invTxt').value);ferr('Copiado.')}catch(err){$('#invTxt').select();ferr('Seleccionado: copialo con el menú del teléfono.')}}
   else if(a==='close')close();else if(a==='save'){b.disabled=true;await saveForm();b.disabled=false}
   else if(a==='del')askDelete();

@@ -90,7 +90,6 @@
   };
 
   window.claude = { use: async name => { await ready; return { db, user, assets }[name]; } };
-  window.kubrexInvite = id => api('/api/crm/invite', { method: 'POST', body: JSON.stringify({ id }) });
 
   const logout = () => api('/api/crm/logout', { method: 'POST' }).then(() => (location.href = '/login'));
   const button = document.createElement('button');

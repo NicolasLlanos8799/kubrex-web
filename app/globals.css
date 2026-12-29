@@ -3536,3 +3536,6 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (min-width: 821px) {
   .mobile-login { display: none; }
 }
+
+.auth-button--google { display: flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.auth-divider { margin: 18px 0; text-align: center; font-size: 14px; opacity: 0.65; }
