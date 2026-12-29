@@ -4,3 +4,9 @@ node_modules/
 out/
 .env
 .env.local
+
+# Datos reales del CRM y archivos locales de Firebase
+crm/datos-iniciales.json
+crm/.firebase/
+crm/.firebaserc
+crm/*-debug.log

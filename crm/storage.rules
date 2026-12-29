@@ -1,0 +1,18 @@
+rules_version = '2';
+// Kubrex CRM · fotos y comprobantes. Cada persona sube a su carpeta; hasta 15 MB por archivo.
+// Sólo entra quien tiene ficha activa en Equipo (la misma que usa la base de datos).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function ficha() { return /databases/(default)/documents/equipo/$(request.auth.uid); }
+    function team() {
+      return request.auth != null && firestore.exists(ficha())
+        && firestore.get(ficha()).data.get('activo', true) != false;
+    }
+    match /adjuntos/{uid}/{file} {
+      allow read: if team();
+      allow write: if team() && request.auth.uid == uid
+                   && request.resource.size < 15 * 1024 * 1024
+                   && (request.resource.contentType.matches('image/.*') || request.resource.contentType == 'application/pdf');
+    }
+  }
+}
