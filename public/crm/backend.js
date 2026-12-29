@@ -94,10 +94,14 @@
   const logout = () => api('/api/crm/logout', { method: 'POST' }).then(() => (location.href = '/login'));
   const button = document.createElement('button');
   button.textContent = 'Salir';
-  button.style.cssText = 'margin-left:auto;font:600 13px/1 system-ui,sans-serif;background:rgba(255,255,255,.12);border:0;border-radius:8px;color:#fff;min-height:32px;padding:0 12px;cursor:pointer';
   button.onclick = logout;
   const host = document.querySelector('.brand .in');
-  if (host) { host.querySelector('small')?.remove(); host.appendChild(button); }
+  if (host) {
+    host.querySelector('small')?.remove();
+    const web = Object.assign(document.createElement('a'), { href: '/', textContent: 'Ver web' });
+    host.append(web, button);
+    host.style.gap = '8px';
+  }
 
   refresh().then(resolveReady, () => {
     const view = document.querySelector('#view');

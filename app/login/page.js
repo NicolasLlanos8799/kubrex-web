@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import ClearLoading from "../components/ClearLoading";
-import Wordmark from "../components/Wordmark";
+import AuthLayout from "../components/AuthLayout";
+import GoogleIcon from "../components/GoogleIcon";
 import { getCurrentUser, HOME_BY_ROLE } from "../../lib/auth";
 import { googleEnabled } from "../../lib/google";
 import LoginForm from "./LoginForm";
@@ -19,21 +19,17 @@ export default async function LoginPage({ searchParams }) {
   const error = ERRORS[(await searchParams).error];
 
   return (
-    <main className="auth-page">
-      <ClearLoading />
-      <div className="auth-card">
-        <a href="/" className="auth-brand" aria-label="KUBREX, inicio"><Wordmark label="KUBREX" /></a>
-        <h1>Ingresar</h1>
-        <p className="auth-lead">Acceso para el equipo de Kubrex.</p>
-        {error && <p className="auth-error" role="alert">{error}</p>}
-        {googleEnabled() && (
-          <>
-            <a href="/api/auth/google" className="auth-button auth-button--google">Entrar con Google</a>
-            <p className="auth-divider">o con tu contraseña</p>
-          </>
-        )}
-        <LoginForm />
-      </div>
-    </main>
+    <AuthLayout>
+      <h1>Ingresar</h1>
+      <p className="auth-lead">Acceso para el equipo de Kubrex.</p>
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      {googleEnabled() && (
+        <>
+          <a href="/api/auth/google" className="auth-button auth-button--google"><GoogleIcon />Entrar con Google</a>
+          <p className="auth-divider">o con tu contraseña</p>
+        </>
+      )}
+      <LoginForm />
+    </AuthLayout>
   );
 }

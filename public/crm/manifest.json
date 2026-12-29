@@ -4,8 +4,8 @@
  "start_url": "/crm",
  "scope": "/",
  "display": "standalone",
- "background_color": "#0f0f0f",
- "theme_color": "#0f0f0f",
+ "background_color": "#222630",
+ "theme_color": "#222630",
  "lang": "es",
  "icons": [
   {

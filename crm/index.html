@@ -8,30 +8,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Kubrex">
-<meta name="theme-color" content="#0f0f0f">
+<meta name="theme-color" content="#222630">
 <link rel="apple-touch-icon" href="/crm/icon-180.png">
 <link rel="icon" type="image/png" href="/crm/icon-192.png">
 <link rel="manifest" href="/crm/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Semi+Condensed:ital,wght@0,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a working sales ledger, calm and exact, for owners, field sellers and crews.
-   IDEA: the commission ledger book plus the crew's pocket notebook.
-   PICTURE: the sellers' standings as bars, the crew's to-do list like phone notes.
-   COLOUR and TYPE: Kubrex black strip with the white wordmark, red rule; white, ink, red for pending; Barlow Semi Condensed titles (italic caps like the logo), Inter body.
-   LAYOUT: red tab, title row, tab strip (bottom bar on phones), one column of panels. */
+/* Mismo sistema visual que la web: claro, blanco y negro, Barlow, menú oscuro flotante y botones redondeados.
+   El rojo queda sólo para lo pendiente. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8eef1);--mut:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--sl:light-dark(#2e6f8e,#6fb1d1);--pan:light-dark(#e3ecf0,#1a262d);--rule:light-dark(#d5dde1,#2a3840);--ok:light-dark(#1f7a4a,#5fc28b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-h1,h2{font-family:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.005em;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2{font-family:Barlow,Arial,sans-serif;font-weight:700;line-height:1.05;letter-spacing:.005em;margin:0;text-wrap:balance}
 h1{font-size:clamp(28px,4vw,46px);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em}h2{font-size:24px;margin-bottom:12px}
 .band{padding:clamp(16px,3vw,40px) max(5vw,16px);max-width:1240px;margin:0 auto}
 header.band{padding-top:clamp(14px,2.4vw,28px)}
 .brand{background:#0f0f0f;color:#fff;border-bottom:3px solid var(--red);padding:12px max(5vw,16px);padding-top:max(12px,env(safe-area-inset-top))}
 .brand .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand .logo{height:26px;width:auto;display:block}.brand small{font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
+.brand .logo{height:26px;width:auto;display:block}.brand small{font:600 12px/1 Barlow,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bdbdbd}
 .tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:4px 10px;margin-bottom:12px}
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
 .role{color:var(--mut);font-size:14px;margin-top:6px}
@@ -42,11 +39,11 @@ nav a.on{color:var(--ink);border-color:var(--red)}
 nav b{background:var(--red);color:#fff;border-radius:9px;font-size:12px;padding:1px 7px;margin-left:6px}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0;background:none;min-height:40px}.seg button.on{background:var(--ink);color:var(--bg)}
-button,.btn{font:500 15px Inter,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button,.btn{font:500 15px Barlow,Arial,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 button.pri{background:var(--red);border-color:var(--red);color:#fff}button.sm,.btn.sm{min-height:34px;padding:4px 10px;font-size:14px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible,a:focus-visible{outline:2px solid var(--sl);outline-offset:2px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0}
-.kpi{background:var(--bg);padding:16px}.kpi span{display:block;color:var(--mut);font-size:14px}.kpi strong{font:700 clamp(24px,3vw,34px)/1.1 "Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi{background:var(--bg);padding:16px}.kpi span{display:block;color:var(--mut);font-size:14px}.kpi strong{font:700 clamp(24px,3vw,34px)/1.1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi.alert strong{color:var(--red)}
 .bars{display:grid;gap:10px;margin:8px 0 28px}.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:12px;align-items:center}
 .bar i{display:block;height:22px;background:var(--sl);border-radius:2px}.bar em{font-style:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -61,7 +58,7 @@ th{font-weight:600;color:var(--mut);font-size:13px}td.n,th.n{text-align:right;fo
 .pill.p{background:var(--red);color:#fff}.pill.a{background:var(--ok);color:#fff}.pill.r{background:var(--mut);color:var(--bg)}
 .small{font-size:13px;color:var(--mut)}.empty{color:var(--mut);padding:18px 0}
 .note{border-left:3px solid var(--red);padding:8px 12px;background:var(--pan);margin:12px 0}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;min-height:44px;width:100%}
+input,select,textarea{font:16px Barlow,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;min-height:44px;width:100%}
 label{display:block;font-size:14px;font-weight:500}label>input,label>select,label>textarea{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
 .ov{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:20;-webkit-overflow-scrolling:touch}
@@ -73,7 +70,7 @@ label{display:block;font-size:14px;font-weight:500}label>input,label>select,labe
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:400;margin-right:10px;white-space:nowrap}.chk input{width:18px;min-height:18px}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:4px 0 12px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:36px;border-radius:18px;font-size:14px}.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grp{font:600 13px Inter,sans-serif;color:var(--mut);margin:18px 0 4px}.grp.late{color:var(--red)}
+.grp{font:600 13px Barlow,Arial,sans-serif;color:var(--mut);margin:18px 0 4px}.grp.late{color:var(--red)}
 .task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .tick{width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid var(--mut);padding:0;margin-top:2px;background:none}
 .task.done .tick{background:var(--ok);border-color:var(--ok)}.task.done .tick::after{content:"";display:block;width:8px;height:14px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(8px,2px) rotate(45deg)}
@@ -99,6 +96,55 @@ pre,.scroll{overflow-x:auto}
  .seg button{min-height:36px;font-size:14px}
 }
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+
+/* ---------- estilo de la web ---------- */
+#pv{background:var(--pan)!important;color:var(--ink)!important;border-bottom:1px solid var(--rule)}
+#pv select{min-height:34px!important;border-radius:999px}
+:root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#111;--mut:#5f5f5f;--pan:#f4f4f2;--rule:#e4e4e1;--sl:#353535}
+body{font-weight:400;-webkit-font-smoothing:antialiased}
+.brand{background:none;border:0;padding:16px max(4vw,12px) 0;padding-top:max(16px,env(safe-area-inset-top))}
+.brand .in{min-height:64px;padding:0 14px 0 28px;border-radius:999px;background:#222630;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.brand .logo{height:30px;margin-right:auto}
+.brand a,.brand button{display:inline-flex;align-items:center;min-height:40px;padding:0 18px!important;border-radius:999px!important;font:600 15px Barlow,Arial,sans-serif!important;letter-spacing:-.02em;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.32)!important;background:transparent!important;margin:0!important}
+.brand a:hover,.brand button:hover{background:rgba(255,255,255,.1)!important}
+.top::before{content:"PANEL DEL EQUIPO";flex-basis:100%;display:flex;align-items:center;font:700 12px Barlow,Arial,sans-serif;letter-spacing:.2em;color:var(--mut);margin-bottom:-4px}
+h1{font-style:normal;font-weight:900;text-transform:none;letter-spacing:-.045em;line-height:.98;font-size:clamp(38px,5vw,64px)}
+h2{font-weight:800;letter-spacing:-.03em;font-size:28px;margin-top:8px}
+.role{font-size:15px}
+nav{gap:6px;border:0;padding-bottom:2px}
+nav a{border:0;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:600;color:var(--mut)}
+nav a:hover{background:var(--pan)}
+nav a.on{background:#111;color:#fff}
+button,.btn{border-radius:999px;border-color:#d4d4d0;font-weight:600;padding:8px 18px;transition:background .2s,border-color .2s}
+button:hover,.btn:hover{border-color:#111}
+button.pri{background:#111;border-color:#111;color:#fff}
+button.pri:hover{background:#353535}
+.seg{border-radius:999px;padding:3px;gap:3px}
+.seg button{border-radius:999px;min-height:36px;border:0}
+.kpis{gap:12px;background:none;border:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.kpi span{font-weight:500}
+.kpi strong{font-weight:900;letter-spacing:-.035em;font-size:clamp(24px,2.3vw,30px);margin-top:4px}
+.bar i{border-radius:999px;height:14px}
+.panel,.calc{border-radius:16px}
+.panel{padding:20px}
+.note{border-radius:4px 12px 12px 4px}
+input,select,textarea{border-radius:12px;border-color:#d4d4d0}
+th{text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:700}
+.pill{border-radius:999px;font-weight:600;padding:2px 10px}
+.dlg{border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.ov{background:rgba(8,13,21,.55);backdrop-filter:blur(4px)}
+.thumb{border-radius:12px}
+.tt{letter-spacing:-.01em;font-size:17px}
+@media(max-width:700px){
+ .brand .in{min-height:56px;padding:0 10px 0 20px}.brand .logo{height:24px}
+ nav{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border:0;border-radius:999px;background:#222630;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+ nav a{min-height:44px;padding:8px 14px;border:0;color:rgba(255,255,255,.78)}
+ nav a:hover{background:none}nav a.on{background:#fff;color:#111}
+ h2{font-size:23px}.dlg{border-radius:0;padding:max(16px,env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ .fab{bottom:calc(92px + env(safe-area-inset-bottom))}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
