@@ -91,19 +91,24 @@
 
   window.claude = { use: async name => { await ready; return { db, user, assets }[name]; } };
 
-  const logout = () => api('/api/crm/logout', { method: 'POST' }).then(() => (location.href = '/login'));
-  const button = document.createElement('button');
-  button.textContent = 'Salir';
-  button.onclick = logout;
-  const host = document.querySelector('.brand .in');
-  if (host) {
-    host.querySelector('small')?.remove();
-    const web = Object.assign(document.createElement('a'), { href: '/', textContent: 'Ver web' });
-    host.append(web, button);
-    host.style.gap = '8px';
+  // Menú de la cuenta.
+  function accountMenu({ name, email }) {
+    const el = (tag, props, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
+    const logout = el('button', { type: 'button', textContent: 'Cerrar sesión' });
+    logout.onclick = () => api('/api/crm/logout', { method: 'POST' }).then(() => (location.href = '/login'));
+    const summary = el('summary', { textContent: (name || email).trim().charAt(0).toUpperCase() });
+    summary.setAttribute('aria-label', 'Tu cuenta');
+    const menu = el('details', { className: 'acct' }, summary,
+      el('div', { className: 'menu' },
+        el('div', { className: 'who' }, el('strong', { textContent: name }), el('span', { textContent: email })),
+        el('a', { href: '/', textContent: 'Ver la web' }),
+        logout));
+    document.querySelector('header.band').append(menu);
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });
   }
 
-  refresh().then(resolveReady, () => {
+  refresh().then(() => { accountMenu(state.me); resolveReady(); }, () => {
     const view = document.querySelector('#view');
     if (view) view.innerHTML = '<p class="note">No se pudo conectar con los datos. Revisá tu conexión y volvé a cargar la página.</p>';
   });
