@@ -7,7 +7,7 @@ Vive dentro de la web, en `/crm`, con el mismo ingreso de la web (Google o email
 | `crm/index.html` | Las pantallas. |
 | `public/crm/backend.js` | Conecta las pantallas con la API. |
 | `app/api/crm/` | API de datos y archivos. |
-| `lib/crm.js` | Permisos: quién ve y cambia cada cosa. |
+| `lib/crm.js` | Permisos: quién lee y cambia cada cosa. |
 
 ## Puesta en marcha (una sola vez)
 
@@ -28,13 +28,16 @@ Vive dentro de la web, en `/crm`, con el mismo ingreso de la web (Google o email
 - **Alta:** Equipo › Agregar persona (con su email de Google). Entra con "Entrar con Google"; el botón "Mensaje de invitación" arma el texto para mandarle.
 - **Baja:** marcarla inactiva en Equipo. Pierde el acceso en el momento.
 
-## Qué ve cada función
+## Permisos
 
-| Función | Ve | Cambia |
+Son los del CRM original.
+
+| Quién | Lee | Cambia |
 |---|---|---|
 | Administrador | Todo | Todo |
-| Vendedor / Franquicia | Sus obras y arquitectos, sus comisiones y pagos, sus tareas | Sus obras, arquitectos y tareas |
-| Cuadrilla | Sus tareas y las de su sede; de esas obras, sin montos | Sus tareas; dar por terminada la obra |
+| Resto del equipo (vendedor, franquicia, cuadrilla) | Todo; de las invitaciones, sólo la suya | Obras, arquitectos, franquicias, tareas y su propia ficha |
+
+Qué muestra la pantalla a cada función lo decide `crm/index.html`.
 
 ## Límites
 

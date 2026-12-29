@@ -62,10 +62,10 @@
     canEdit: async () => state.me.admin,
     can: async () => true,
     me: async () => state.me,
-    profiles: async ids => Object.fromEntries(ids.map(id => [id, { name: state.names[id] || '' }])),
+    profiles: async ids => Object.fromEntries(ids.map(id => [id, { name: state.profiles[id]?.name || '' }])),
     search: async q => {
       q = String(q || '').toLowerCase().trim();
-      return q ? Object.entries(state.names).filter(([, n]) => n.toLowerCase().includes(q)).slice(0, 10).map(([id, name]) => ({ id, name })) : [];
+      return q ? Object.entries(state.profiles).filter(([, p]) => p.name.toLowerCase().includes(q) || p.email.includes(q)).slice(0, 10).map(([id, p]) => ({ id, ...p })) : [];
     }
   };
 
