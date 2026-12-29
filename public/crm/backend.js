@@ -91,18 +91,35 @@
 
   window.claude = { use: async name => { await ready; return { db, user, assets }[name]; } };
 
+  // En el celular, "Más" despliega el resto de las secciones.
+  const nav = document.querySelector('#nav');
+  const more = Object.assign(document.createElement('button'), { type: 'button', className: 'more', textContent: 'Más' });
+  more.style.order = 11;
+  more.setAttribute('aria-expanded', 'false');
+  nav.append(more);
+  const setOpen = open => { nav.classList.toggle('open', open); more.setAttribute('aria-expanded', String(open)); };
+  const markMore = () => more.classList.toggle('on', ['#franquicias', '#pagos', '#kpis', '#equipo', '#ajustes', '#arquitectos'].includes(location.hash));
+  more.onclick = () => setOpen(!nav.classList.contains('open'));
+  document.addEventListener('click', e => { if (e.target !== more) setOpen(false); });
+  window.addEventListener('hashchange', markMore);
+  markMore();
+
   // Menú de la cuenta.
   function accountMenu({ name, email }) {
     const el = (tag, props, ...children) => { const n = Object.assign(document.createElement(tag), props); n.append(...children); return n; };
     const logout = el('button', { type: 'button', textContent: 'Cerrar sesión' });
     logout.onclick = () => api('/api/crm/logout', { method: 'POST' }).then(() => (location.href = '/login'));
-    const summary = el('summary', { textContent: (name || email).trim().charAt(0).toUpperCase() });
+    const summary = el('summary', {},
+      el('span', { className: 'ini', textContent: (name || email).trim().charAt(0).toUpperCase() }),
+      el('span', { className: 'nm', textContent: name }));
     summary.setAttribute('aria-label', 'Tu cuenta');
     const menu = el('details', { className: 'acct' }, summary,
       el('div', { className: 'menu' },
         el('div', { className: 'who' }, el('strong', { textContent: name }), el('span', { textContent: email })),
         el('a', { href: '/', textContent: 'Ver la web' }),
         logout));
+    // "Ver como" (sólo administradores) vive dentro del menú de la cuenta.
+    menu.querySelector('.who').after(document.querySelector('#pv'));
     document.querySelector('header.band').append(menu);
     document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') menu.open = false; });

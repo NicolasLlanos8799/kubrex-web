@@ -51,7 +51,8 @@ a { color: inherit; }
   padding: 0 clamp(16px, 2.2vw, 30px);
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.2vw, 32px);
+  --header-gap: clamp(14px, 2.2vw, 32px);
+  gap: var(--header-gap);
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 999px;
   background: rgba(14, 19, 28, .82);
@@ -370,7 +371,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 1050px) {
-  .header-inner { gap: 16px; padding: 0 18px; }
+  .header-inner { --header-gap: 16px; padding: 0 18px; }
   .brand img, .brand svg { width: 112px; }
   .desktop-nav { gap: clamp(12px, 1.8vw, 20px); }
   .desktop-nav a { font-size: 13px; }
@@ -3501,7 +3502,8 @@ body { color: var(--kub-black); background: var(--kub-white); }
   gap: 8px;
   flex: 0 0 auto;
   min-height: 40px;
-  margin-right: 10px;
+  /* 8px hasta "Contactanos", sin la separación general del encabezado. */
+  margin-right: calc(8px - var(--header-gap));
   padding: 0 16px;
   border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 999px;
