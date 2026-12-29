@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "db:setup": "node scripts/setup-db.mjs",
-    "admin:invite": "node scripts/create-admin-invite.mjs"
+    "admin:invite": "node scripts/create-admin-invite.mjs",
+    "crm:import": "node scripts/import-crm.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

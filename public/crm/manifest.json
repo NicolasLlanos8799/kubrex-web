@@ -1,8 +1,8 @@
 {
  "name": "Kubrex CRM",
  "short_name": "Kubrex",
- "start_url": "./",
- "scope": "./",
+ "start_url": "/crm",
+ "scope": "/",
  "display": "standalone",
  "background_color": "#0f0f0f",
  "theme_color": "#0f0f0f",

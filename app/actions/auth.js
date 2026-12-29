@@ -4,8 +4,8 @@ import bcrypt from "bcryptjs";
 import { redirect } from "next/navigation";
 import { sql } from "../../lib/db";
 import { createSession, destroySession } from "../../lib/session";
-import { HOME_BY_ROLE, requireRole } from "../../lib/auth";
-import { createInvitation, findValidInvitation } from "../../lib/invitations";
+import { HOME_BY_ROLE } from "../../lib/auth";
+import { findValidInvitation } from "../../lib/invitations";
 
 // Hash falso para igualar el tiempo de respuesta cuando el email no existe.
 const DUMMY_HASH = bcrypt.hashSync("kubrex-dummy-password", 12);
@@ -63,20 +63,4 @@ export async function acceptInvitation(token, _state, formData) {
 
   await createSession(created[0]);
   redirect(HOME_BY_ROLE[created[0].role]);
-}
-
-// Solo admins: genera un link de invitación para un profesor.
-export async function inviteTeacher(_state, formData) {
-  const admin = await requireRole("admin");
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-
-  if (name.length < 2) return { error: "Ingresá el nombre." };
-  if (!EMAIL_RE.test(email)) return { error: "El email no es válido." };
-
-  const existing = await sql`SELECT 1 FROM users WHERE email = ${email}`;
-  if (existing.length > 0) return { error: "Ya existe un usuario con ese email." };
-
-  const token = await createInvitation({ email, name, role: "profesor", invitedBy: admin.id });
-  return { link: `/invitacion/${token}`, email };
 }

@@ -17,6 +17,8 @@ npm run dev
 
 Abrí [http://localhost:3000](http://localhost:3000).
 
+El CRM del equipo está en `/crm`: ver [crm/README.md](crm/README.md).
+
 ## Producción
 
 ```bash

@@ -24,3 +24,21 @@ CREATE TABLE IF NOT EXISTS invitations (
 );
 
 CREATE INDEX IF NOT EXISTS invitations_email_idx ON invitations (email);
+
+-- CRM: cada registro es un documento JSON dentro de una colección (obras, tareas, etc.).
+CREATE TABLE IF NOT EXISTS crm_docs (
+  collection  text NOT NULL,
+  id          text NOT NULL,
+  data        jsonb NOT NULL,
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (collection, id)
+);
+
+-- CRM: fotos y comprobantes.
+CREATE TABLE IF NOT EXISTS crm_files (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id    uuid REFERENCES users(id) ON DELETE SET NULL,
+  content_type text NOT NULL,
+  bytes       bytea NOT NULL,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);

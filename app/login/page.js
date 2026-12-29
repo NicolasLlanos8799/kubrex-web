@@ -16,7 +16,7 @@ export default async function LoginPage() {
       <div className="auth-card">
         <a href="/" className="auth-brand" aria-label="KUBREX, inicio"><Wordmark label="KUBREX" /></a>
         <h1>Ingresar</h1>
-        <p className="auth-lead">Acceso para administradores y profesores.</p>
+        <p className="auth-lead">Acceso para el equipo de Kubrex.</p>
         <LoginForm />
       </div>
     </main>
