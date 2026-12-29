@@ -2,6 +2,6 @@
 export default {
   outputFileTracingIncludes: { "/crm": ["./crm/index.html"] },
   async redirects() {
-    return ["/admin", "/profesor"].map((source) => ({ source, destination: "/crm", permanent: false }));
+    return [{ source: "/admin", destination: "/crm", permanent: false }];
   },
 };
