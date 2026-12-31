@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { MAPA_BASE, MAPA_CREDITO, rotularMalvinas } from "../data/mapa";
 
 // KUBREX · San Martín 3831, Franck, Santa Fe, Argentina (from Google Maps).
 const PLACE = [-31.5715437, -60.9343338];
@@ -36,12 +37,12 @@ export default function LocationMap() {
         zoomSnap: 0.25
       });
 
-      // OpenStreetMap tiles need no API key. They are darkened with a CSS filter (see .kx-tiles).
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
+      L.tileLayer(MAPA_BASE, {
+        maxZoom: 18,
         className: "kx-tiles",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution: MAPA_CREDITO
       }).addTo(map);
+      rotularMalvinas(L, map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
 
       const icon = L.divIcon({

@@ -2931,7 +2931,7 @@ body { color: var(--kub-black); background: var(--kub-white); }
   .network.rv .network-copy > *, .network.rv .network-cta, .network.rv .ln > span { opacity: 1; transform: none; transition: none; }
 }
 
-/* Dark look for the key-less OpenStreetMap tiles */
+/* Dark look for the IGN tiles */
 .contact-map .kx-tiles {
   filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.92) saturate(.45);
 }
@@ -3598,10 +3598,11 @@ body { color: var(--kub-black); background: var(--kub-white); }
 /* la foto vertical se ve entera, sobre una copia difuminada de sí misma */
 .about-slide--vertical::before { content: ""; position: absolute; inset: -30px; background: var(--bg) center / cover; filter: blur(22px) brightness(.6); }
 .about-carousel .about-slide--vertical > img { object-fit: contain; }
-.about-controls { position: absolute; z-index: 3; top: 14px; right: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 999px; background: rgba(17,17,17,.7); }
-.about-controls button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
-.about-controls .about-dot { width: 8px; height: 8px; background: rgba(255,255,255,.4); transition: width .3s ease, background .3s ease; }
-.about-controls .about-dot.is-active { width: 22px; border-radius: 999px; background: #fff; }
+.about-controls { position: absolute; z-index: 3; right: 16px; bottom: 14px; display: flex; gap: 5px; }
+.about-controls .about-dot { width: 20px; height: 22px; min-height: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.about-controls .about-dot::before { content: ""; display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,.45); box-shadow: 0 1px 4px rgba(0,0,0,.5); transition: background .3s ease; }
+.about-controls .about-dot.is-active::before { background: #fff; }
+.about-carousel .about-visual-caption { right: 100px; }
 
 /* Aplicadores: buscar el más cercano */
 .dealers-near { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
@@ -3631,3 +3632,5 @@ main > .dealers:not(.dealers-teaser) { min-height: 100vh; padding-top: clamp(120
 .dealers-teaser p { margin: 0; color: rgba(255,255,255,.72); font-size: 17px; }
 .dealers-teaser .dealers-find { text-decoration: none; }
 @media (max-width: 560px) { .dealers-teaser .dealers-find { width: 100%; text-align: center; } }
+.kx-rotulo { color: rgba(255,255,255,.75); font-size: 11px; font-weight: 700; line-height: 16px; text-align: center; white-space: nowrap; text-shadow: 0 1px 4px #000; pointer-events: none; }
+.contact-map .leaflet-control-zoom a.leaflet-disabled { background: rgba(17,17,17,.82); color: rgba(255,255,255,.3); }

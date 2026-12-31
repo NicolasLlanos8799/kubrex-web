@@ -50,11 +50,9 @@ export default function NosotrosCarousel() {
         ))}
       </div>
       <div className="about-controls">
-        <button type="button" aria-label="Foto anterior" onClick={() => ir(actual - 1)}>←</button>
         {fotos.map((f, i) => (
           <button type="button" key={f.src} className={`about-dot${i === actual ? " is-active" : ""}`} aria-label={`Ver foto ${i + 1}`} aria-current={i === actual} onClick={() => ir(i)} />
         ))}
-        <button type="button" aria-label="Foto siguiente" onClick={() => ir(actual + 1)}>→</button>
       </div>
     </div>
   );

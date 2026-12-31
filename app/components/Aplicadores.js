@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
+import { MAPA_BASE, MAPA_CREDITO, rotularMalvinas } from "../data/mapa";
 import { aplicadores } from "../data/aplicadores";
 
 const ARGENTINA = [[-55.1, -73.6], [-21.7, -53.6]];
@@ -81,11 +82,12 @@ export default function Aplicadores() {
       // arranca directamente encuadrado en Argentina, sin pasar por el resto del continente
       map.fitBounds(ARGENTINA, { padding: [16, 16] });
       map.setMinZoom(map.getZoom());
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
+      L.tileLayer(MAPA_BASE, {
+        maxZoom: 18,
         className: "kx-tiles",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        attribution: MAPA_CREDITO
       }).addTo(map);
+      rotularMalvinas(L, map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
       map.on("click focus", () => map.scrollWheelZoom.enable());
       map.on("mouseout", () => map.scrollWheelZoom.disable());
@@ -213,7 +215,7 @@ export default function Aplicadores() {
                   </span>
                 </button>
                 <div className="dealers-links">
-                  <a href={consulta(p)} target="_blank" rel="noopener noreferrer">WHATSAPP</a>
+                  <a href={consulta(p)} target="_blank" rel="noopener noreferrer">CONTACTO</a>
                   <a href={comoLlegar(p)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR</a>
                 </div>
               </li>
