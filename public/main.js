@@ -304,7 +304,7 @@ if (currentYear) currentYear.textContent = new Date().getFullYear();
       });
     }
 
-    document.querySelectorAll(".technology-visual > img, .about-visual img").forEach((img) => {
+    document.querySelectorAll(".technology-visual > img").forEach((img) => {
       img.classList.add("px-img");
       parallax.push(img);
     });
