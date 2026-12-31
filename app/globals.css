@@ -3553,6 +3553,7 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .dealers-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
 .dealers-map { grid-column: auto; min-height: 560px; }
 .dealers-canvas { position: absolute; inset: 0; background: #0b0f14; }
+.dealers-map .leaflet-container { background: #111; }
 .dealers-all {
   position: absolute; z-index: 500; top: 16px; left: 16px; padding: 12px 18px;
   border: 0; border-radius: 999px; background: #fff; color: #111;

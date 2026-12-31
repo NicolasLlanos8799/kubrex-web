@@ -3,9 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { aplicadores } from "../data/aplicadores";
+// contorno de Argentina e Islas Malvinas (Natural Earth, dominio público)
+import contorno from "../data/argentina.json";
 
 const ARGENTINA = [[-55.1, -73.6], [-21.7, -53.6]];
 const CITY_ZOOM = 11;
+const LIMITES = [[-62, -88], [-16, -42]];
+const MUNDO = [[-85, -180], [85, -180], [85, 180], [-85, 180]];
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -77,14 +81,25 @@ export default function Aplicadores() {
       const L = (await import("leaflet")).default;
       if (cancelled || !mapEl.current) return;
 
-      map = L.map(mapEl.current, { zoomControl: false, scrollWheelZoom: false, zoomSnap: 0.25 });
-      // arranca lejos (toda Sudamérica) para después acercarse a la Argentina completa
-      map.setView([-30, -62], 2.5);
+      map = L.map(mapEl.current, {
+        zoomControl: false,
+        scrollWheelZoom: false,
+        zoomSnap: 0.25,
+        minZoom: 3,
+        maxBounds: LIMITES,
+        maxBoundsViscosity: 1
+      });
+      // arranca un poco más lejos para después acercarse a la Argentina completa
+      map.setView([-38.4, -63.6], 3);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         className: "kx-tiles",
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
+      // máscara: tapa todo lo que no es Argentina y dibuja su contorno
+      const renderer = L.svg({ padding: 1 });
+      L.polygon([MUNDO, ...contorno], { renderer, stroke: false, fillColor: "#111111", fillOpacity: 1, interactive: false }).addTo(map);
+      L.polygon(contorno.map((anillo) => [anillo]), { renderer, color: "#ffffff", weight: 1.5, opacity: 0.85, fillColor: "#ffffff", fillOpacity: 0.07, interactive: false }).addTo(map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
       map.on("click focus", () => map.scrollWheelZoom.enable());
       map.on("mouseout", () => map.scrollWheelZoom.disable());
@@ -172,7 +187,7 @@ export default function Aplicadores() {
       <div className="dealers-inner">
         <div className="dealers-heading">
           <span className="section-kicker"><span className="kicker-line"></span> APLICADORES</span>
-          <h1 id="dealers-title">ENCONTRÁ UN APLICADOR<br /><span>KUBREX® CERCA TUYO</span></h1>
+          <h1 id="dealers-title">ENCONTRÁ UN APLICADOR<br /><span>KUBREX CERCA TUYO</span></h1>
           <p>Elegí el punto más cercano para proteger tu camioneta, tu equipo o tu obra.</p>
         </div>
 

@@ -300,7 +300,7 @@ export default function HomePage() {
             <div className="dealers-inner">
               <div>
                 <span className="section-kicker"><span className="kicker-line"></span> APLICADORES</span>
-                <h2 id="dealers-teaser-title">ENCONTRÁ UN APLICADOR <span>KUBREX® CERCA TUYO</span></h2>
+                <h2 id="dealers-teaser-title">ENCONTRÁ UN APLICADOR <span>KUBREX CERCA TUYO</span></h2>
                 <p>Mirá nuestros puntos de aplicación y cómo llegar.</p>
               </div>
               <a className="dealers-find" href="/aplicadores">VER APLICADORES</a>
