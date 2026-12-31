@@ -30,15 +30,16 @@ Vive dentro de la web, en `/crm`, con el mismo ingreso de la web (Google o email
 
 ## Emails automáticos
 
-Al dar de alta a alguien en Equipo se le manda la invitación por email. Sale de la cuenta de Google donde se publique el script; no usa contraseñas ni Google Cloud.
+Al dar de alta a alguien en Equipo se le manda la invitación por email, desde la cuenta de Gmail que un administrador conecta con el botón **Conectar Gmail** (en Equipo). Sólo se pide permiso para enviar.
 
-1. Entrar a [script.google.com](https://script.google.com/) con la cuenta remitente, crear un proyecto y pegar `scripts/apps-script/correo.gs`.
-2. En **Configuración del proyecto › Propiedades de la secuencia de comandos**, crear `MAIL_SECRET` con una clave larga inventada.
-3. En el editor, ejecutar la función `probar` y aceptar los permisos: llega un email de prueba.
-4. **Implementar › Nueva implementación › Aplicación web**, ejecutar como **Yo** y acceso **Cualquier usuario**. Copiar la URL que termina en `/exec`.
-5. En Vercel, cargar `GAS_URL` (esa URL) y `GAS_SECRET` (la misma clave) y volver a publicar.
+Configuración, una sola vez, en el proyecto de Google Cloud donde está `GOOGLE_CLIENT_ID`:
 
-Sin esas dos variables no se envía nada y queda el mensaje para copiar o mandar por WhatsApp. Una cuenta de Gmail común tiene un límite diario de envíos.
+1. **APIs y servicios › Biblioteca:** habilitar **Gmail API**.
+2. **Google Auth Platform › Acceso a los datos:** agregar el permiso `https://www.googleapis.com/auth/gmail.send`.
+3. **Clientes › (el cliente web) › URI de redireccionamiento autorizados:** agregar `https://TU-WEB/api/crm/gmail/callback`.
+4. **Público:** dejar la app **En producción** (en modo de prueba la conexión vence a los 7 días).
+
+Mientras la app no esté verificada por Google, al conectar aparece un aviso: **Configuración avanzada › Ir a…** para continuar. Sin cuenta conectada no se envía nada y queda el mensaje para copiar o mandar por WhatsApp.
 
 ## Permisos
 

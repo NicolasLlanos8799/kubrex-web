@@ -89,7 +89,11 @@
     }
   };
 
-  const mail = { invite: id => api('/api/crm/invite', { method: 'POST', body: JSON.stringify({ id }) }) };
+  const mail = {
+    invite: id => api('/api/crm/invite', { method: 'POST', body: JSON.stringify({ id }) }),
+    status: () => api('/api/crm/gmail'),
+    disconnect: () => api('/api/crm/gmail', { method: 'DELETE' })
+  };
 
   window.claude = { use: async name => { await ready; return { db, user, assets, mail }[name]; } };
 

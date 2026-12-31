@@ -1,6 +1,6 @@
 import { getMember } from "../../../../lib/crm";
 import { sql } from "../../../../lib/db";
-import { mailEnabled, sendMail } from "../../../../lib/mail";
+import { mailConnection, sendMail } from "../../../../lib/mail";
 
 const fail = (status, code) => Response.json({ code }, { status });
 
@@ -11,7 +11,7 @@ export async function POST(request) {
   const me = await getMember();
   if (!me) return fail(401, "sin-sesion");
   if (!me.admin) return fail(403, "permission-denied");
-  if (!mailEnabled()) return fail(503, "sin-correo");
+  if (!(await mailConnection())) return fail(503, "sin-correo");
 
   const { id } = (await request.json().catch(() => null)) ?? {};
   if (typeof id !== "string") return fail(400, "invalid_argument");

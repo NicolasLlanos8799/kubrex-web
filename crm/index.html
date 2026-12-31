@@ -619,6 +619,14 @@ function aprobaciones(){
 const LINK=location.origin+'/login';
 const blobUrl=id=>/^\/api\/crm\/files\/[0-9a-f-]{36}$/.test(String(id))?String(id):'#';
 const invLinked=i=>S.equipo.some(p=>p.invite===i.id);
+// Cuenta desde la que salen las invitaciones (sólo administradores).
+const GMAIL_RESULT={ok:'Gmail conectado.','sin-permiso':'Falta el permiso para enviar. Conectá de nuevo y dejá marcada la casilla.',error:'No se pudo conectar. Probá de nuevo.'};
+const gmailResult=GMAIL_RESULT[new URLSearchParams(location.search).get('gmail')]||'';
+function gmailPanel(){const g=S.gmail;if(!g||!g.available)return '';
+  return `<div class="panel" style="margin-top:12px"><strong>Emails de invitación</strong>
+  <p class="small" style="margin:4px 0 10px">${g.email?'Salen desde '+esc(g.email)+'.':'Conectá la cuenta de Gmail desde la que van a salir. Sólo se pide permiso para enviar.'}</p>
+  ${g.email?'<button data-act="gmailOff">Desconectar</button>':'<a class="btn pri" href="/api/crm/gmail/connect">Conectar Gmail</a>'} <span class="small">${esc(gmailResult)}</span></div>`}
+async function loadGmail(){try{S.gmail=await mail.status();render()}catch(e){}}
 function equipo(){
   const L=[...S.equipo].sort((a,b)=>(b.rol==='Administrador')-(a.rol==='Administrador')||nm(a.id).localeCompare(nm(b.id)));
   const cnt=id=>S.obras.filter(o=>o.vendedor===id&&CLOSED.includes(o.estado)).length;
@@ -627,6 +635,7 @@ function equipo(){
   <div class="panel"><strong>Dar de alta a una persona</strong>
   <p class="small" style="margin:4px 0 10px">Cargá sus datos acá y mandale el mensaje de invitación. Entra con su cuenta de Google (el mismo email) y sus datos se vinculan solos.</p>
   <button class="pri" data-act="newInv">Agregar persona</button> <button data-act="copyLink">Copiar link de la página</button> <span class="small" id="copiedLink"></span></div>
+  ${gmailPanel()}
   ${pend.length?`<h2>Esperando que entren</h2><div class="scroll"><table class="stack"><thead><tr><th>Nombre</th><th>Email</th><th>Función</th><th>Sede</th><th></th></tr></thead><tbody>
   ${pend.map(i=>`<tr><td><strong>${esc(i.nombre)}</strong><div class="small">${esc(i.telefono||'')}</div></td><td>${esc(i.email)}</td><td>${esc(i.funcion)}</td><td>${esc(sedeName(i.sede))}</td>
    <td><button class="sm" data-act="msgInv" data-id="${esc(i.id)}">Mensaje de invitación</button> <button class="sm" data-act="delInv" data-id="${esc(i.id)}">Quitar</button></td></tr>`).join('')}</tbody></table></div>`:''}
@@ -770,7 +779,7 @@ async function saveInv(){const v=id=>($('#f_'+id)?.value||'').trim(),email=v('em
 // Si el envío no está configurado, se cierra como siempre: queda el mensaje para copiar.
 async function sendInvite(id,email){
   try{await mail.invite(id)}catch(e){if(e.code==='sin-correo')return close();
-    return open(`<h2>No se pudo enviar el email</h2><p>La persona quedó cargada. Mandale la invitación desde "Mensaje de invitación" o probá de nuevo.</p><div class="row"><button data-act="close">Cerrar</button></div>`)}
+    loadGmail();return open(`<h2>No se pudo enviar el email</h2><p>La persona quedó cargada. Mandale la invitación desde "Mensaje de invitación" o probá de nuevo.</p><div class="row"><button data-act="close">Cerrar</button></div>`)}
   open(`<h2>Invitación enviada</h2><p>Le llegó a ${esc(email)}.</p><div class="row"><button class="pri" data-act="close">Listo</button></div>`)}
 
 // ---------- approvals ----------
@@ -843,6 +852,7 @@ document.addEventListener('click',async e=>{
   else if(a==='delInv'){try{await db.doc('invitados/'+id).delete()}catch(err){}}
   else if(a==='msgInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;const m=inviteMsg(i);
     open(`<h2>Mensaje de invitación</h2><textarea id="invTxt" rows="6" readonly>${esc(m)}</textarea><p class="small">Tiene que entrar con la cuenta de Google ${esc(i.email)}.</p><div class="row">${waLink(i.telefono)?`<a class="btn" href="${esc(waLink(i.telefono)+'?text='+encodeURIComponent(m))}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`:''}<button data-act="copyInv">Copiar</button><button class="pri" data-act="mailInv" data-id="${esc(i.id)}">Enviar por email</button><button data-act="close">Cerrar</button></div><p class="small" id="ferr"></p>`)}
+  else if(a==='gmailOff'){b.disabled=true;try{await mail.disconnect()}catch(err){}await loadGmail()}
   else if(a==='mailInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;b.disabled=true;ferr('Enviando…');
     try{await mail.invite(id);ferr('Enviado a '+i.email+'.')}catch(err){b.disabled=false;ferr(err.code==='sin-correo'?'El envío de emails todavía no está configurado.':'No se pudo enviar. Probá de nuevo.')}}
   else if(a==='copyInv'){try{await navigator.clipboard.writeText($('#invTxt').value);ferr('Copiado.')}catch(err){$('#invTxt').select();ferr('Seleccionado: copialo con el menú del teléfono.')}}
@@ -893,7 +903,7 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 // ---------- boot ----------
 render();
 (async()=>{
-  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets');mail=await claude.use('mail')}catch(e){}
+  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets');mail=await claude.use('mail');loadGmail()}catch(e){}
   if(!db){S.err='No se pudo conectar con los datos. Revisá tu conexión y volvé a entrar.';render();return}
   try{S.me=await user?.id()??null;S.admin=(await user?.canEdit())??false;const w=await user?.can('data.write');S.write=w===null||w===undefined?true:!!w;S.meEmail=String((await user?.me())?.email||'').toLowerCase()}catch(e){}
   S.real={me:S.me,admin:S.admin,write:S.write};S.scope=S.admin?'todo':'mis';
