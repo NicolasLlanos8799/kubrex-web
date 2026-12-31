@@ -1,11 +1,10 @@
 import "./globals.css";
-
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "https://kubrex.com.ar";
+import Clarity from "./components/Clarity";
+import { siteUrl } from "../lib/site";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: "KUBREX | Recubrimientos de alta resistencia con poliurea",
   description:
     "KUBREX. Recubrimientos de alta resistencia con poliurea para proteger vehículos, maquinaria, techos y superficies industriales.",
@@ -49,7 +48,10 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Clarity />
+      </body>
     </html>
   );
 }
