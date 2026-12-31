@@ -233,7 +233,7 @@ const LEGEND='<div class="legend"><span><i style="background:#1d6fb8"></i>Cotiza
 const CART=[['tuff','Tuffcoat'],['grip','Gripcoat'],['polyx','Poly X']];
 const FUNC=['Vendedor','Cuadrilla','Franquicia','Administrador'];
 const S={obras:[],arqs:[],frs:[],apr:{},pagos:[],equipo:[],tareas:[],inv:[],tasas:{...DEF},me:null,meEmail:'',admin:false,write:true,names:{},scope:'mis',q:'',tq:'',tf:{est:'pend',tipo:'',sede:''},ready:false,err:''};
-let db=null,user=null,assets=null;
+let db=null,user=null,assets=null,mail=null;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
@@ -764,7 +764,14 @@ function ferr(m){const e=$('#ferr');if(e)e.textContent=m}
 async function saveInv(){const v=id=>($('#f_'+id)?.value||'').trim(),email=v('email').toLowerCase();
   if(!v('nombre'))return ferr('Falta el nombre.');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return ferr('Revisá el email.');
   if(S.inv.some(i=>i.email===email))return ferr('Ese email ya está cargado.');
-  try{await db.collection('invitados').doc().set({nombre:v('nombre'),email,telefono:v('telefono'),funcion:v('funcion'),sede:v('sede')||'kubrex',creado:new Date().toISOString(),por:S.me});close()}catch(e){ferr('No se pudo guardar ('+(e.code||'error')+').')}}
+  const ref=db.collection('invitados').doc();
+  try{await ref.set({nombre:v('nombre'),email,telefono:v('telefono'),funcion:v('funcion'),sede:v('sede')||'kubrex',creado:new Date().toISOString(),por:S.me})}catch(e){return ferr('No se pudo guardar ('+(e.code||'error')+').')}
+  ferr('Enviando la invitación…');await sendInvite(ref.id,email)}
+// Si el envío no está configurado, se cierra como siempre: queda el mensaje para copiar.
+async function sendInvite(id,email){
+  try{await mail.invite(id)}catch(e){if(e.code==='sin-correo')return close();
+    return open(`<h2>No se pudo enviar el email</h2><p>La persona quedó cargada. Mandale la invitación desde "Mensaje de invitación" o probá de nuevo.</p><div class="row"><button data-act="close">Cerrar</button></div>`)}
+  open(`<h2>Invitación enviada</h2><p>Le llegó a ${esc(email)}.</p><div class="row"><button class="pri" data-act="close">Listo</button></div>`)}
 
 // ---------- approvals ----------
 async function setApr(id,data){try{await db.doc('aprobaciones/'+id).set(data)}catch(e){S.err='No se pudo guardar la aprobación ('+(e.code||'error')+').';render()}}
@@ -835,7 +842,9 @@ document.addEventListener('click',async e=>{
   else if(a==='newInv')formInv();else if(a==='saveInv'){b.disabled=true;await saveInv();b.disabled=false}
   else if(a==='delInv'){try{await db.doc('invitados/'+id).delete()}catch(err){}}
   else if(a==='msgInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;const m=inviteMsg(i);
-    open(`<h2>Mensaje de invitación</h2><textarea id="invTxt" rows="6" readonly>${esc(m)}</textarea><p class="small">Tiene que entrar con la cuenta de Google ${esc(i.email)}.</p><div class="row">${waLink(i.telefono)?`<a class="btn" href="${esc(waLink(i.telefono)+'?text='+encodeURIComponent(m))}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`:''}<button data-act="copyInv">Copiar</button><button data-act="close">Cerrar</button></div><p class="small" id="ferr"></p>`)}
+    open(`<h2>Mensaje de invitación</h2><textarea id="invTxt" rows="6" readonly>${esc(m)}</textarea><p class="small">Tiene que entrar con la cuenta de Google ${esc(i.email)}.</p><div class="row">${waLink(i.telefono)?`<a class="btn" href="${esc(waLink(i.telefono)+'?text='+encodeURIComponent(m))}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`:''}<button data-act="copyInv">Copiar</button><button class="pri" data-act="mailInv" data-id="${esc(i.id)}">Enviar por email</button><button data-act="close">Cerrar</button></div><p class="small" id="ferr"></p>`)}
+  else if(a==='mailInv'){const i=S.inv.find(x=>x.id===id);if(!i)return;b.disabled=true;ferr('Enviando…');
+    try{await mail.invite(id);ferr('Enviado a '+i.email+'.')}catch(err){b.disabled=false;ferr(err.code==='sin-correo'?'El envío de emails todavía no está configurado.':'No se pudo enviar. Probá de nuevo.')}}
   else if(a==='copyInv'){try{await navigator.clipboard.writeText($('#invTxt').value);ferr('Copiado.')}catch(err){$('#invTxt').select();ferr('Seleccionado: copialo con el menú del teléfono.')}}
   else if(a==='close')close();else if(a==='save'){b.disabled=true;await saveForm();b.disabled=false}
   else if(a==='del')askDelete();
@@ -884,7 +893,7 @@ window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 // ---------- boot ----------
 render();
 (async()=>{
-  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets')}catch(e){}
+  try{user=await claude.use('user');db=await claude.use('db');assets=await claude.use('assets');mail=await claude.use('mail')}catch(e){}
   if(!db){S.err='No se pudo conectar con los datos. Revisá tu conexión y volvé a entrar.';render();return}
   try{S.me=await user?.id()??null;S.admin=(await user?.canEdit())??false;const w=await user?.can('data.write');S.write=w===null||w===undefined?true:!!w;S.meEmail=String((await user?.me())?.email||'').toLowerCase()}catch(e){}
   S.real={me:S.me,admin:S.admin,write:S.write};S.scope=S.admin?'todo':'mis';

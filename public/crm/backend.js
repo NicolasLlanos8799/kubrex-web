@@ -89,7 +89,9 @@
     }
   };
 
-  window.claude = { use: async name => { await ready; return { db, user, assets }[name]; } };
+  const mail = { invite: id => api('/api/crm/invite', { method: 'POST', body: JSON.stringify({ id }) }) };
+
+  window.claude = { use: async name => { await ready; return { db, user, assets, mail }[name]; } };
 
   // En el celular, "Más" despliega el resto de las secciones.
   const nav = document.querySelector('#nav');

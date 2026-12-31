@@ -28,6 +28,18 @@ Vive dentro de la web, en `/crm`, con el mismo ingreso de la web (Google o email
 - **Alta:** Equipo › Agregar persona (con su email de Google). Entra con "Entrar con Google"; el botón "Mensaje de invitación" arma el texto para mandarle.
 - **Baja:** marcarla inactiva en Equipo. Pierde el acceso en el momento.
 
+## Emails automáticos
+
+Al dar de alta a alguien en Equipo se le manda la invitación por email. Sale de la cuenta de Google donde se publique el script; no usa contraseñas ni Google Cloud.
+
+1. Entrar a [script.google.com](https://script.google.com/) con la cuenta remitente, crear un proyecto y pegar `scripts/apps-script/correo.gs`.
+2. En **Configuración del proyecto › Propiedades de la secuencia de comandos**, crear `MAIL_SECRET` con una clave larga inventada.
+3. En el editor, ejecutar la función `probar` y aceptar los permisos: llega un email de prueba.
+4. **Implementar › Nueva implementación › Aplicación web**, ejecutar como **Yo** y acceso **Cualquier usuario**. Copiar la URL que termina en `/exec`.
+5. En Vercel, cargar `GAS_URL` (esa URL) y `GAS_SECRET` (la misma clave) y volver a publicar.
+
+Sin esas dos variables no se envía nada y queda el mensaje para copiar o mandar por WhatsApp. Una cuenta de Gmail común tiene un límite diario de envíos.
+
 ## Permisos
 
 Son los del CRM original.
