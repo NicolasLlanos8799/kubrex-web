@@ -14,8 +14,6 @@
  * es solo el texto que se muestra (si no la ponés, se cuenta con las fotos cargadas).
  */
 
-const RAW = "https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main/imagenes/";
-
 export const resumen = {
   totalTrabajos: 100, // ejemplo: reemplazar por la cifra real
   mostrarMas: true, // muestra "+100"
