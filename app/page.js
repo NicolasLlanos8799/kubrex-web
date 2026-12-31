@@ -311,7 +311,7 @@ export default function HomePage() {
                 <a className="proof-count" href="/trabajos" aria-label="Ver nuestros trabajos">
                   <span className="proof-number">{resumen.mostrarMas ? "+" : ""}{resumen.totalTrabajos}</span>
                   <span className="proof-label">TRABAJOS REALIZADOS</span>
-                  {resumen.puntaje ? <span className="proof-rating"><span aria-hidden="true">★★★★★</span> {resumen.puntaje.toString().replace(".", ",")} de valoración</span> : null}
+                  {resumen.puntaje ? <span className="proof-rating"><span aria-hidden="true">★★★★★</span> {resumen.puntaje.toFixed(1).replace(".", ",")} en Google · {resumen.cantidadOpiniones} opiniones</span> : null}
                   <span className="proof-more">Ver nuestros trabajos <span aria-hidden="true">→</span></span>
                 </a>
 
@@ -319,10 +319,15 @@ export default function HomePage() {
                   {opiniones.map((o, i) => (
                     <figure className="proof-review" key={i}>
                       <blockquote>“{o.texto}”</blockquote>
-                      <figcaption><strong>{o.nombre}</strong><span>{o.detalle}</span></figcaption>
+                      <figcaption>
+                        <span className="proof-stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+                        <strong>{o.nombre}</strong><span>Opinión en Google</span>
+                      </figcaption>
                     </figure>
                   ))}
                 </div>
+
+                <a className="proof-all" href={resumen.enlaceOpiniones} target="_blank" rel="noopener noreferrer">Ver todas las opiniones en Google <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </section>

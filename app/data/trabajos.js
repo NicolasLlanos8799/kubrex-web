@@ -1,8 +1,9 @@
 /*
  * Contenido de la sección "Trabajos realizados" y de la galería /trabajos.
  *
- * ⚠️ TODO ANTES DE PUBLICAR: todo lo marcado con `ejemplo: true` es CONTENIDO DE
- * PRUEBA (opiniones, cifras y fotos de stand-in). Reemplazalo por datos reales.
+ * Las opiniones son reseñas reales de Google; puntaje y cantidad son los del
+ * 30/12/2026 (actualizarlos a mano cuando cambien).
+ * ⚠️ TODO: `totalTrabajos` todavía es una cifra de ejemplo.
  *
  * Cómo cargar fotos reales:
  *  1. Copiá las fotos a `public/assets/trabajos/<album>/` (ej. public/assets/trabajos/hilux/01.webp).
@@ -18,71 +19,49 @@ const RAW = "https://raw.githubusercontent.com/NicolasLlanos8799/kubrex-web/main
 export const resumen = {
   totalTrabajos: 100, // ejemplo: reemplazar por la cifra real
   mostrarMas: true, // muestra "+100"
-  puntaje: 4.9, // ejemplo: reemplazar (o poner null para ocultarlo)
-  cantidadOpiniones: 0, // ejemplo
-  ejemplo: true,
+  puntaje: 5, // Google (o poner null para ocultarlo)
+  cantidadOpiniones: 62,
+  enlaceOpiniones:
+    "https://www.google.com/maps/place/Kubrex/@-32.9593895,-60.7022184,17z/data=!4m8!3m7!1s0x95b7ad390fb9cd03:0xf7b0b5964a169be3!8m2!3d-32.9593895!4d-60.7022184!9m1!1b1",
 };
 
+// Reseñas de Google, todas de 5 estrellas.
 export const opiniones = [
   {
-    nombre: "Nombre del cliente",
-    detalle: "Hilux · Franck, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Santiago Tedini",
+    texto: "Excelente servicio!! Mi camioneta quedó de una calidad muy superior a la que tenía. Tremendamente recomendable.",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Ranger · Esperanza, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Manuel Romano",
+    texto: "Lo hicimos para la camioneta de la fábrica que le cargamos de todo y se nota la diferencia contra el plástico que tenía. 100% recomendable, excelente atención!",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Volcador · Rafaela, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Agustina Lizazú",
+    texto: "La Ranger quedó irreconocible. Muy atentos, precio más que razonable y un verdadero cambio para mi vehículo. Sin duda, los recomiendo mucho",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Amarok · Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Agustina M.",
+    texto: "Llame a los chicos para presupuestar un techo en muy malas condiciones, su respuesta fue ágil y el trabajo impecable! Lo súper recomiendo.",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Furgón · Franck, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Leon Bridges",
+    texto: "Quedo impecable, nada que ver la calidad con el cobertor que tenía antes. La atención 10 puntos",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Maquinaria agrícola · Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Maria Brisa Vivaldo",
+    texto: "Súper recomendable! El trabajo quedó impecable, cumplieron con el tiempo establecido y fueron súper amables.",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "S10 · Esperanza, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Delfina Gonzalez Diez",
+    texto: "súper recomendable! desde la atención de los chicos al resultado. están en el detalle y los precios razonables. volvería a confiar!",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Tolva · Rafaela, Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Bernardo Amuchastegui",
+    texto: "Excelente servicio, terminaciones impecables. Super recomendado.",
   },
   {
-    nombre: "Nombre del cliente",
-    detalle: "Hilux · Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
-  },
-  {
-    nombre: "Nombre del cliente",
-    detalle: "Camión · Santa Fe",
-    texto: "Acá va la opinión real de un cliente. Reemplazar este texto de ejemplo.",
-    ejemplo: true,
+    nombre: "Mariano Marcon",
+    texto: "Super recomendable, el resultado final es increible. De calidad y sobretodo super atentos todos los chicos.",
   },
 ];
 

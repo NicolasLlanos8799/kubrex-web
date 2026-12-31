@@ -3170,6 +3170,9 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .proof-review blockquote { margin: 0; font-size: 17px; line-height: 1.5; color: rgba(247,247,248,.88); }
 .proof-review figcaption { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
 .proof-review figcaption span { color: rgba(247,247,248,.55); }
+.proof-review figcaption .proof-stars { color: #f2b33d; letter-spacing: .1em; }
+.proof-all { justify-self: start; font-size: 15px; font-weight: 700; color: rgba(247,247,248,.8); text-underline-offset: 4px; }
+.proof-all:hover { color: #fff; }
 
 /* ===== Galería de trabajos ===== */
 .works-page { min-height: 100vh; padding: clamp(120px, 12vw, 170px) var(--page-gutter) clamp(72px, 8vw, 120px); background: #0d1420; color: #f7f7f8; }
