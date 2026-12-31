@@ -3,13 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { aplicadores } from "../data/aplicadores";
-// contorno de Argentina e Islas Malvinas (Natural Earth, dominio público)
-import contorno from "../data/argentina.json";
 
 const ARGENTINA = [[-55.1, -73.6], [-21.7, -53.6]];
 const CITY_ZOOM = 11;
-const LIMITES = [[-62, -88], [-16, -42]];
-const MUNDO = [[-85, -180], [85, -180], [85, 180], [-85, 180]];
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -81,25 +77,15 @@ export default function Aplicadores() {
       const L = (await import("leaflet")).default;
       if (cancelled || !mapEl.current) return;
 
-      map = L.map(mapEl.current, {
-        zoomControl: false,
-        scrollWheelZoom: false,
-        zoomSnap: 0.25,
-        minZoom: 3,
-        maxBounds: LIMITES,
-        maxBoundsViscosity: 1
-      });
-      // arranca un poco más lejos para después acercarse a la Argentina completa
-      map.setView([-38.4, -63.6], 3);
+      map = L.map(mapEl.current, { zoomControl: false, scrollWheelZoom: false, zoomSnap: 0.25 });
+      // arranca directamente encuadrado en Argentina, sin pasar por el resto del continente
+      map.fitBounds(ARGENTINA, { padding: [16, 16] });
+      map.setMinZoom(map.getZoom());
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         className: "kx-tiles",
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
       }).addTo(map);
-      // máscara: tapa todo lo que no es Argentina y dibuja su contorno
-      const renderer = L.svg({ padding: 1 });
-      L.polygon([MUNDO, ...contorno], { renderer, stroke: false, fillColor: "#111111", fillOpacity: 1, interactive: false }).addTo(map);
-      L.polygon(contorno.map((anillo) => [anillo]), { renderer, color: "#ffffff", weight: 1.5, opacity: 0.85, fillColor: "#ffffff", fillOpacity: 0.07, interactive: false }).addTo(map);
       L.control.zoom({ position: "bottomright" }).addTo(map);
       map.on("click focus", () => map.scrollWheelZoom.enable());
       map.on("mouseout", () => map.scrollWheelZoom.disable());
@@ -120,7 +106,7 @@ export default function Aplicadores() {
       const dot = (id) => markers.get(id)?.getElement()?.querySelector(".kx-dot");
 
       const overview = (animate) => {
-        const opts = { padding: [36, 36] };
+        const opts = { padding: [16, 16] };
         if (animate && !reduced()) map.flyToBounds(ARGENTINA, { ...opts, duration: 2.6 });
         else map.fitBounds(ARGENTINA, { ...opts, animate: false });
       };
@@ -165,9 +151,7 @@ export default function Aplicadores() {
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return;
           io.disconnect();
-          if (!reduced()) map.once("moveend", showPoints);
-          overview(true);
-          if (reduced()) showPoints();
+          showPoints();
         },
         { threshold: 0.35 }
       );
