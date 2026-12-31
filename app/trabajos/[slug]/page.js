@@ -4,6 +4,8 @@ import Footer from "../../components/Footer";
 import SubHeader from "../../components/SubHeader";
 import InstagramCta from "../../components/InstagramCta";
 import Lightbox from "../../components/Lightbox";
+import JsonLd from "../../components/JsonLd";
+import { migas } from "../../../lib/schema";
 import { albums, getAlbum, thumb } from "../../data/trabajos";
 
 export function generateStaticParams() {
@@ -15,6 +17,7 @@ export async function generateMetadata({ params }) {
   const album = getAlbum(slug);
   if (!album) return {};
   return {
+    alternates: { canonical: `/trabajos/${album.slug}` },
     title: `${album.nombre}: trabajos realizados | KUBREX`,
     description: `Trabajos de recubrimiento de poliurea en ${album.nombre}. ${album.descripcion}`,
   };
@@ -31,6 +34,7 @@ export default async function AlbumPage({ params }) {
 
   return (
     <>
+      <JsonLd data={migas([["Trabajos realizados", "/trabajos"], [album.nombre, `/trabajos/${album.slug}`]])} />
       <SubHeader />
       <main className="works-page tw-page">
         <header className="tw-album-hero" style={{ "--cover": `url("${thumb(album.portada, 900)}")` }}>

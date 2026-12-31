@@ -32,7 +32,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className="is-loading">
+    <html lang="es-AR" className="is-loading">
       <head>
         <noscript>
           <style>{".loader{display:none!important}"}</style>

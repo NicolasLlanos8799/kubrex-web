@@ -3,11 +3,16 @@ import NosotrosCarousel from "./components/NosotrosCarousel";
 import LocationMap from "./components/LocationMap";
 import Wordmark from "./components/Wordmark";
 import Footer from "./components/Footer";
+import JsonLd from "./components/JsonLd";
 import { resumen, opiniones } from "./data/trabajos";
+import { empresa } from "../lib/schema";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={empresa} />
       <div className="loader" id="loader" role="status" aria-label="KUBREX, cargando">
           <div className="loader-logo">
             <Wordmark className="loader-ghost" />
@@ -60,7 +65,7 @@ export default function HomePage() {
             <picture className="hero-media">
               <source media="(max-width: 820px)" srcSet="/assets/hero-mobile.webp" />
               <source media="(min-width: 821px)" srcSet="/assets/hero-desktop.webp" />
-              <img className="hero-image" src="/assets/kubrex-hero.webp" alt="Aplicación profesional de recubrimiento de poliurea sobre una superficie industrial" />
+              <img className="hero-image" fetchPriority="high" src="/assets/kubrex-hero.webp" alt="Aplicación profesional de recubrimiento de poliurea sobre una superficie industrial" />
             </picture>
             <video className="hero-video" muted playsInline preload="none" tabIndex="-1" aria-hidden="true"
               data-mp4="/assets/hero-spray.mp4" data-webm="/assets/hero-spray.webm"
@@ -115,8 +120,8 @@ export default function HomePage() {
                 <a className="application-card application-card--large application-card--vehicles" href="/trabajos/toyota-hilux">
                   <span className="application-image-gallery" aria-label="Pick-ups y utilitarios: galería automática">
                     <img className="vehicle-slide vehicle-slide--1" src="/assets/aplicaciones/pickup-oscura.webp" alt="Pick-up con caja protegida" loading="lazy" />
-                    <img className="vehicle-slide vehicle-slide--2" src="/assets/aplicaciones/camioneta-plana.webp" alt="Camioneta de trabajo" loading="eager" decoding="async" />
-                    <img className="vehicle-slide vehicle-slide--3" src="/assets/aplicaciones/furgoneta-blanca.webp" alt="Furgoneta de trabajo" loading="eager" decoding="async" />
+                    <img className="vehicle-slide vehicle-slide--2" src="/assets/aplicaciones/camioneta-plana.webp" alt="Camioneta de trabajo" loading="lazy" decoding="async" />
+                    <img className="vehicle-slide vehicle-slide--3" src="/assets/aplicaciones/furgoneta-blanca.webp" alt="Furgoneta de trabajo" loading="lazy" decoding="async" />
                   </span>
                   <span className="application-shade" aria-hidden="true"></span>
                   <span className="application-content">

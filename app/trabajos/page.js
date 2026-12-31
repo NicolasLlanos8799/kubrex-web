@@ -2,9 +2,12 @@ import Script from "next/script";
 import Footer from "../components/Footer";
 import SubHeader from "../components/SubHeader";
 import InstagramCta from "../components/InstagramCta";
+import JsonLd from "../components/JsonLd";
+import { migas } from "../../lib/schema";
 import { albums, resumen, thumb } from "../data/trabajos";
 
 export const metadata = {
+  alternates: { canonical: "/trabajos" },
   title: "Trabajos realizados | KUBREX",
   description: "Galería de trabajos de KUBREX, ordenados por tipo de vehículo y equipo: Hilux, F150 Raptor, furgón, hidrogrúas, camiones livianos, máquinas agrícolas y más.",
 };
@@ -12,6 +15,7 @@ export const metadata = {
 export default function TrabajosPage() {
   return (
     <div className="tl-wrap">
+      <JsonLd data={migas([["Trabajos realizados", "/trabajos"]])} />
       <SubHeader />
       <main>
         <section className="applications tl-section" aria-labelledby="tl-title">
@@ -19,7 +23,7 @@ export default function TrabajosPage() {
             <div className="applications-heading">
               <div className="applications-intro">
                 <span className="section-kicker"><span className="kicker-line"></span> TRABAJOS REALIZADOS</span>
-                <h2 id="tl-title">Nuestros<br /><span>trabajos.</span></h2>
+                <h1 id="tl-title">Nuestros<br /><span>trabajos.</span></h1>
               </div>
               <p className="applications-lead">
                 Más de {resumen.totalTrabajos} trabajos aplicados. Elegí un álbum para ver cómo quedó cada tipo de vehículo o equipo.
