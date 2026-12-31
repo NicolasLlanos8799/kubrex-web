@@ -15,11 +15,57 @@ const consulta = (p) =>
 const comoLlegar = (p) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.direccion}, ${p.ciudad}, ${p.provincia}, Argentina`)}`;
 
+// destino sin origen: Google Maps arranca desde donde está la persona
+const ruta = (p) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${p.direccion}, ${p.ciudad}, ${p.provincia}, Argentina`)}`;
+
+// distancia en línea recta entre dos puntos [lat, lng], en km
+const distancia = ([lat1, lon1], [lat2, lon2]) => {
+  const rad = (g) => (g * Math.PI) / 180;
+  const a =
+    Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(a));
+};
+
 export default function Aplicadores() {
   const wrapRef = useRef(null);
   const mapEl = useRef(null);
   const apiRef = useRef(null);
   const [activo, setActivo] = useState(null);
+  const [buscando, setBuscando] = useState(false);
+  const [cercano, setCercano] = useState(null);
+  const [aviso, setAviso] = useState("");
+
+  const buscarCercano = () => {
+    setAviso("");
+    if (!navigator.geolocation) {
+      setAviso("Tu navegador no permite obtener la ubicación. Elegí un punto de la lista.");
+      return;
+    }
+    setBuscando(true);
+    // la ubicación se usa solo en el navegador para calcular la distancia: no se envía ni se guarda
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const yo = [coords.latitude, coords.longitude];
+        const [p] = aplicadores
+          .map((a) => ({ ...a, km: distancia(yo, a.coords) }))
+          .sort((a, b) => a.km - b.km);
+        setBuscando(false);
+        setCercano(p);
+        apiRef.current?.near(p.id, yo);
+      },
+      (error) => {
+        setBuscando(false);
+        setAviso(
+          error.code === error.PERMISSION_DENIED
+            ? "No diste permiso de ubicación. Activalo en tu navegador o elegí un punto de la lista."
+            : "No pudimos obtener tu ubicación. Probá de nuevo o elegí un punto de la lista."
+        );
+      },
+      { timeout: 10000, maximumAge: 300000 }
+    );
+  };
 
   useEffect(() => {
     let map;
@@ -72,7 +118,21 @@ export default function Aplicadores() {
         setActivo(id);
       };
 
+      let yoMarker;
+
       apiRef.current = {
+        near(id, yo) {
+          const p = aplicadores.find((a) => a.id === id);
+          select(id);
+          aplicadores.forEach((a) => dot(a.id)?.classList.add("is-in"));
+          yoMarker?.remove();
+          const icon = L.divIcon({ className: "kx-point", iconSize: [18, 18], iconAnchor: [9, 9], html: '<span class="kx-me"></span>' });
+          yoMarker = L.marker(yo, { icon, keyboard: false }).addTo(map);
+          yoMarker.bindTooltip("Vos", { direction: "top", offset: [0, -10], className: "kx-tip" });
+          const opts = { padding: [60, 60], maxZoom: CITY_ZOOM };
+          if (reduced()) map.fitBounds([yo, p.coords], { ...opts, animate: false });
+          else map.flyToBounds([yo, p.coords], { ...opts, duration: 2.2 });
+        },
         focus(id) {
           const p = aplicadores.find((a) => a.id === id);
           select(id);
@@ -114,6 +174,25 @@ export default function Aplicadores() {
           <span className="section-kicker"><span className="kicker-line"></span> APLICADORES</span>
           <h2 id="dealers-title">PUNTOS DE<br /><span>APLICACIÓN.</span></h2>
           <p>Elegí el punto más cercano para proteger tu camioneta, tu equipo o tu obra.</p>
+        </div>
+
+        <div className="dealers-near">
+          <button type="button" className="dealers-find" onClick={buscarCercano} disabled={buscando}>
+            {buscando ? "BUSCANDO…" : "BUSCAR EL MÁS CERCANO A MÍ"}
+          </button>
+          <div aria-live="polite">
+            {aviso ? <p className="dealers-warning">{aviso}</p> : null}
+            {cercano && !aviso ? (
+              <div className="dealers-result">
+                <div>
+                  <small>TU PUNTO MÁS CERCANO · A UNOS {Math.max(1, Math.round(cercano.km))} KM EN LÍNEA RECTA</small>
+                  <strong>{cercano.nombre}</strong>
+                  <span>{cercano.direccion}, {cercano.ciudad}, {cercano.provincia}</span>
+                </div>
+                <a href={ruta(cercano)} target="_blank" rel="noopener noreferrer">CÓMO LLEGAR</a>
+              </div>
+            ) : null}
+          </div>
         </div>
 
         <div className="dealers-layout">

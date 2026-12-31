@@ -3602,3 +3602,21 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .about-controls button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; font: inherit; font-size: 16px; cursor: pointer; }
 .about-controls .about-dot { width: 8px; height: 8px; background: rgba(255,255,255,.4); transition: width .3s ease, background .3s ease; }
 .about-controls .about-dot.is-active { width: 22px; border-radius: 999px; background: #fff; }
+
+/* Aplicadores: buscar el más cercano */
+.dealers-near { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
+.dealers-near > div { align-self: stretch; }
+.dealers-near > div:empty { display: none; }
+.dealers-find { padding: 17px 28px; border: 0; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .16em; cursor: pointer; }
+.dealers-find:disabled { opacity: .6; cursor: wait; }
+.dealers-warning { margin: 0; color: rgba(255,255,255,.8); font-size: 15px; }
+.dealers-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 24px; border-radius: 22px; background: #fff; color: #111; animation: dealers-in .5s ease both; }
+.dealers-result > div { display: flex; flex-direction: column; gap: 5px; }
+.dealers-result small { color: #666; font-size: 10px; font-weight: 800; letter-spacing: .16em; }
+.dealers-result strong { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.dealers-result span { color: #555; font-size: 15px; }
+.dealers-result a { padding: 16px 26px; border-radius: 999px; background: #111; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-decoration: none; }
+@keyframes dealers-in { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 560px) { .dealers-find, .dealers-result a { width: 100%; text-align: center; } }
+.kx-me { display: block; width: 18px; height: 18px; border-radius: 50%; background: #2f80ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(47,128,255,.3); }
+@media (prefers-reduced-motion: reduce) { .dealers-result { animation: none; } }
