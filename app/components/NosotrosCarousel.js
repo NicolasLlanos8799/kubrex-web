@@ -12,7 +12,9 @@ const fotos = [
 ];
 
 export default function NosotrosCarousel() {
+  const rootRef = useRef(null);
   const trackRef = useRef(null);
+  const [visible, setVisible] = useState(false);
   const [actual, setActual] = useState(0);
   const [pausa, setPausa] = useState(false);
 
@@ -23,14 +25,21 @@ export default function NosotrosCarousel() {
     track.scrollTo({ left: n * track.clientWidth, behavior: suave ? "smooth" : "auto" });
   };
 
+  // las fotos empiezan a pasar recién cuando el carrusel está en pantalla
   useEffect(() => {
-    if (pausa || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.intersectionRatio >= 0.7), { threshold: 0.7 });
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || pausa || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setTimeout(() => ir(actual + 1), INTERVALO);
     return () => clearTimeout(id);
-  }, [actual, pausa]);
+  }, [actual, pausa, visible]);
 
   return (
-    <div className="about-visual about-carousel" role="group" aria-roledescription="carrusel" aria-label="Fotos de KUBREX"
+    <div ref={rootRef} className="about-visual about-carousel" role="group" aria-roledescription="carrusel" aria-label="Fotos de KUBREX"
       onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}
       onFocus={() => setPausa(true)} onBlur={() => setPausa(false)}>
       <div className="about-track" ref={trackRef}
