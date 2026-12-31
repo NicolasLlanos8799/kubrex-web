@@ -10,8 +10,8 @@ export default function Footer() {
         <nav className="footer-nav" aria-label="Navegación del pie">
           <a href="/#aplicaciones">Aplicaciones</a>
           <a href="/#tecnologia">Tecnología</a>
-          <a href="/#nosotros">Nosotros</a>
           <a href="/#trabajos">Trabajos</a>
+          <a href="/#nosotros">Nosotros</a>
           <a href="/aplicadores">Aplicadores</a>
           <a href="/#contacto">Contacto</a>
         </nav>
