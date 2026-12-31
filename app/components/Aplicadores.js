@@ -172,7 +172,7 @@ export default function Aplicadores() {
       <div className="dealers-inner">
         <div className="dealers-heading">
           <span className="section-kicker"><span className="kicker-line"></span> APLICADORES</span>
-          <h2 id="dealers-title">PUNTOS DE<br /><span>APLICACIÓN.</span></h2>
+          <h1 id="dealers-title">PUNTOS DE<br /><span>APLICACIÓN.</span></h1>
           <p>Elegí el punto más cercano para proteger tu camioneta, tu equipo o tu obra.</p>
         </div>
 

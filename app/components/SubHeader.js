@@ -14,7 +14,7 @@ export default function SubHeader() {
           <a href="/#tecnologia">Tecnología</a>
           <a href="/#nosotros">Nosotros</a>
           <a href="/trabajos">Trabajos</a>
-          <a href="/#aplicadores">Aplicadores</a>
+          <a href="/aplicadores">Aplicadores</a>
         </nav>
 
         <a className="header-login" href="/login"><svg className="login-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.7 3.9-5.6 7.5-5.6s6.6 1.9 7.5 5.6"/></svg><span>Ingresar</span></a>
@@ -34,7 +34,7 @@ export default function SubHeader() {
         <a href="/#tecnologia">Tecnología</a>
         <a href="/#nosotros">Nosotros</a>
         <a href="/trabajos">Trabajos</a>
-        <a href="/#aplicadores">Aplicadores</a>
+        <a href="/aplicadores">Aplicadores</a>
         <a href="/#contacto">Contactanos</a>
         <a className="mobile-login" href="/login"><svg className="login-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.7 3.9-5.6 7.5-5.6s6.6 1.9 7.5 5.6"/></svg><span>Ingresar</span></a>
       </nav>

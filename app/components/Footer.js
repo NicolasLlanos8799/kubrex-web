@@ -12,7 +12,7 @@ export default function Footer() {
           <a href="/#tecnologia">Tecnología</a>
           <a href="/#nosotros">Nosotros</a>
           <a href="/#trabajos">Trabajos</a>
-          <a href="/#aplicadores">Aplicadores</a>
+          <a href="/aplicadores">Aplicadores</a>
           <a href="/#contacto">Contacto</a>
         </nav>
       </div>

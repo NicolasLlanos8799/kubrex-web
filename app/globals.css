@@ -3547,8 +3547,8 @@ body { color: var(--kub-black); background: var(--kub-white); }
 .dealers .section-kicker { color: rgba(255,255,255,.62); }
 .dealers .kicker-line { background: #fff; }
 .dealers-heading { margin-bottom: clamp(32px, 4vw, 56px); }
-.dealers-heading h2 { margin: 22px 0 18px; font-size: clamp(42px, 5.6vw, 84px); font-weight: 900; line-height: .95; letter-spacing: -.035em; }
-.dealers-heading h2 span { color: #a7a7a7; }
+.dealers-heading h1 { margin: 22px 0 18px; font-size: clamp(42px, 5.6vw, 84px); font-weight: 900; line-height: .95; letter-spacing: -.035em; }
+.dealers-heading h1 span { color: #a7a7a7; }
 .dealers-heading p { margin: 0; color: rgba(255,255,255,.72); font-size: 17px; }
 .dealers-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
 .dealers-map { grid-column: auto; min-height: 560px; }
@@ -3620,3 +3620,14 @@ body { color: var(--kub-black); background: var(--kub-white); }
 @media (max-width: 560px) { .dealers-find, .dealers-result a { width: 100%; text-align: center; } }
 .kx-me { display: block; width: 18px; height: 18px; border-radius: 50%; background: #2f80ff; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(47,128,255,.3); }
 @media (prefers-reduced-motion: reduce) { .dealers-result { animation: none; } }
+
+/* Página /aplicadores: deja lugar para el menú fijo */
+main > .dealers:not(.dealers-teaser) { min-height: 100vh; padding-top: clamp(120px, 12vw, 170px); }
+/* Inicio: bloque breve que lleva a la página */
+.dealers-teaser { padding-block: clamp(56px, 6vw, 88px); }
+.dealers-teaser .dealers-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.dealers-teaser h2 { margin: 18px 0 12px; font-size: clamp(34px, 4vw, 60px); font-weight: 900; line-height: 1; letter-spacing: -.035em; }
+.dealers-teaser h2 span { color: #a7a7a7; }
+.dealers-teaser p { margin: 0; color: rgba(255,255,255,.72); font-size: 17px; }
+.dealers-teaser .dealers-find { text-decoration: none; }
+@media (max-width: 560px) { .dealers-teaser .dealers-find { width: 100%; text-align: center; } }
