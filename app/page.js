@@ -364,7 +364,7 @@ export default function HomePage() {
               <div className="contact-card">
                 <span className="contact-card-title">DÓNDE ENCONTRARNOS</span>
                 <div className="contact-detail">
-                  <span>UBICACIÓN</span>
+                  <span>CASA CENTRAL</span>
                   <a href="https://www.google.com/maps/search/?api=1&query=San+Martin+3831%2C+Franck%2C+Santa+Fe%2C+Argentina" target="_blank" rel="noopener noreferrer">San Martín 3831<br />Franck, Santa Fe, Argentina</a>
                 </div>
                 <div className="contact-detail">
@@ -379,6 +379,11 @@ export default function HomePage() {
                   <span>INSTAGRAM</span>
                   <a href="https://www.instagram.com/kubrex.oficial/" target="_blank" rel="noopener noreferrer">@kubrex.oficial</a>
                 </div>
+  <a className="contact-dealers" href="/aplicadores">
+                  <strong>¿Estás lejos de Franck?</strong>
+                  <span>También tenemos aplicadores en Tucumán, Rosario y San Francisco.</span>
+                  <em>VER APLICADORES →</em>
+                </a>
               </div>
 
               <LocationMap />
