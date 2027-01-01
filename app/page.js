@@ -381,7 +381,7 @@ export default function HomePage() {
                 </div>
   <a className="contact-dealers" href="/aplicadores">
                   <strong>También tenemos aplicadores en Tucumán, Rosario y San Francisco.</strong>
-                  <em>VER APLICADORES →</em>
+                  <em>VER APLICADORES</em>
                 </a>
               </div>
 
