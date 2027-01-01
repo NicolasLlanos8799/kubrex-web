@@ -380,8 +380,7 @@ export default function HomePage() {
                   <a href="https://www.instagram.com/kubrex.oficial/" target="_blank" rel="noopener noreferrer">@kubrex.oficial</a>
                 </div>
   <a className="contact-dealers" href="/aplicadores">
-                  <strong>¿Estás lejos de Franck?</strong>
-                  <span>También tenemos aplicadores en Tucumán, Rosario y San Francisco.</span>
+                  <strong>También tenemos aplicadores en Tucumán, Rosario y San Francisco.</strong>
                   <em>VER APLICADORES →</em>
                 </a>
               </div>

@@ -3638,5 +3638,4 @@ main > .dealers:not(.dealers-teaser) { min-height: 100vh; padding-top: clamp(120
 /* Contacto: acceso a los otros puntos de aplicación */
 .contact-dealers { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; padding: 22px; border-radius: 18px; background: #fff; color: #111; text-decoration: none; }
 .contact-dealers strong { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.contact-dealers span { color: #555; font-size: 15px; line-height: 1.45; }
 .contact-dealers em { margin-top: 8px; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: .16em; }
