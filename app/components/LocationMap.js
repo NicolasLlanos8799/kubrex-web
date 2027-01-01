@@ -52,7 +52,7 @@ export default function LocationMap() {
         html:
           '<div class="kx-pin"><span class="kx-pulse"></span>' +
           '<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C6 33 1 25 1 18a19 19 0 0 1 38 0c0 7-5 15-19 33z" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="20" cy="18" r="7" fill="#111"/></svg>' +
-          '<div class="kx-card"><small>KUBREX</small><strong>San Martín 3831</strong><span>Franck, Santa Fe, Argentina</span></div></div>'
+          '<div class="kx-card"><small>KUBREX CASA CENTRAL</small><strong>San Martín 3831</strong><span>Franck, Santa Fe, Argentina</span></div></div>'
       });
       const marker = L.marker(PLACE, { icon, keyboard: false, interactive: false }).addTo(map);
       const pinEl = () => marker.getElement()?.querySelector(".kx-pin");
