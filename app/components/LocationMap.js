@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
+import { aplicadores } from "../data/aplicadores";
 import { MAPA_BASE, MAPA_CREDITO, rotularMalvinas } from "../data/mapa";
 
 // KUBREX · San Martín 3831, Franck, Santa Fe, Argentina (from Google Maps).
@@ -56,6 +57,23 @@ export default function LocationMap() {
       });
       const marker = L.marker(PLACE, { icon, keyboard: false, interactive: false }).addTo(map);
       const pinEl = () => marker.getElement()?.querySelector(".kx-pin");
+
+      // los otros puntos de aplicación aparecen al alejarse; al tocarlos muestran sus datos
+      aplicadores.filter((p) => p.id !== "franck").forEach((p) => {
+        const punto = L.divIcon({
+          className: "kx-point",
+          iconSize: [22, 22],
+          iconAnchor: [11 - (p.separar?.[0] ?? 0), 11 - (p.separar?.[1] ?? 0)],
+          html: '<span class="kx-otro"></span>'
+        });
+        L.marker(p.coords, { icon: punto, title: p.nombre })
+          .bindPopup(`<strong>${p.nombre}</strong><br>${p.direccion}, ${p.ciudad}<br><a href="/aplicadores">Ver aplicadores</a>`, { className: "kx-popup", offset: [0, -8] })
+          .addTo(map);
+      });
+
+      // de lejos, el cartel de la casa central taparía a los demás puntos: queda solo el pin
+      const cartel = () => wrapRef.current?.classList.toggle("is-lejos", map.getZoom() < 12);
+      map.on("zoomend", cartel);
 
       const updateHud = () => {
         const c = map.getCenter();

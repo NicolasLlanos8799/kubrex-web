@@ -3639,3 +3639,9 @@ main > .dealers:not(.dealers-teaser) { min-height: 100vh; padding-top: clamp(120
 .contact-dealers { display: flex; flex-direction: column; gap: 8px; margin-top: 22px; padding: 22px; border-radius: 18px; background: #fff; color: #111; text-decoration: none; }
 .contact-dealers strong { color: #353535; font-size: 15px; font-weight: 500; line-height: 1.45; }
 .contact-dealers em { margin-top: 8px; font-size: 11px; font-style: normal; font-weight: 800; letter-spacing: .16em; }
+
+/* Mapa de contacto: los demás aplicadores */
+.kx-otro { display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 6px solid #111; box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.5); }
+.contact-map.is-lejos .kx-card { visibility: hidden; }
+.kx-popup .leaflet-popup-content-wrapper { border-radius: 14px; color: #111; font-size: 13px; line-height: 1.5; }
+.contact-map .leaflet-container .kx-popup a { color: #111; font-weight: 800; }
